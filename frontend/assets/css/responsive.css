@@ -1,0 +1,724 @@
+/* =====================================================================
+   SCHOLARBRIDGE — RESPONSIVE LAYER
+   Scholarship Application, Verification & Disbursement Portal
+   -----------------------------------------------------------------------
+   This file extends global.css with breakpoint-specific behaviour ONLY.
+   It does not redefine colors, typography scale, shadows or component
+   skins — those live in global.css and are inherited here.
+
+   Breakpoint coverage: 320 / 360 / 375 / 390 / 414 / 480 / 576 / 768 /
+   820 / 992 / 1024 / 1200 / 1366 / 1440 / 1600 / 1920
+
+   Breakpoints are grouped into six non-overlapping ranges so a rule
+   only ever lives in one place, and nothing needs !important to win
+   the cascade.
+
+     Extra Small   : up to 359px            (320, 340)
+     Small Phones  : 360px – 479px          (360, 375, 390, 414)
+     Large Phones  : 480px – 575px          (480)
+     Small Devices : 576px – 767px          (576)
+     Medium Devices: 768px – 991px          (768, 820)
+     Large Devices : 992px – 1199px         (992, 1024)
+     XL Devices    : 1200px – 1599px        (1200, 1366, 1440)
+     2XL Devices   : 1600px and up          (1600, 1920)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. EXTRA SMALL DEVICES (up to 359px)
+   ===================================================================== */
+
+@media (max-width: 359px) {
+
+  html {
+    font-size: 14px;
+  }
+
+  .container,
+  .container-fluid,
+  .container-narrow {
+    padding-inline: var(--space-3);
+  }
+
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+
+  .btn {
+    width: 100%;
+    padding: var(--space-3) var(--space-3);
+  }
+
+  .btn + .btn {
+    margin-top: var(--space-2);
+  }
+
+  .modal {
+    max-width: calc(100% - var(--space-4));
+  }
+
+  .navbar-brand span:not(.logo-mark) {
+    display: none;
+  }
+}
+
+
+/* =====================================================================
+   2. SMALL PHONES (360px – 479px)
+   ===================================================================== */
+
+@media (min-width: 360px) and (max-width: 479px) {
+
+  html {
+    font-size: 14.5px;
+  }
+
+  .container,
+  .container-fluid,
+  .container-narrow {
+    padding-inline: var(--space-4);
+  }
+
+  h1 { font-size: 1.65rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.15rem; }
+
+  .row {
+    margin-inline: calc(var(--space-3) * -1);
+  }
+
+  .row > .col,
+  .row > [class*="col-"] {
+    padding-inline: var(--space-3);
+  }
+
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-6 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .card-body {
+    padding: var(--space-4);
+  }
+
+  .stat-card-value {
+    font-size: 1.5rem;
+  }
+
+  .table {
+    font-size: var(--font-size-xs);
+    min-width: 480px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: var(--space-4);
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   3. LARGE PHONES (480px – 575px)
+   ===================================================================== */
+
+@media (min-width: 480px) and (max-width: 575px) {
+
+  .container,
+  .container-fluid,
+  .container-narrow {
+    padding-inline: var(--space-4);
+  }
+
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .btn-group {
+    flex-wrap: wrap;
+  }
+
+  .card-header {
+    padding: var(--space-4);
+  }
+
+  .table {
+    min-width: 520px;
+  }
+
+  .empty-state {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .empty-state-icon {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+
+/* =====================================================================
+   4. SMALL DEVICES — landscape phones / phablets (576px – 767px)
+   ===================================================================== */
+
+@media (min-width: 576px) and (max-width: 767px) {
+
+  .container {
+    max-width: 540px;
+  }
+
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .row > .col-12,
+  .row > .col-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .table {
+    min-width: 560px;
+  }
+
+  .breadcrumb {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* =====================================================================
+   COMMON MOBILE RANGE (up to 767px)
+   Shared rules that apply across all phone breakpoints above.
+   Kept separate to avoid repeating the same declarations four times.
+   ===================================================================== */
+
+@media (max-width: 767px) {
+
+  /* ---- Navigation ---- */
+
+  .navbar {
+    height: auto;
+    min-height: var(--navbar-height);
+    padding-block: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .navbar-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    order: 3;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .navbar-nav.is-open {
+    display: flex;
+  }
+
+  .navbar-link {
+    width: 100%;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .navbar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-actions {
+    gap: var(--space-2);
+  }
+
+  .navbar-actions .search-box {
+    display: none;
+  }
+
+  /* ---- Sidebar becomes an off-canvas drawer ---- */
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(280px, 84vw);
+    transform: translateX(-100%);
+    z-index: var(--z-sidebar);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar.collapsed {
+    width: min(280px, 84vw);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base);
+    z-index: calc(var(--z-sidebar) - 1);
+  }
+
+  .sidebar-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ---- Footer stacks ---- */
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* ---- Forms & buttons keep a comfortable touch target ---- */
+
+  .form-control,
+  .btn,
+  .page-item,
+  .dropdown-item,
+  .sidebar-link,
+  .navbar-link {
+    min-height: 44px;
+  }
+
+  .form-check input[type="checkbox"],
+  .form-check input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  .switch {
+    width: 46px;
+    height: 27px;
+  }
+
+  .switch-track::before {
+    width: 21px;
+    height: 21px;
+  }
+
+  .switch input:checked + .switch-track::before {
+    transform: translateX(19px);
+  }
+
+  /* ---- Modals go near-fullscreen with a safe scroll area ---- */
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    max-width: 100%;
+    width: 100%;
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation: modal-slide-up var(--transition-slow) ease;
+  }
+
+  /* ---- Cards & stat grids stack ---- */
+
+  .grid-cols-2 { grid-template-columns: 1fr; }
+  .stat-card { padding: var(--space-4); }
+
+  /* ---- Tables scroll horizontally instead of breaking ---- */
+
+  .table-wrapper {
+    border-radius: var(--radius-md);
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-toolbar .search-box {
+    width: 100%;
+  }
+
+  /* ---- Dropdown menus anchor full-width on small screens ---- */
+
+  .dropdown-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* ---- Tabs scroll instead of wrapping awkwardly ---- */
+
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: var(--space-4);
+  }
+
+  .tab-item {
+    flex-shrink: 0;
+  }
+
+  /* ---- Pagination condenses ---- */
+
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ---- Timeline reduces its rail indent ---- */
+
+  .timeline {
+    padding-left: var(--space-5);
+  }
+
+  .timeline-marker {
+    left: calc(var(--space-5) * -1 - 5px);
+  }
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================================================================
+   5. MEDIUM DEVICES — tablets (768px – 991px)
+   ===================================================================== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+  .container {
+    max-width: 720px;
+  }
+
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.75rem; }
+
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .row > .col-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* Sidebar defaults to a collapsed icon rail on tablets, expandable on demand */
+  .sidebar {
+    position: relative;
+    width: var(--sidebar-collapsed-width);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .sidebar.is-open {
+    width: var(--sidebar-width);
+  }
+
+  .sidebar-link span:not(.icon) {
+    display: none;
+  }
+
+  .sidebar.is-open .sidebar-link span:not(.icon) {
+    display: inline;
+  }
+
+  .navbar {
+    padding-inline: var(--space-5);
+  }
+
+  .navbar-nav {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .modal {
+    max-width: 560px;
+  }
+
+  .card-body {
+    padding: var(--space-5);
+  }
+
+  .table {
+    font-size: var(--font-size-small);
+  }
+}
+
+
+/* =====================================================================
+   6. LARGE DEVICES — small laptops (992px – 1199px)
+   ===================================================================== */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+  .container {
+    max-width: 960px;
+  }
+
+  .grid-cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-cols-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+  }
+
+  .navbar-nav {
+    gap: var(--space-5);
+  }
+
+  .modal {
+    max-width: 600px;
+  }
+}
+
+
+/* =====================================================================
+   7. EXTRA LARGE DEVICES — desktops (1200px – 1599px)
+   ===================================================================== */
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+
+  .container {
+    max-width: 1140px;
+  }
+
+  .modal {
+    max-width: 640px;
+  }
+
+  .modal-lg {
+    max-width: 800px;
+  }
+}
+
+@media (min-width: 1366px) and (max-width: 1599px) {
+
+  .container {
+    max-width: var(--container-max-width);
+  }
+}
+
+
+/* =====================================================================
+   8. 2XL DEVICES — large desktops (1600px and up)
+   ===================================================================== */
+
+@media (min-width: 1600px) {
+
+  .container {
+    max-width: 1320px;
+  }
+
+  .container-fluid {
+    padding-inline: var(--space-7);
+  }
+
+  html {
+    font-size: 17px;
+  }
+
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-cols-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .modal-lg {
+    max-width: 880px;
+  }
+
+  .table {
+    font-size: var(--font-size-body);
+  }
+}
+
+@media (min-width: 1920px) {
+
+  .container {
+    max-width: 1440px;
+  }
+}
+
+
+/* =====================================================================
+   9. RESPONSIVE UTILITY CLASSES
+   Companion display/visibility helpers, only what global.css lacks.
+   ===================================================================== */
+
+/* ---- Hide / show by tier ---- */
+
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .hide-tablet { display: none !important; }
+}
+
+@media (min-width: 992px) {
+  .hide-desktop { display: none !important; }
+}
+
+.show-mobile,
+.show-tablet {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .show-mobile { display: block; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .show-tablet { display: block; }
+}
+
+/* ---- Responsive flex direction ---- */
+
+@media (max-width: 767px) {
+  .flex-col-mobile { flex-direction: column; }
+  .items-stretch-mobile { align-items: stretch; }
+}
+
+@media (min-width: 768px) {
+  .flex-row-tablet-up { flex-direction: row; }
+}
+
+/* ---- Responsive text alignment ---- */
+
+@media (max-width: 767px) {
+  .text-center-mobile { text-align: center; }
+}
+
+/* ---- Responsive width ---- */
+
+@media (max-width: 767px) {
+  .w-100-mobile { width: 100%; }
+}
+
+
+/* =====================================================================
+   10. IMAGES, ICONS & MEDIA
+   ===================================================================== */
+
+img,
+svg,
+picture {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 479px) {
+  .avatar-xl { width: 72px; height: 72px; }
+  .avatar-lg { width: 44px; height: 44px; }
+
+  .feature-card-icon,
+  .stat-card-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar-brand img,
+  .footer img {
+    max-height: 32px;
+    width: auto;
+  }
+}
+
+
+/* =====================================================================
+   11. ACCESSIBILITY — RESPONSIVE CONSIDERATIONS
+   ===================================================================== */
+
+@media (max-width: 767px) {
+  /* Touch targets never fall below 44px regardless of component size */
+  .btn-icon,
+  .avatar[role="button"],
+  .dropdown-item,
+  .accordion-header {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  /* Touch devices get a pressed feedback state instead of relying on hover */
+  .card-hover:active {
+    transform: scale(0.99);
+  }
+}
