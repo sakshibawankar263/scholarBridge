@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile · ScholarBridge</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="../../assets/css/global.css">
+<link rel="stylesheet" href="../../assets/css/student.css">
+<link rel="stylesheet" href="../../assets/css/responsive.css">
+<link rel="stylesheet" href="../../assets/css/profile.css">
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- ============================================================
+       EXISTING SCHOLARBRIDGE SIDEBAR
+       Keep as-is / replace with your current sidebar partial.
+       Shown here only as a structural placeholder so profile.css
+       can be verified against the real two-column shell.
+  ============================================================= -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>ScholarBridge</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="#" class="sidebar-link"><i class="fa-solid fa-award"></i> Scholarships</a>
+      <a href="#" class="sidebar-link"><i class="fa-solid fa-file-lines"></i> Applications</a>
+      <a href="#" class="sidebar-link is-active"><i class="fa-solid fa-user"></i> Profile</a>
+      <a href="#" class="sidebar-link"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+
+    <!-- TOP HEADER -->
+    <header class="profile-header">
+      <div class="profile-header-left">
+        <h1>Profile</h1>
+        <p>Manage your personal, academic and scholarship information.</p>
+      </div>
+      <div class="profile-header-right">
+        <div class="mini-profile">
+          <span class="mini-avatar" aria-hidden="true">S</span>
+          <span class="mini-profile-text">
+            <span class="mini-name">Sakshi</span>
+            <span class="mini-role">Student</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="profile-main">
+
+      <!-- PROFILE INTRO -->
+      <section class="profile-intro" aria-label="Student identity summary">
+        <div class="profile-intro-left">
+          <div class="profile-avatar" aria-hidden="true">S</div>
+          <div class="profile-intro-text">
+            <h2>Sakshi</h2>
+            <p class="profile-meta"><i class="fa-solid fa-graduation-cap"></i> Engineering Student</p>
+            <p class="profile-meta"><i class="fa-solid fa-location-dot"></i> Maharashtra, India</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 1: INFO (Personal) LEFT / TITLE (Personal) RIGHT -->
+    <section class="profile-row">
+
+  <!-- LEFT: INFORMATION -->
+  <article class="info-panel">
+
+    <h3 class="info-panel-heading">
+      Personal Information
+    </h3>
+
+    <div class="field-grid">
+
+      <div class="field-group">
+        <label>First Name</label>
+        <input type="text" value="Sakshi">
+      </div>
+
+      <div class="field-group">
+        <label>Middle Name</label>
+        <input type="text" placeholder="Enter middle name">
+      </div>
+
+      <div class="field-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Enter last name">
+      </div>
+
+      <div class="field-group">
+        <label>Date of Birth</label>
+        <input type="date">
+      </div>
+
+      <div class="field-group field-group--full">
+        <label>Email Address</label>
+        <input type="email" value="sakshi@email.com">
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- RIGHT: TITLE + DOODLE -->
+  <aside class="title-panel">
+
+    <span class="eyebrow">01 · About You</span>
+
+    <h2>Personal Details</h2>
+
+    <p>
+      Keep your basic information updated so your ScholarBridge
+      profile stays accurate.
+    </p>
+
+    <div class="doodle-image">
+    <img src="../../assets/images/profile/profile1.jpg"
+         alt="Student personal information illustration">
+</div>
+
+  </aside>
+
+</section>
+
+      <!-- ROW 2: TITLE (Academic) LEFT / INFO (Academic) RIGHT -->
+      <section class="profile-row profile-row--reverse">
+
+  <!-- LEFT: TITLE -->
+  <aside class="title-panel">
+
+    <span class="eyebrow">02 · Your Education</span>
+
+    <h2>Academic Details</h2>
+
+    <p>
+      Tell us about your current education so we can understand
+      your academic background.
+    </p>
+
+    <div class="doodle-image">
+    <img src="../../assets/images/profile/profile2.jpg"
+         alt="Student academic details illustration">
+</div>
+
+  </aside>
+
+
+  <!-- RIGHT: INFORMATION -->
+  <article class="info-panel">
+
+    <h3 class="info-panel-heading">
+      Academic Information
+    </h3>
+
+    <div class="field-grid">
+
+      <div class="field-group field-group--full">
+        <label>College / University</label>
+        <input
+          type="text"
+          value="ABC Engineering College"
+        >
+      </div>
+
+      <div class="field-group">
+        <label>Degree</label>
+        <select>
+          <option>B.Tech</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Branch</label>
+        <input
+          type="text"
+          value="Computer Engineering"
+        >
+      </div>
+
+      <div class="field-group">
+        <label>Current Year</label>
+        <select>
+          <option>3rd Year</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Graduation Year</label>
+        <input
+          type="text"
+          value="2027"
+        >
+      </div>
+
+    </div>
+
+  </article>
+
+</section>
+
+      <!-- ROW 3: INFO (Scholarship) LEFT / TITLE (Scholarship) RIGHT -->
+      <section class="profile-row">
+
+  <!-- LEFT -->
+  <article class="info-panel">
+
+    <h3 class="info-panel-heading">
+      Scholarship Preferences
+    </h3>
+
+    <div class="field-grid">
+
+      <div class="field-group field-group--full">
+        <label>Preferred Fields</label>
+
+        <div class="tag-group">
+          <button class="tag is-selected">Technology</button>
+          <button class="tag is-selected">Engineering</button>
+          <button class="tag">Research</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Preferred Location</label>
+        <select>
+          <option>India</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Financial Assistance</label>
+        <select>
+          <option>Required</option>
+        </select>
+      </div>
+
+      <div class="field-group field-group--full">
+        <label>Scholarship Type</label>
+        <select>
+          <option>Merit Based</option>
+        </select>
+      </div>
+
+    </div>
+
+  </article>
+
+
+  <!-- RIGHT -->
+  <aside class="title-panel">
+
+    <span class="eyebrow">03 · What Fits You</span>
+
+    <h2>Scholarship Preferences</h2>
+
+    <p>
+      These preferences help ScholarBridge find opportunities
+      that actually make sense for you.
+    </p>
+
+    <div class="doodle-image">
+    <img src="../../assets/images/profile/profile3.jpg"
+         alt="Student scholarship preferences illustration">
+</div>
+
+  </aside>
+
+</section>
+
+      <!-- ============================================================
+     ROW 4 - ACHIEVEMENTS & ACTIVITIES
+     ============================================================ -->
+
+<section class="profile-row profile-row--reverse">
+
+    <!-- TITLE / DOODLE -->
+    <div class="title-panel">
+
+        <span class="eyebrow">04</span>
+
+        <h2>Achievements & Activities</h2>
+
+        <p>
+            Showcase your accomplishments, skills, and student activities.
+        </p>
+
+        <div class="doodle-image">
+            <img
+                src="../../assets/images/profile/profile4.jpg"
+                alt="Student achievements and activities illustration"
+            >
+        </div>
+
+    </div>
+
+
+    <!-- INFORMATION -->
+    <div class="info-panel">
+
+        <h3 class="info-panel-heading">
+            Your Achievements
+        </h3>
+
+        <div class="field-grid">
+
+            <div class="field-group">
+                <label for="academic-achievement">
+                    Academic Achievements
+                </label>
+
+                <input
+                    type="text"
+                    id="academic-achievement"
+                    name="academicAchievement"
+                    placeholder="e.g. Dean's List"
+                >
+            </div>
+
+
+            <div class="field-group">
+                <label for="certifications">
+                    Certifications
+                </label>
+
+                <input
+                    type="text"
+                    id="certifications"
+                    name="certifications"
+                    placeholder="e.g. Python, AWS"
+                >
+            </div>
+
+
+            <div class="field-group field-group--full">
+                <label for="technical-skills">
+                    Technical Skills
+                </label>
+
+                <input
+                    type="text"
+                    id="technical-skills"
+                    name="technicalSkills"
+                    placeholder="e.g. Java, Python, SQL"
+                >
+            </div>
+
+
+            <div class="field-group">
+                <label for="activities">
+                    Activities
+                </label>
+
+                <input
+                    type="text"
+                    id="activities"
+                    name="activities"
+                    placeholder="e.g. Coding Club"
+                >
+            </div>
+
+
+            <div class="field-group">
+                <label for="competitions">
+                    Competitions
+                </label>
+
+                <input
+                    type="text"
+                    id="competitions"
+                    name="competitions"
+                    placeholder="e.g. Hackathon"
+                >
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    </main>
+
+    <footer class="profile-footer">
+      <p>&copy; 2026 ScholarBridge. All rights reserved.</p>
+      <p class="profile-footer-note"><i class="fa-regular fa-pen-to-square"></i> Keep your details up to date for accurate scholarship matches.</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
