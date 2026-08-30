@@ -38,7 +38,8 @@ const ScholarBridge = (() => {
     let timer;
     return (...args) => {
       clearTimeout(timer);
-      timer = setTimeout(() => fn(...args), wait);
+      timer = setTimeout(() => {fn(...args);
+     }, wait);
     };
   };
 
