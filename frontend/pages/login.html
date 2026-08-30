@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | ScholarBridge</title>
+
+    <meta
+        name="description"
+        content="Login to your ScholarBridge account."
+    >
+
+    <!-- Shared Project CSS -->
+    <link
+        rel="stylesheet"
+        href="assets/css/global.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="assets/css/responsive.css"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================================
+           BASIC RESET
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f8fd;
+            color: #172b4d;
+        }
+
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* =========================================
+           TOP NAVBAR
+        ========================================= */
+
+        .login-navbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #e7edf5;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-navbar-inner {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .login-brand {
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #172b4d;
+        }
+
+        .login-brand span {
+            color: #2563eb;
+        }
+
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.25s ease;
+        }
+
+        .home-link:hover {
+            color: #2563eb;
+            transform: translateX(-3px);
+        }
+
+
+        /* =========================================
+           MAIN AREA
+        ========================================= */
+
+        .login-main {
+            flex: 1;
+            padding: 45px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-layout {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            min-height: 590px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e3eaf4;
+            box-shadow: 0 25px 70px rgba(30, 64, 175, 0.10);
+        }
+
+
+        /* =========================================
+           LEFT SIDE
+        ========================================= */
+
+        .login-intro {
+            position: relative;
+            overflow: hidden;
+            padding: 55px;
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(255,255,255,0.35),
+                    transparent 22%
+                ),
+                radial-gradient(
+                    circle at 90% 85%,
+                    rgba(255,255,255,0.25),
+                    transparent 25%
+                ),
+                linear-gradient(
+                    145deg,
+                    #2563eb,
+                    #3b82f6 55%,
+                    #60a5fa
+                );
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-small {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.20);
+            font-size: 0.78rem;
+            font-weight: 700;
+            backdrop-filter: blur(5px);
+        }
+
+        .intro-title {
+            max-width: 480px;
+            margin: 24px 0 15px;
+            font-size: clamp(2.4rem, 4vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: -1.8px;
+        }
+
+        .intro-text {
+            max-width: 450px;
+            margin: 0;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+
+        /* =========================================
+           CREATIVE VISUAL
+        ========================================= */
+
+        .intro-visual {
+            position: relative;
+            height: 230px;
+            margin-top: 30px;
+        }
+
+        .visual-circle {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .visual-circle::before {
+            content: "";
+            position: absolute;
+            inset: 25px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255,255,255,0.30);
+        }
+
+        .graduation-icon {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            height: 110px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.96);
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+            transition: 0.4s ease;
+        }
+
+        .intro-visual:hover .graduation-icon {
+            transform: translate(-50%, -50%) rotate(-5deg) scale(1.08);
+        }
+
+
+        /* =========================================
+           FLOATING ITEMS
+        ========================================= */
+
+        .floating-item {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.94);
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 12px 30px rgba(15,23,42,0.13);
+            transition: 0.3s ease;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-item i {
+            color: #2563eb;
+        }
+
+        .floating-item:hover {
+            transform: translateY(-6px) scale(1.04);
+        }
+
+        .floating-one {
+            left: 4%;
+            top: 18px;
+        }
+
+        .floating-two {
+            right: 2%;
+            top: 70px;
+            animation-delay: 1s;
+        }
+
+        .floating-three {
+            left: 13%;
+            bottom: 5px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+
+        }
+
+
+        /* =========================================
+           LEFT BOTTOM INFO
+        ========================================= */
+
+        .intro-bottom {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+        }
+
+        .mini-avatars {
+            display: flex;
+        }
+
+        .mini-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #2563eb;
+            border: 2px solid #60a5fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            margin-left: -7px;
+        }
+
+        .mini-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .intro-bottom p {
+            margin: 0;
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+
+        /* =========================================
+           RIGHT LOGIN SIDE
+        ========================================= */
+
+        .login-area {
+            padding: 45px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-content {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-heading {
+            margin-bottom: 28px;
+        }
+
+        .login-heading h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .login-heading p {
+            margin: 8px 0 0;
+            color: #718096;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+
+        /* =========================================
+           ROLE SELECTION
+        ========================================= */
+
+        .role-heading {
+            font-size: 0.85rem;
+            color: #334155;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .role-option {
+            position: relative;
+        }
+
+        .role-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .role-label {
+            min-height: 78px;
+            border: 1px solid #dce5f1;
+            border-radius: 13px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            color: #64748b;
+            transition: all 0.25s ease;
+        }
+
+        .role-label i {
+            font-size: 1.15rem;
+        }
+
+        .role-label span {
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .role-label:hover {
+            border-color: #93c5fd;
+            background: #f8fbff;
+            transform: translateY(-2px);
+        }
+
+        .role-option input:checked + .role-label {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #2563eb;
+            box-shadow: 0 7px 18px rgba(37,99,235,0.10);
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 7px;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box > i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 47px;
+            padding: 0 42px;
+            border: 1px solid #d9e2ef;
+            border-radius: 10px;
+            outline: none;
+            font-size: 0.88rem;
+            color: #1e293b;
+            transition: 0.25s ease;
+        }
+
+        .form-input::placeholder {
+            color: #a0aec0;
+        }
+
+        .form-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: #2563eb;
+        }
+
+
+        /* =========================================
+           REMEMBER / FORGOT
+        ========================================= */
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
+
+        .remember input {
+            accent-color: #2563eb;
+        }
+
+        .forgot {
+            text-decoration: none;
+            color: #2563eb;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           LOGIN BUTTON
+        ========================================= */
+
+        .login-button {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(37,99,235,0.22);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           ROLE MESSAGE
+        ========================================= */
+
+        .role-message {
+            min-height: 35px;
+            margin: 15px 0 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.74rem;
+            line-height: 1.5;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .login-footer {
+            text-align: center;
+            padding: 15px 20px 22px;
+            color: #94a3b8;
+            font-size: 0.72rem;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .login-main {
+                padding: 30px 18px;
+            }
+
+            .login-layout {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .login-intro {
+                min-height: 420px;
+                padding: 38px;
+            }
+
+            .intro-title {
+                font-size: 2.7rem;
+            }
+
+            .intro-visual {
+                height: 170px;
+            }
+
+            .visual-circle {
+                width: 160px;
+                height: 160px;
+            }
+
+            .graduation-icon {
+                width: 82px;
+                height: 82px;
+                font-size: 2.3rem;
+                border-radius: 22px;
+            }
+
+            .login-area {
+                padding: 38px;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .login-navbar {
+                height: 64px;
+            }
+
+            .login-main {
+                padding: 15px 10px;
+            }
+
+            .login-layout {
+                border-radius: 20px;
+            }
+
+            .login-intro {
+                padding: 30px 25px;
+                min-height: 380px;
+            }
+
+            .intro-title {
+                font-size: 2.25rem;
+                letter-spacing: -1px;
+            }
+
+            .intro-text {
+                font-size: 0.9rem;
+            }
+
+            .floating-item {
+                font-size: 0.65rem;
+                padding: 8px 9px;
+            }
+
+            .floating-one {
+                left: 0;
+            }
+
+            .floating-two {
+                right: 0;
+            }
+
+            .floating-three {
+                left: 5%;
+            }
+
+            .login-area {
+                padding: 30px 22px;
+            }
+
+            .login-heading h1 {
+                font-size: 1.7rem;
+            }
+
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+
+            .role-label {
+                min-height: 52px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 0 16px;
+                gap: 10px;
+            }
+
+            .login-options {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-page">
+
+
+        <!-- =========================================
+             NAVBAR
+        ========================================= -->
+
+        <header class="login-navbar">
+
+            <div class="container login-navbar-inner">
+
+                <a
+                    href="index.html"
+                    class="login-brand"
+                >
+                    Scholar<span>Bridge</span>
+                </a>
+
+
+                <a
+                    href="/frontend/index.html"
+                    class="home-link"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             MAIN
+        ========================================= -->
+
+        <main class="login-main">
+
+            <div class="login-layout">
+
+
+                <!-- =====================================
+                     LEFT INTRODUCTION
+                ===================================== -->
+
+                <section class="login-intro">
+
+
+                    <div class="intro-content">
+
+                        <div class="intro-small">
+
+                            <i class="fa-solid fa-sparkles"></i>
+
+                            Welcome to ScholarBridge
+
+                        </div>
+
+
+                        <h2 class="intro-title">
+
+                            Your scholarship
+                            journey starts here.
+
+                        </h2>
+
+
+                        <p class="intro-text">
+
+                            Find opportunities, manage your
+                            applications and stay updated without
+                            jumping between different platforms.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Creative visual -->
+
+                    <div class="intro-visual">
+
+                        <div class="visual-circle"></div>
+
+
+                        <div class="graduation-icon">
+
+                            <i
+                                class="fa-solid fa-graduation-cap"
+                            ></i>
+
+                        </div>
+
+
+                        <div class="floating-item floating-one">
+
+                            <i
+                                class="fa-solid fa-award"
+                            ></i>
+
+                            Scholarships
+
+                        </div>
+
+
+                        <div class="floating-item floating-two">
+
+                            <i
+                                class="fa-solid fa-circle-check"
+                            ></i>
+
+                            Verified
+
+                        </div>
+
+
+                        <div class="floating-item floating-three">
+
+                            <i
+                                class="fa-solid fa-chart-line"
+                            ></i>
+
+                            Track progress
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Bottom -->
+
+                    <div class="intro-bottom">
+
+                        <div class="mini-avatars">
+
+                            <div class="mini-avatar">
+                                AS
+                            </div>
+
+                            <div class="mini-avatar">
+                                RK
+                            </div>
+
+                            <div class="mini-avatar">
+                                NV
+                            </div>
+
+                            <div class="mini-avatar">
+                                +
+                            </div>
+
+                        </div>
+
+                        <p>
+                            Built to make scholarship
+                            applications easier.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =====================================
+                     RIGHT LOGIN
+                ===================================== -->
+
+                <section class="login-area">
+
+                    <div class="login-content">
+
+
+                        <div class="login-heading">
+
+                            <h1>
+                                Welcome back
+                            </h1>
+
+                            <p>
+                                Select your role to continue
+                                to your account.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Role -->
+
+                        <div class="role-heading">
+                            Login as
+                        </div>
+
+
+                        <div class="role-options">
+
+
+                            <!-- Student -->
+
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    id="student"
+                                    name="role"
+                                    value="student"
+                                    checked
+                                >
+
+                                <label
+                                    for="student"
+                                    class="role-label"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-user-graduate"
+                                    ></i>
+
+                                    <span>
+                                        Student
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+
+                            <!-- Verifier -->
+
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    id="verifier"
+                                    name="role"
+                                    value="verifier"
+                                >
+
+                                <label
+                                    for="verifier"
+                                    class="role-label"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-user-check"
+                                    ></i>
+
+                                    <span>
+                                        Verifier
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+
+                            <!-- Admin -->
+
+                            <div class="role-option">
+
+                                <input
+                                    type="radio"
+                                    id="admin"
+                                    name="role"
+                                    value="admin"
+                                >
+
+                                <label
+                                    for="admin"
+                                    class="role-label"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-user-shield"
+                                    ></i>
+
+                                    <span>
+                                        Admin
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Login form -->
+
+                        <form
+                            id="loginForm"
+                            novalidate
+                        >
+
+
+                            <!-- Email -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="email"
+                                    class="form-label"
+                                >
+                                    Email address
+                                </label>
+
+
+                                <div class="input-box">
+
+                                    <i
+                                        class="fa-solid fa-envelope"
+                                    ></i>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        class="form-input"
+                                        placeholder="Enter your email"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Password -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="password"
+                                    class="form-label"
+                                >
+                                    Password
+                                </label>
+
+
+                                <div class="input-box">
+
+                                    <i
+                                        class="fa-solid fa-lock"
+                                    ></i>
+
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        class="form-input"
+                                        placeholder="Enter your password"
+                                        autocomplete="current-password"
+                                        required
+                                    >
+
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        id="passwordToggle"
+                                        aria-label="Show password"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-eye"
+                                            id="passwordIcon"
+                                        ></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Options -->
+
+                            <div class="login-options">
+
+                                <label class="remember">
+
+                                    <input
+                                        type="checkbox"
+                                        id="remember"
+                                    >
+
+                                    Remember me
+
+                                </label>
+
+
+                                <a
+                                    href="#"
+                                    class="forgot"
+                                    id="forgotPassword"
+                                >
+                                    Forgot password?
+                                </a>
+
+                            </div>
+
+
+
+                            <!-- Login button -->
+
+                            <button
+                                type="submit"
+                                class="login-button"
+                                id="loginButton"
+                            >
+
+                                <i
+                                    class="fa-solid fa-arrow-right-to-bracket"
+                                ></i>
+
+                                <span id="loginButtonText">
+                                    Login as Student
+                                </span>
+
+                            </button>
+
+
+
+                            <!-- Role information -->
+
+                            <p
+                                class="role-message"
+                                id="roleMessage"
+                            >
+                                Student login gives access to
+                                scholarships, applications and tracking.
+
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================= -->
+
+        <footer class="login-footer">
+
+            &copy; 2026 ScholarBridge.
+            Scholarship application, verification and
+            disbursement management.
+
+        </footer>
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+
+                /* -------------------------------
+                   Get elements
+                -------------------------------- */
+
+                const roleInputs =
+                    document.querySelectorAll(
+                        'input[name="role"]'
+                    );
+
+                const loginButtonText =
+                    document.getElementById(
+                        "loginButtonText"
+                    );
+
+                const roleMessage =
+                    document.getElementById(
+                        "roleMessage"
+                    );
+
+                const loginForm =
+                    document.getElementById(
+                        "loginForm"
+                    );
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    );
+
+                const passwordToggle =
+                    document.getElementById(
+                        "passwordToggle"
+                    );
+
+                const passwordIcon =
+                    document.getElementById(
+                        "passwordIcon"
+                    );
+
+                const forgotPassword =
+                    document.getElementById(
+                        "forgotPassword"
+                    );
+
+
+                /* -------------------------------
+                   Role information
+                -------------------------------- */
+
+                const roleDetails = {
+
+                    student: {
+
+                        button:
+                            "Login as Student",
+
+                        message:
+                            "Student login gives access to scholarships, applications and tracking."
+
+                    },
+
+                    verifier: {
+
+                        button:
+                            "Login as Verifier",
+
+                        message:
+                            "Verifier login gives access to document verification and application review."
+
+                    },
+
+                    admin: {
+
+                        button:
+                            "Login as Admin",
+
+                        message:
+                            "Admin login gives access to portal management and administration."
+
+                    }
+
+                };
+
+
+                /* -------------------------------
+                   Change selected role
+                -------------------------------- */
+
+                roleInputs.forEach(
+                    function (input) {
+
+                        input.addEventListener(
+                            "change",
+                            function () {
+
+                                const role =
+                                    this.value;
+
+                                loginButtonText.textContent =
+                                    roleDetails[role].button;
+
+                                roleMessage.textContent =
+                                    roleDetails[role].message;
+
+                            }
+                        );
+
+                    }
+                );
+
+
+                /* -------------------------------
+                   Show / hide password
+                -------------------------------- */
+
+                passwordToggle.addEventListener(
+                    "click",
+                    function () {
+
+                        if (
+                            password.type ===
+                            "password"
+                        ) {
+
+                            password.type =
+                                "text";
+
+                            passwordIcon.className =
+                                "fa-solid fa-eye-slash";
+
+                            passwordToggle.setAttribute(
+                                "aria-label",
+                                "Hide password"
+                            );
+
+                        } else {
+
+                            password.type =
+                                "password";
+
+                            passwordIcon.className =
+                                "fa-solid fa-eye";
+
+                            passwordToggle.setAttribute(
+                                "aria-label",
+                                "Show password"
+                            );
+
+                        }
+
+                    }
+                );
+
+
+                /* -------------------------------
+                   Forgot password
+                -------------------------------- */
+
+                forgotPassword.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        alert(
+                            "Password reset will be connected with the backend later."
+                        );
+
+                    }
+                );
+
+
+                /* -------------------------------
+                   Login form
+                -------------------------------- */
+
+                loginForm.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+
+                        const email =
+                            document
+                                .getElementById("email")
+                                .value
+                                .trim();
+
+                        const passwordValue =
+                            password.value.trim();
+
+                        const selectedRole =
+                            document.querySelector(
+                                'input[name="role"]:checked'
+                            ).value;
+
+
+                        /* Check email */
+
+                        if (!email) {
+
+                            alert(
+                                "Please enter your email address."
+                            );
+
+                            return;
+
+                        }
+
+
+                        /* Check password */
+
+                        if (!passwordValue) {
+
+                            alert(
+                                "Please enter your password."
+                            );
+
+                            return;
+
+                        }
+
+
+                        /*
+                            Backend authentication
+                            will be connected here.
+
+                            Example flow:
+
+                            login.html
+                                  ↓
+                            Backend API
+                                  ↓
+                            Database
+                                  ↓
+                            Check role
+                                  ↓
+                            Dashboard
+                        */
+
+
+                        alert(
+                            "Login selected as " +
+                            selectedRole +
+                            ". Backend authentication will be connected next."
+                        );
+
+                    }
+                );
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
