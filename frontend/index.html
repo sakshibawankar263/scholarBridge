@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ScholarBridge | Find, Apply & Track Scholarships</title>
+
+    <meta
+        name="description"
+        content="ScholarBridge helps students discover scholarships, check eligibility, apply easily and track their scholarship journey."
+    >
+
+    <!-- =====================================================
+         SHARED PROJECT CSS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="assets/css/global.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="assets/css/responsive.css"
+    >
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- =====================================================
+         HOME PAGE STYLES
+         ===================================================== -->
+
+    <style>
+
+        /* =================================================
+           HERO
+           ================================================= */
+
+        .home-hero {
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(37, 99, 235, 0.10),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #f8fbff 0%,
+                    #ffffff 55%,
+                    #f3f8ff 100%
+                );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 999px;
+
+            background: #eaf3ff;
+            color: #2563eb;
+
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .hero-title {
+            max-width: 720px;
+
+            font-size: clamp(2.7rem, 5vw, 4.7rem);
+
+            line-height: 1.04;
+
+            letter-spacing: -2px;
+
+            margin-top: 22px;
+        }
+
+        .hero-title span {
+            color: #2563eb;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            font-size: 1.08rem;
+
+            line-height: 1.75;
+
+            color: #60708a;
+
+            margin-top: 22px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+
+        /* =================================================
+           HERO VISUAL
+           ================================================= */
+
+        .hero-visual {
+            position: relative;
+
+            min-height: 430px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-circle {
+            position: absolute;
+
+            width: 360px;
+            height: 360px;
+
+            border-radius: 50%;
+
+            background: #e8f2ff;
+        }
+
+        .hero-student {
+            position: relative;
+
+            width: 270px;
+            height: 330px;
+
+            border-radius: 150px 150px 35px 35px;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    #dbeafe,
+                    #bfdbfe
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 25px 60px rgba(37, 99, 235, 0.12);
+
+            transition: transform 0.4s ease;
+        }
+
+        .hero-student:hover {
+            transform:
+                translateY(-10px)
+                rotate(1deg);
+        }
+
+        .student-icon {
+            width: 120px;
+            height: 120px;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #2563eb;
+
+            font-size: 4rem;
+
+            box-shadow:
+                0 15px 40px rgba(30, 64, 175, 0.12);
+        }
+
+        .floating-note {
+            position: absolute;
+
+            background: #ffffff;
+
+            border: 1px solid #e3ebf7;
+
+            border-radius: 14px;
+
+            padding: 12px 16px;
+
+            box-shadow:
+                0 12px 35px rgba(30, 64, 175, 0.10);
+
+            font-size: 0.85rem;
+
+            font-weight: 700;
+
+            color: #1e3a5f;
+
+            transition: all 0.3s ease;
+        }
+
+        .floating-note:hover {
+            transform:
+                translateY(-6px)
+                scale(1.03);
+
+            box-shadow:
+                0 18px 40px rgba(37, 99, 235, 0.18);
+        }
+
+        .floating-note.one {
+            top: 65px;
+            left: 5%;
+        }
+
+        .floating-note.two {
+            right: 2%;
+            top: 145px;
+        }
+
+        .floating-note.three {
+            bottom: 45px;
+            left: 12%;
+        }
+
+
+        /* =================================================
+           COMMON SECTION
+           ================================================= */
+
+        .home-section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin-bottom: 45px;
+        }
+
+        .section-kicker {
+            color: #2563eb;
+
+            font-size: 0.82rem;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading h2 {
+            margin-top: 8px;
+
+            font-size:
+                clamp(2rem, 4vw, 3rem);
+
+            line-height: 1.15;
+        }
+
+        .section-heading p {
+            margin-top: 14px;
+
+            color: #64748b;
+
+            line-height: 1.7;
+        }
+
+
+        /* =================================================
+           3 STEP PROCESS
+           ================================================= */
+
+        .steps-section {
+            background: #ffffff;
+        }
+
+        .steps-wrapper {
+            position: relative;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .steps-line {
+            position: absolute;
+
+            top: 55px;
+
+            left: 13%;
+            right: 13%;
+
+            height: 2px;
+
+            background: #dbeafe;
+
+            z-index: 0;
+        }
+
+        .step-item {
+            position: relative;
+
+            z-index: 1;
+
+            text-align: center;
+
+            padding:
+                10px 20px 25px;
+
+            border-radius: 22px;
+
+            transition: all 0.35s ease;
+
+            cursor: pointer;
+        }
+
+        .step-item:hover {
+            transform: translateY(-8px);
+
+            background: #f8fbff;
+        }
+
+        .step-icon {
+            width: 82px;
+            height: 82px;
+
+            margin:
+                0 auto 25px;
+
+            border-radius: 50%;
+
+            background: #eef5ff;
+
+            border: 6px solid #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #2563eb;
+
+            font-size: 1.8rem;
+
+            box-shadow:
+                0 8px 25px rgba(37, 99, 235, 0.10);
+
+            transition: all 0.35s ease;
+        }
+
+        .step-item:hover .step-icon {
+            background: #2563eb;
+
+            color: #ffffff;
+
+            transform:
+                scale(1.12)
+                rotate(-5deg);
+
+            box-shadow:
+                0 12px 30px rgba(37, 99, 235, 0.25);
+        }
+
+        .step-number {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 25px;
+            height: 25px;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 0.72rem;
+
+            font-weight: 800;
+
+            margin-right: 6px;
+        }
+
+        .step-item h3 {
+            font-size: 1.25rem;
+        }
+
+        .step-item p {
+            max-width: 260px;
+
+            margin:
+                10px auto 0;
+
+            color: #64748b;
+
+            line-height: 1.6;
+
+            font-size: 0.92rem;
+        }
+
+
+        /* =================================================
+           SCHOLARSHIP SPOTLIGHT
+           ================================================= */
+
+        .spotlight-section {
+            background: #f7faff;
+        }
+
+        .spotlight {
+            display: grid;
+
+            grid-template-columns:
+                0.9fr 1.1fr;
+
+            gap: 35px;
+
+            align-items: center;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e3ebf7;
+
+            border-radius: 26px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 15px 45px rgba(30, 64, 175, 0.07);
+
+            transition: all 0.35s ease;
+        }
+
+        .spotlight:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 20px 55px rgba(30, 64, 175, 0.12);
+        }
+
+        .spotlight-image {
+            min-height: 270px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dbeafe,
+                    #eff6ff
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #2563eb;
+
+            font-size: 5rem;
+        }
+
+        .spotlight-label {
+            color: #2563eb;
+
+            font-size: 0.78rem;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+        }
+
+        .spotlight h3 {
+            font-size: 2rem;
+
+            margin-top: 8px;
+        }
+
+        .spotlight p {
+            color: #64748b;
+
+            line-height: 1.7;
+
+            margin-top: 12px;
+        }
+
+        .spotlight-details {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 25px;
+
+            margin-top: 22px;
+        }
+
+        .spotlight-detail {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #475569;
+
+            font-size: 0.9rem;
+        }
+
+        .spotlight-detail i {
+            color: #2563eb;
+        }
+
+
+        /* =================================================
+           TESTIMONIALS
+           ================================================= */
+
+        .stories-section {
+            background: #ffffff;
+        }
+
+        .stories-header {
+            display: flex;
+
+            align-items: end;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .story-controls {
+            display: flex;
+
+            gap: 8px;
+        }
+
+        .story-btn {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid #dbe4f0;
+
+            background: #ffffff;
+
+            color: #2563eb;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+        }
+
+        .story-btn:hover {
+            background: #2563eb;
+
+            color: #ffffff;
+
+            transform:
+                translateY(-2px);
+        }
+
+        .testimonial-window {
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+
+            transition:
+                transform 0.55s ease;
+        }
+
+        .testimonial {
+            min-width: 33.3333%;
+
+            padding: 12px;
+        }
+
+        .testimonial-inner {
+            height: 100%;
+
+            border:
+                1px solid #e3ebf7;
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            background: #ffffff;
+
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-inner:hover {
+            transform:
+                translateY(-6px);
+
+            border-color:
+                #bfdbfe;
+
+            box-shadow:
+                0 15px 35px
+                rgba(37, 99, 235, 0.10);
+        }
+
+        .person {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .person-avatar {
+            width: 46px;
+            height: 46px;
+
+            border-radius: 50%;
+
+            background: #eaf3ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 800;
+        }
+
+        .person-name {
+            font-weight: 800;
+        }
+
+        .person-role {
+            font-size: 0.78rem;
+
+            color: #64748b;
+
+            margin-top: 2px;
+        }
+
+        .stars {
+            color: #f59e0b;
+
+            margin-top: 18px;
+
+            font-size: 0.8rem;
+        }
+
+        .testimonial-text {
+            color: #64748b;
+
+            line-height: 1.7;
+
+            margin-top: 14px;
+
+            font-size: 0.93rem;
+        }
+
+        .story-dots {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            margin-top: 25px;
+        }
+
+        .story-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #cbd5e1;
+
+            transition: all 0.25s ease;
+        }
+
+        .story-dot.active {
+            width: 22px;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+        }
+
+
+        /* =================================================
+           CONTACT SECTION
+           ================================================= */
+
+        .contact-section {
+            padding: 80px 0;
+
+            background: #f7faff;
+        }
+
+        .contact-content {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 35px;
+
+            align-items: stretch;
+        }
+
+        .contact-info {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            padding: 22px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e3ebf7;
+
+            border-radius: 18px;
+
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform:
+                translateY(-5px);
+
+            border-color:
+                #bfdbfe;
+
+            box-shadow:
+                0 12px 30px
+                rgba(37, 99, 235, 0.08);
+        }
+
+        .feature-card-icon {
+            width: 52px;
+            height: 52px;
+
+            flex-shrink: 0;
+
+            border-radius: 14px;
+
+            background: #eaf3ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 1.2rem;
+        }
+
+        .contact-item h3 {
+            margin: 0;
+
+            font-size: 1.05rem;
+        }
+
+        .contact-item p {
+            margin-top: 5px;
+
+            color: #64748b;
+
+            line-height: 1.5;
+
+            font-size: 0.9rem;
+        }
+
+        .contact-action {
+            background: #ffffff;
+
+            border:
+                1px solid #e3ebf7;
+
+            border-radius: 22px;
+
+            padding: 35px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            transition: all 0.3s ease;
+        }
+
+        .contact-action:hover {
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 15px 40px
+                rgba(37, 99, 235, 0.08);
+        }
+
+        .contact-action h3 {
+            font-size: 1.6rem;
+
+            margin-bottom: 10px;
+        }
+
+        .contact-action p {
+            color: #64748b;
+
+            line-height: 1.7;
+
+            margin-bottom: 22px;
+        }
+
+        .contact-action .btn {
+            width: fit-content;
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+           ================================================= */
+
+        @media (max-width: 900px) {
+
+            .steps-wrapper {
+                grid-template-columns: 1fr;
+
+                gap: 10px;
+            }
+
+            .steps-line {
+                display: none;
+            }
+
+            .spotlight {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial {
+                min-width: 50%;
+            }
+
+            .hero-visual {
+                min-height: 360px;
+
+                margin-top: 30px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .home-section {
+                padding: 60px 0;
+            }
+
+            .hero-title {
+                font-size: 2.7rem;
+
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-student {
+                width: 210px;
+                height: 270px;
+            }
+
+            .student-icon {
+                width: 95px;
+                height: 95px;
+
+                font-size: 3rem;
+            }
+
+            .floating-note {
+                font-size: 0.72rem;
+
+                padding:
+                    9px 11px;
+            }
+
+            .floating-note.one {
+                left: 0;
+            }
+
+            .floating-note.two {
+                right: 0;
+            }
+
+            .floating-note.three {
+                left: 3%;
+            }
+
+            .spotlight {
+                padding: 20px;
+            }
+
+            .spotlight-image {
+                min-height: 200px;
+            }
+
+            .stories-header {
+                align-items: start;
+
+                flex-direction: column;
+            }
+
+            .testimonial {
+                min-width: 100%;
+            }
+
+            .contact-section {
+                padding: 60px 0;
+            }
+
+            .contact-action {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         ACCESSIBILITY
+         ===================================================== -->
+
+    <a
+        class="skip-link"
+        href="#main-content"
+    >
+        Skip to main content
+    </a>
+
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <header>
+
+        <nav
+            class="navbar"
+            data-sticky
+            aria-label="Primary navigation"
+        >
+
+            <div
+                class="container d-flex items-center justify-between"
+            >
+
+
+                <!-- Brand -->
+
+                <a
+                    class="navbar-brand"
+                    href="#home"
+                    aria-label="ScholarBridge home"
+                >
+                    <span>ScholarBridge</span>
+                </a>
+
+
+                <!-- Mobile menu -->
+
+                <button
+                    class="navbar-toggle btn-icon"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="primary-menu"
+                    aria-expanded="false"
+                >
+
+                    <span
+                        class="icon"
+                        aria-hidden="true"
+                    >
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Navigation -->
+
+                <ul
+                    class="navbar-nav"
+                    id="primary-menu"
+                >
+
+                    <li>
+
+                        <a
+                            class="navbar-link active"
+                            href="#home"
+                        >
+                            Home
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            class="navbar-link"
+                            href="#scholarships"
+                        >
+                            Scholarships
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            class="navbar-link"
+                            href="#how-it-works"
+                        >
+                            How It Works
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            class="navbar-link"
+                            href="#stories"
+                        >
+                            Stories
+                        </a>
+
+                    </li>
+
+
+                    <!-- FIXED: Contact now matches id="contact" -->
+
+                    <li>
+
+                        <a
+                            class="navbar-link"
+                            href="#contact"
+                        >
+                            Contact
+                        </a>
+
+                    </li>
+
+                </ul>
+
+
+                <!-- Login -->
+
+                <div class="navbar-actions">
+
+                    <a
+                        class="btn btn-primary btn-sm"
+                        href="pages/login.html"
+                    >
+
+                        <i
+                            class="fa-solid fa-right-to-bracket"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>Login</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <main id="main-content">
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <section
+            id="home"
+            class="home-hero"
+            aria-labelledby="hero-title"
+        >
+
+            <div class="container py-7">
+
+                <div class="row items-center">
+
+
+                    <!-- Hero text -->
+
+                    <div class="col-7 hero-content">
+
+                        <div class="hero-label">
+
+                            <i
+                                class="fa-solid fa-graduation-cap"
+                                aria-hidden="true"
+                            ></i>
+
+                            Scholarship made simpler
+
+                        </div>
+
+
+                        <h1
+                            id="hero-title"
+                            class="hero-title"
+                        >
+
+                            Find the right
+                            <span>scholarship.</span>
+
+                            <br>
+
+                            Build your future.
+
+                        </h1>
+
+
+                        <p class="hero-description">
+
+                            Discover scholarships, check your eligibility
+                            and keep track of your application — all from
+                            one simple place.
+
+                        </p>
+
+
+                        <div
+                            class="d-flex gap-3 flex-wrap hero-buttons"
+                        >
+
+                            <a
+                                class="btn btn-primary btn-lg"
+                                href="#scholarships"
+                            >
+
+                                <i
+                                    class="fa-solid fa-magnifying-glass"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Explore Scholarships
+
+                            </a>
+
+
+                            <a
+                                class="btn btn-outline btn-lg"
+                                href="#how-it-works"
+                            >
+
+                                <i
+                                    class="fa-solid fa-arrow-down"
+                                    aria-hidden="true"
+                                ></i>
+
+                                How It Works
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Hero visual -->
+
+                    <div class="col-5">
+
+                        <div class="hero-visual">
+
+                            <div class="hero-circle"></div>
+
+
+                            <div class="hero-student">
+
+                                <div class="student-icon">
+
+                                    <i
+                                        class="fa-solid fa-user-graduate"
+                                        aria-hidden="true"
+                                    ></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="floating-note one">
+
+                                <i
+                                    class="fa-solid fa-circle-check"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Eligibility checked
+
+                            </div>
+
+
+                            <div class="floating-note two">
+
+                                <i
+                                    class="fa-solid fa-award"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Scholarship found
+
+                            </div>
+
+
+                            <div class="floating-note three">
+
+                                <i
+                                    class="fa-solid fa-chart-line"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Track application
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             3 EASY STEPS
+             ================================================= -->
+
+        <section
+            id="how-it-works"
+            class="home-section steps-section"
+            aria-labelledby="steps-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-kicker">
+                        How it works
+                    </div>
+
+                    <h2 id="steps-title">
+                        3 easy steps to get started
+                    </h2>
+
+                    <p>
+                        No complicated process. Just create your profile,
+                        find what fits and apply.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-wrapper">
+
+                    <div class="steps-line"></div>
+
+
+                    <!-- Step 1 -->
+
+                    <article class="step-item">
+
+                        <div class="step-icon">
+
+                            <i
+                                class="fa-solid fa-user-plus"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        <h3>
+
+                            <span class="step-number">
+                                1
+                            </span>
+
+                            Sign Up
+
+                        </h3>
+
+                        <p>
+                            Create your ScholarBridge account and
+                            get started.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Step 2 -->
+
+                    <article class="step-item">
+
+                        <div class="step-icon">
+
+                            <i
+                                class="fa-solid fa-id-card"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        <h3>
+
+                            <span class="step-number">
+                                2
+                            </span>
+
+                            Complete Profile
+
+                        </h3>
+
+                        <p>
+                            Add your academic and personal details
+                            once.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Step 3 -->
+
+                    <article class="step-item">
+
+                        <div class="step-icon">
+
+                            <i
+                                class="fa-solid fa-magnifying-glass"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        <h3>
+
+                            <span class="step-number">
+                                3
+                            </span>
+
+                            Search & Apply
+
+                        </h3>
+
+                        <p>
+                            Find suitable scholarships and apply
+                            with confidence.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SCHOLARSHIP SPOTLIGHT
+             ================================================= -->
+
+        <section
+            id="scholarships"
+            class="home-section spotlight-section"
+            aria-labelledby="spotlight-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-kicker">
+                        Featured opportunity
+                    </div>
+
+                    <h2 id="spotlight-title">
+                        Something worth checking out
+                    </h2>
+
+                </div>
+
+
+                <article class="spotlight">
+
+
+                    <!-- Visual -->
+
+                    <div class="spotlight-image">
+
+                        <i
+                            class="fa-solid fa-graduation-cap"
+                            aria-hidden="true"
+                        ></i>
+
+                    </div>
+
+
+                    <!-- Content -->
+
+                    <div>
+
+                        <div class="spotlight-label">
+                            Academic Excellence
+                        </div>
+
+                        <h3>
+                            Academic Excellence Scholarship
+                        </h3>
+
+                        <p>
+                            A sample scholarship opportunity for students
+                            who want financial support for their education
+                            and have strong academic performance.
+                        </p>
+
+
+                        <div class="spotlight-details">
+
+                            <div class="spotlight-detail">
+
+                                <i
+                                    class="fa-solid fa-circle-check"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Academic eligibility
+
+                            </div>
+
+
+                            <div class="spotlight-detail">
+
+                                <i
+                                    class="fa-solid fa-file-lines"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Online application
+
+                            </div>
+
+
+                            <div class="spotlight-detail">
+
+                                <i
+                                    class="fa-solid fa-calendar"
+                                    aria-hidden="true"
+                                ></i>
+
+                                Check deadline
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mt-5">
+
+                            <a
+                                class="btn btn-primary"
+                                href="login.html"
+                            >
+
+                                View Scholarship
+
+                                <i
+                                    class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"
+                                ></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STUDENT / ADVISOR / VERIFIER STORIES
+             ================================================= -->
+
+        <section
+            id="stories"
+            class="home-section stories-section"
+            aria-labelledby="stories-title"
+        >
+
+            <div class="container">
+
+
+                <div class="stories-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-kicker">
+                            Community voices
+                        </div>
+
+                        <h2 id="stories-title">
+                            What people say about the journey
+                        </h2>
+
+                        <p>
+                            A few sample experiences from students,
+                            advisors and verifiers.
+                        </p>
+
+                    </div>
+
+
+                    <div class="story-controls">
+
+                        <button
+                            class="story-btn"
+                            id="story-prev"
+                            type="button"
+                            aria-label="Previous testimonial"
+                        >
+
+                            <i
+                                class="fa-solid fa-arrow-left"
+                                aria-hidden="true"
+                            ></i>
+
+                        </button>
+
+
+                        <button
+                            class="story-btn"
+                            id="story-next"
+                            type="button"
+                            aria-label="Next testimonial"
+                        >
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="testimonial-window">
+
+                    <div
+                        class="testimonial-track"
+                        id="testimonial-track"
+                    >
+
+
+                        <!-- 1 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        AS
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Aditi Shah
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    Finding scholarships feels much easier
+                                    when everything is in one place.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 2 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        RK
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Rohan Kulkarni
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    I like that I can see what stage my
+                                    scholarship application is at.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 3 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        NV
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Neha Verma
+                                        </div>
+
+                                        <div class="person-role">
+                                            Academic Advisor
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    A clear profile makes it easier to
+                                    guide students towards suitable options.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 4 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        RS
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Rohit Sharma
+                                        </div>
+
+                                        <div class="person-role">
+                                            Verifier
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    Having documents connected with the
+                                    application makes verification simpler.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 5 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        PM
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Priya Mehta
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    The process feels less confusing because
+                                    each step is easy to understand.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 6 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        AK
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Ankit Joshi
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    I don't have to search through different
+                                    places to understand an opportunity.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 7 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        SM
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Sneha More
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    The application tracking idea is
+                                    especially useful for students.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 8 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        VS
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Vikram Singh
+                                        </div>
+
+                                        <div class="person-role">
+                                            Academic Advisor
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    Students can understand the requirements
+                                    before spending time on an application.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 9 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        KP
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Kavya Patil
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    The interface makes the scholarship
+                                    journey feel straightforward.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 10 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        AM
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Arjun Mehta
+                                        </div>
+
+                                        <div class="person-role">
+                                            Verifier
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    Keeping verification information organized
+                                    can save unnecessary back-and-forth.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 11 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        DS
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Divya Shah
+                                        </div>
+
+                                        <div class="person-role">
+                                            Student
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    It gives students a better idea of
+                                    what they need to do next.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- 12 -->
+
+                        <article class="testimonial">
+
+                            <div class="testimonial-inner">
+
+                                <div class="person">
+
+                                    <div class="person-avatar">
+                                        MS
+                                    </div>
+
+                                    <div>
+
+                                        <div class="person-name">
+                                            Manish Shah
+                                        </div>
+
+                                        <div class="person-role">
+                                            Academic Advisor
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stars">
+                                    ★★★★★
+                                </div>
+
+                                <p class="testimonial-text">
+                                    A single scholarship portal can make
+                                    the overall process much easier to follow.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="story-dots"
+                    id="story-dots"
+                    aria-hidden="true"
+                ></div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTACT
+             ================================================= -->
+
+        <section
+            id="contact"
+            class="contact-section"
+            aria-labelledby="contact-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-kicker">
+
+                        Get in touch
+
+                    </div>
+
+                    <h2 id="contact-title">
+                        Have a question?
+                    </h2>
+
+                    <p>
+                        Need help understanding scholarships or the
+                        application process? We're here to help.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-content">
+
+
+                    <!-- Contact information -->
+
+                    <div class="contact-info">
+
+
+                        <div class="contact-item">
+
+                            <div
+                                class="feature-card-icon"
+                                aria-hidden="true"
+                            >
+
+                                <i
+                                    class="fa-solid fa-envelope"
+                                ></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Email
+                                </h3>
+
+                                <p>
+                                    support@scholarbridge.com
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div
+                                class="feature-card-icon"
+                                aria-hidden="true"
+                            >
+
+                                <i
+                                    class="fa-solid fa-circle-question"
+                                ></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Need help?
+                                </h3>
+
+                                <p>
+                                    Ask us about scholarships, eligibility
+                                    or application tracking.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Contact action -->
+
+                    <div class="contact-action">
+
+                        <h3>
+                            Let's make the scholarship journey easier.
+                        </h3>
+
+                        <p>
+                            Explore scholarships and keep track of your
+                            application with ScholarBridge.
+                        </p>
+
+                        <a
+                            href="pages/login.html"
+                            class="btn btn-primary"
+                        >
+
+                            <i
+                                class="fa-solid fa-right-to-bracket"
+                                aria-hidden="true"
+                            ></i>
+
+                            Login to ScholarBridge
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div
+                class="d-flex items-center justify-between flex-wrap gap-3"
+            >
+
+
+                <div>
+
+                    <p class="text-small">
+
+                        <strong>
+                            ScholarBridge
+                        </strong>
+
+                    </p>
+
+                    <p class="text-small">
+
+                        Scholarship Application,
+                        Verification & Disbursement Portal
+
+                    </p>
+
+                </div>
+
+
+                <nav
+                    class="footer-links"
+                    aria-label="Footer navigation"
+                >
+
+                    <a href="#home">
+                        Home
+                    </a>
+
+                    <a href="#scholarships">
+                        Scholarships
+                    </a>
+
+                    <a href="#how-it-works">
+                        How It Works
+                    </a>
+
+                    <a href="#stories">
+                        Stories
+                    </a>
+
+                    <a href="#contact">
+                        Contact
+                    </a>
+
+                    <a href="pages/login.html">
+                        Login
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <hr>
+
+
+            <p class="text-small">
+
+                &copy; 2026 ScholarBridge.
+
+                Scholarship application, verification
+                and disbursement management.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         SHARED JAVASCRIPT
+         ===================================================== -->
+
+    <script
+        src="assets/js/common.js"
+        defer
+    ></script>
+
+
+
+    <!-- =====================================================
+         TESTIMONIAL SLIDER
+         ===================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const track =
+                    document.getElementById(
+                        "testimonial-track"
+                    );
+
+                const previous =
+                    document.getElementById(
+                        "story-prev"
+                    );
+
+                const next =
+                    document.getElementById(
+                        "story-next"
+                    );
+
+                const dotsContainer =
+                    document.getElementById(
+                        "story-dots"
+                    );
+
+                const testimonials =
+                    document.querySelectorAll(
+                        ".testimonial"
+                    );
+
+
+                if (
+                    !track ||
+                    !previous ||
+                    !next ||
+                    !dotsContainer ||
+                    testimonials.length === 0
+                ) {
+
+                    return;
+
+                }
+
+
+                let currentPage = 0;
+
+
+                /* =========================================
+                   Number of cards shown at once
+                   ========================================= */
+
+                function getCardsPerPage() {
+
+                    if (
+                        window.innerWidth <= 650
+                    ) {
+
+                        return 1;
+
+                    }
+
+
+                    if (
+                        window.innerWidth <= 900
+                    ) {
+
+                        return 2;
+
+                    }
+
+
+                    return 3;
+
+                }
+
+
+                /* =========================================
+                   Total number of pages
+                   ========================================= */
+
+                function getTotalPages() {
+
+                    return Math.ceil(
+                        testimonials.length /
+                        getCardsPerPage()
+                    );
+
+                }
+
+
+                /* =========================================
+                   Create slider dots
+                   ========================================= */
+
+                function createDots() {
+
+                    dotsContainer.innerHTML = "";
+
+                    const totalPages =
+                        getTotalPages();
+
+
+                    for (
+                        let i = 0;
+                        i < totalPages;
+                        i++
+                    ) {
+
+                        const dot =
+                            document.createElement(
+                                "span"
+                            );
+
+                        dot.className =
+                            "story-dot";
+
+
+                        if (
+                            i === currentPage
+                        ) {
+
+                            dot.classList.add(
+                                "active"
+                            );
+
+                        }
+
+
+                        dotsContainer.appendChild(
+                            dot
+                        );
+
+                    }
+
+                }
+
+
+                /* =========================================
+                   Update slider position
+                   ========================================= */
+
+                function updateSlider() {
+
+                    const cardsPerPage =
+                        getCardsPerPage();
+
+                    const totalPages =
+                        getTotalPages();
+
+
+                    if (
+                        currentPage >= totalPages
+                    ) {
+
+                        currentPage =
+                            totalPages - 1;
+
+                    }
+
+
+                    /*
+                     * Each card has a width of 1/3,
+                     * 1/2 or 100% depending on screen size.
+                     */
+
+                    const movePercentage =
+                        currentPage *
+                        (100 / cardsPerPage) *
+                        cardsPerPage;
+
+
+                    track.style.transform =
+                        `translateX(-${movePercentage}%)`;
+
+
+                    const dots =
+                        document.querySelectorAll(
+                            ".story-dot"
+                        );
+
+
+                    dots.forEach(
+                        function (dot, index) {
+
+                            dot.classList.toggle(
+                                "active",
+                                index === currentPage
+                            );
+
+                        }
+                    );
+
+                }
+
+
+                /* =========================================
+                   Previous button
+                   ========================================= */
+
+                previous.addEventListener(
+                    "click",
+                    function () {
+
+                        const totalPages =
+                            getTotalPages();
+
+
+                        currentPage--;
+
+
+                        if (
+                            currentPage < 0
+                        ) {
+
+                            currentPage =
+                                totalPages - 1;
+
+                        }
+
+
+                        updateSlider();
+
+                    }
+                );
+
+
+                /* =========================================
+                   Next button
+                   ========================================= */
+
+                next.addEventListener(
+                    "click",
+                    function () {
+
+                        const totalPages =
+                            getTotalPages();
+
+
+                        currentPage++;
+
+
+                        if (
+                            currentPage >= totalPages
+                        ) {
+
+                            currentPage = 0;
+
+                        }
+
+
+                        updateSlider();
+
+                    }
+                );
+
+
+                /* =========================================
+                   Responsive resize
+                   ========================================= */
+
+                window.addEventListener(
+                    "resize",
+                    function () {
+
+                        createDots();
+
+                        updateSlider();
+
+                    }
+                );
+
+
+                /* Initial setup */
+
+                createDots();
+
+                updateSlider();
+
+
+                /* =========================================
+                   Automatic slider
+                   ========================================= */
+
+                let autoSlide =
+                    setInterval(
+                        function () {
+
+                            const totalPages =
+                                getTotalPages();
+
+
+                            currentPage++;
+
+
+                            if (
+                                currentPage >= totalPages
+                            ) {
+
+                                currentPage = 0;
+
+                            }
+
+
+                            updateSlider();
+
+                        },
+                        5000
+                    );
+
+
+                /* =========================================
+                   Pause slider on hover
+                   ========================================= */
+
+                const storiesSection =
+                    document.getElementById(
+                        "stories"
+                    );
+
+
+                if (storiesSection) {
+
+                    storiesSection.addEventListener(
+                        "mouseenter",
+                        function () {
+
+                            clearInterval(
+                                autoSlide
+                            );
+
+                        }
+                    );
+
+
+                    storiesSection.addEventListener(
+                        "mouseleave",
+                        function () {
+
+                            autoSlide =
+                                setInterval(
+                                    function () {
+
+                                        const totalPages =
+                                            getTotalPages();
+
+
+                                        currentPage++;
+
+
+                                        if (
+                                            currentPage >=
+                                            totalPages
+                                        ) {
+
+                                            currentPage = 0;
+
+                                        }
+
+
+                                        updateSlider();
+
+                                    },
+                                    5000
+                                );
+
+                        }
+                    );
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+
+</body>
+
+</html>
