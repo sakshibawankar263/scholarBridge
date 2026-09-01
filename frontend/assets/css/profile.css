@@ -1,538 +1,733 @@
 /* ============================================================
-   ScholarBridge
-   Student Profile Page
-   Profile CSS
+   SCHOLARBRIDGE
+   STUDENT PROFILE PAGE
+   PROFILE-SPECIFIC STYLES
    ============================================================ */
 
 
 /* ============================================================
-   PAGE SHELL
+   1. PROFILE LAYOUT
    ============================================================ */
 
-.page-shell {
-  display: flex;
-  align-items: flex-start;
-  min-height: 100vh;
-  width: 100%;
-  background: var(--color-bg);
-}
+.profile-layout {
+    --profile-blue: #2563EB;
+    --profile-blue-dark: #1D4ED8;
+    --profile-blue-soft: #EFF6FF;
+    --profile-blue-border: #DBEAFE;
+    --profile-black: #0F172A;
+    --profile-text: #334155;
+    --profile-muted: #64748B;
+    --profile-white: #FFFFFF;
+    --profile-border: #E2E8F0;
 
-.main-content {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
+    min-height: 100vh;
+    width: 100%;
+    background: #F8FAFC;
 }
 
 
 /* ============================================================
-   TOP HEADER
+   2. SIDEBAR
+   Fixed desktop sidebar.
+   Content receives matching left margin.
+   This prevents overlap completely.
+   ============================================================ */
+
+.profile-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 260px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
+
+    z-index: 1000;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-shadow: 4px 0 18px rgba(15, 23, 42, 0.04);
+}
+
+
+/* ============================================================
+   3. SIDEBAR BRAND
+   ============================================================ */
+
+.profile-sidebar-brand {
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 22px;
+
+    border-bottom: 1px solid #E2E8F0;
+
+    flex-shrink: 0;
+}
+
+.profile-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--profile-black);
+
+    text-decoration: none;
+}
+
+.profile-brand-link:hover {
+    color: var(--profile-black);
+    text-decoration: none;
+}
+
+.profile-brand-icon {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: var(--profile-blue);
+    color: #FFFFFF;
+
+    font-size: 16px;
+
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.20);
+}
+
+.profile-brand-text {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+
+    color: var(--profile-black);
+}
+
+
+/* ============================================================
+   4. SIDEBAR NAVIGATION
+   ============================================================ */
+
+.profile-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 20px 14px;
+
+    flex: 1;
+}
+
+.profile-nav-label {
+    padding: 0 12px 10px;
+
+    color: #94A3B8;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   5. SIDEBAR LINKS
+   ============================================================ */
+
+.profile-sidebar-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 0 12px;
+
+    gap: 12px;
+
+    border-radius: 9px;
+
+    color: #64748B;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.profile-sidebar-link:hover {
+    background: #F8FAFC;
+
+    color: var(--profile-black);
+
+    text-decoration: none;
+
+    transform: translateX(2px);
+}
+
+
+/* ============================================================
+   ACTIVE SIDEBAR LINK
+   ============================================================ */
+
+.profile-sidebar-link.is-active {
+    background: #EFF6FF;
+    color: var(--profile-blue);
+    font-weight: 600;
+}
+
+.profile-sidebar-link.is-active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+
+    width: 3px;
+
+    background: var(--profile-blue);
+
+    border-radius: 0 3px 3px 0;
+}
+
+
+/* ============================================================
+   SIDEBAR ICON
+   ============================================================ */
+
+.profile-sidebar-icon {
+    width: 22px;
+    height: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 14px;
+
+    color: inherit;
+}
+
+.profile-sidebar-text {
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   6. SIDEBAR FOOTER
+   ============================================================ */
+
+.profile-sidebar-footer {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 14px;
+
+    padding: 12px;
+
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+
+    background: #F8FAFC;
+
+    flex-shrink: 0;
+}
+
+.profile-sidebar-footer-icon {
+    width: 30px;
+    height: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #FFFFFF;
+
+    color: var(--profile-blue);
+
+    border: 1px solid #DBEAFE;
+
+    flex-shrink: 0;
+
+    font-size: 13px;
+}
+
+.profile-sidebar-footer strong {
+    display: block;
+
+    color: var(--profile-black);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profile-sidebar-footer span {
+    display: block;
+
+    margin-top: 1px;
+
+    color: var(--profile-muted);
+
+    font-size: 9px;
+}
+
+
+/* ============================================================
+   7. MAIN CONTENT
+   IMPORTANT:
+   margin-left exactly matches sidebar width.
+   This is what prevents desktop overlap.
+   ============================================================ */
+
+.profile-content {
+    width: calc(100% - 260px);
+
+    min-width: 0;
+
+    margin-left: 260px;
+}
+
+
+/* ============================================================
+   8. TOP HEADER
    ============================================================ */
 
 .profile-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+    position: relative;
 
-  min-height: 72px;
-  padding: var(--space-4) var(--space-6);
+    min-height: 76px;
 
-  background:
-    linear-gradient(
-      120deg,
-      #4f46e5 0%,
-      #6366f1 42%,
-      #8b5cf6 72%,
-      #a78bfa 100%
-    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-  color: var(--color-white);
+    gap: 20px;
 
-  box-shadow: 0 4px 18px rgba(79, 70, 229, 0.12);
+    padding: 15px 32px;
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid #E2E8F0;
+
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+
+    z-index: 10;
 }
 
 .profile-header-left {
-  min-width: 0;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
 }
 
 .profile-header-left h1 {
-  margin: 0;
+    margin: 0;
 
-  color: var(--color-white);
+    color: var(--profile-black);
 
-  font-size: 1.375rem;
-  font-weight: 600;
-  letter-spacing: -0.4px;
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.4px;
 }
 
 .profile-header-left p {
-  margin: 3px 0 0;
+    margin: 4px 0 0;
 
-  color: var(--color-white);
-  opacity: 0.82;
+    color: var(--profile-muted);
 
-  font-size: 0.8125rem;
+    font-size: 11px;
+
+    line-height: 1.4;
 }
+
+
+/* ============================================================
+   HEADER USER
+   ============================================================ */
 
 .profile-header-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.profile-header-user {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.profile-header-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #EFF6FF;
+
+    border: 1px solid #BFDBFE;
+
+    color: var(--profile-blue);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-header-user-text {
+    display: flex;
+    flex-direction: column;
+
+    line-height: 1.2;
+}
+
+.profile-header-user-text strong {
+    color: var(--profile-black);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-header-user-text small {
+    margin-top: 2px;
+
+    color: var(--profile-muted);
+
+    font-size: 10px;
 }
 
 
 /* ============================================================
-   NOTIFICATION BUTTON
+   MOBILE MENU BUTTON
+   Hidden on desktop.
    ============================================================ */
 
-.icon-btn {
-  position: relative;
+.profile-mobile-menu {
+    display: none;
 
-  width: 38px;
-  height: 38px;
+    width: 38px;
+    height: 38px;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+    align-items: center;
+    justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  border-radius: 11px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
 
-  background: rgba(255, 255, 255, 0.13);
-  color: var(--color-white);
+    background: #FFFFFF;
 
-  backdrop-filter: blur(8px);
+    color: var(--profile-black);
 
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.icon-btn:hover {
-  background: rgba(255, 255, 255, 0.23);
-  border-color: rgba(255, 255, 255, 0.50);
-
-  color: var(--color-white);
-
-  transform: translateY(-2px);
+    cursor: pointer;
 }
 
 
 /* ============================================================
-   MINI PROFILE
-   ============================================================ */
-
-.mini-profile {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.mini-avatar {
-  width: 36px;
-  height: 36px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: var(--radius-full);
-
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-
-  color: var(--color-white);
-
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.mini-profile-text {
-  display: flex;
-  flex-direction: column;
-
-  line-height: 1.2;
-}
-
-.mini-name {
-  color: var(--color-white);
-
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.mini-role {
-  margin-top: 2px;
-
-  color: rgba(255, 255, 255, 0.72);
-
-  font-size: 0.6875rem;
-}
-
-
-/* ============================================================
-   MAIN PROFILE AREA
+   9. PROFILE MAIN
    ============================================================ */
 
 .profile-main {
-  width: 100%;
-  min-width: 0;
+    width: 100%;
 
-  padding: 24px 28px 32px;
+    padding: 26px 30px 34px;
 
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+    display: flex;
+    flex-direction: column;
 
-  background:
-    radial-gradient(
-      circle at 90% 5%,
-      rgba(139, 92, 246, 0.06),
-      transparent 24%
-    ),
-    radial-gradient(
-      circle at 5% 70%,
-      rgba(59, 130, 246, 0.035),
-      transparent 22%
-    ),
-    var(--color-bg);
+    gap: 20px;
 
-  box-sizing: border-box;
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(37, 99, 235, 0.045),
+            transparent 25%
+        ),
+        #F8FAFC;
+
+    box-sizing: border-box;
 }
 
 
 /* ============================================================
-   PROFILE INTRO
+   10. PROFILE INTRO
    ============================================================ */
 
 .profile-intro {
-  width: 100%;
-  box-sizing: border-box;
+    width: 100%;
+    min-height: 108px;
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    display: flex;
+    align-items: center;
 
-  gap: var(--space-4);
+    padding: 20px 24px;
 
-  padding: 20px 22px;
+    background:
+        linear-gradient(
+            110deg,
+            #EFF6FF 0%,
+            #FFFFFF 58%
+        );
 
-  background:
-    linear-gradient(
-      110deg,
-      rgba(79, 70, 229, 0.07),
-      rgba(139, 92, 246, 0.045),
-      var(--color-card-bg)
-    );
+    border: 1px solid #DBEAFE;
+    border-radius: 15px;
 
-  border: 1px solid rgba(79, 70, 229, 0.14);
-  border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
 
-  box-shadow: var(--shadow-sm);
+    box-sizing: border-box;
 }
 
 .profile-intro-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+    display: flex;
+    align-items: center;
 
-  min-width: 0;
+    gap: 16px;
+
+    min-width: 0;
 }
 
 .profile-avatar {
-  width: 58px;
-  height: 58px;
+    width: 60px;
+    height: 60px;
 
-  flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+    flex-shrink: 0;
 
-  border-radius: var(--radius-full);
+    border-radius: 50%;
 
-  background:
-    linear-gradient(
-      135deg,
-      #4f46e5,
-      #7c3aed
-    );
+    background: var(--profile-blue);
 
-  color: var(--color-white);
+    color: #FFFFFF;
 
-  font-size: 1.375rem;
-  font-weight: 700;
+    font-size: 20px;
+    font-weight: 700;
 
-  box-shadow:
-    0 8px 18px rgba(79, 70, 229, 0.18);
+    box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.20);
 }
 
 .profile-intro-text {
-  min-width: 0;
+    min-width: 0;
 }
 
 .profile-intro-text h2 {
-  margin: 0;
+    margin: 0;
 
-  color: var(--color-text-primary);
+    color: var(--profile-black);
 
-  font-size: 1.125rem;
-  font-weight: 600;
+    font-size: 19px;
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+}
+
+.profile-meta-row {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 6px;
 }
 
 .profile-meta {
-  margin: 3px 0 0;
+    display: inline-flex;
+    align-items: center;
 
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+    gap: 6px;
 
-  color: var(--color-text-secondary);
+    color: #64748B;
 
-  font-size: 0.75rem;
-}
-
-.profile-meta + .profile-meta {
-  margin-left: var(--space-3);
+    font-size: 11px;
 }
 
 .profile-meta i {
-  color: #7c3aed;
-  font-size: 0.6875rem;
+    color: var(--profile-blue);
+
+    font-size: 10px;
 }
 
 
 /* ============================================================
-   EDIT PROFILE BUTTON
-   ============================================================ */
-
-.btn-edit-profile {
-  flex-shrink: 0;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  padding: 9px 14px;
-
-  background: #4f46e5;
-  border: 1px solid #4f46e5;
-  border-radius: 10px;
-
-  color: var(--color-white);
-
-  font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.btn-edit-profile:hover {
-  background: #4338ca;
-  border-color: #4338ca;
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 8px 18px rgba(79, 70, 229, 0.20);
-}
-
-
-/* ============================================================
-   ALTERNATING PROFILE ROWS
+   11. PROFILE ROW
    ============================================================ */
 
 .profile-row {
-  width: 100%;
+    width: 100%;
 
-  display: grid;
+    display: grid;
 
-  grid-template-columns:
-    minmax(0, 1.15fr)
-    minmax(260px, 0.85fr);
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(320px, 0.65fr);
 
-  gap: 20px;
+    gap: 20px;
 
-  align-items: stretch;
+    align-items: stretch;
 
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 
-/* ============================================================
-   NORMAL ROW
-   INFORMATION LEFT / TITLE RIGHT
-   ============================================================ */
-
-.profile-row:not(.profile-row--reverse) {
-  grid-template-columns:
-    minmax(0, 1.15fr)
-    minmax(260px, 0.85fr);
-}
-
-.profile-row:not(.profile-row--reverse) .info-panel {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.profile-row:not(.profile-row--reverse) .title-panel {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-
-/* ============================================================
-   REVERSE ROW
-   TITLE LEFT / INFORMATION RIGHT
-   ============================================================ */
-
+/* Reverse row */
 .profile-row.profile-row--reverse {
-  grid-template-columns:
-    minmax(260px, 0.85fr)
-    minmax(0, 1.15fr);
-}
-
-.profile-row.profile-row--reverse .title-panel {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.profile-row.profile-row--reverse .info-panel {
-  grid-column: 2;
-  grid-row: 1;
+    grid-template-columns:
+        minmax(320px, 0.65fr)
+        minmax(0, 1.35fr);
 }
 
 
 /* ============================================================
-   EQUAL PANEL HEIGHT
-   ============================================================ */
-
-.profile-row > .info-panel,
-.profile-row > .title-panel {
-  width: 100%;
-  min-width: 0;
-
-  height: 330px;
-  min-height: 330px;
-
-  box-sizing: border-box;
-}
-
-
-/* ============================================================
-   INFORMATION PANEL
+   12. INFORMATION PANEL
    ============================================================ */
 
 .info-panel {
-  display: flex;
-  flex-direction: column;
+    width: 100%;
+    min-width: 0;
 
-  padding: 22px;
+    min-height: 330px;
 
-  background:
-    linear-gradient(
-      145deg,
-      var(--color-card-bg) 0%,
-      rgba(99, 102, 241, 0.025) 100%
-    );
+    padding: 24px;
 
-  border: 1px solid rgba(79, 70, 229, 0.11);
-  border-radius: 16px;
+    display: flex;
+    flex-direction: column;
 
-  box-shadow: var(--shadow-sm);
+    background: #FFFFFF;
 
-  overflow: hidden;
+    border: 1px solid #E2E8F0;
 
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    border-radius: 15px;
+
+    box-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.035);
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
 }
 
 .info-panel:hover {
-  transform: translateY(-3px);
+    border-color: #BFDBFE;
 
-  border-color: rgba(79, 70, 229, 0.24);
+    box-shadow:
+        0 8px 22px rgba(15, 23, 42, 0.06);
 
-  box-shadow:
-    0 10px 26px rgba(31, 41, 55, 0.08);
+    transform: translateY(-2px);
 }
 
 
 /* ============================================================
-   INFORMATION PANEL HEADING
+   PANEL HEADING
    ============================================================ */
 
 .info-panel-heading {
-  margin: 0 0 16px;
+    margin: 0 0 18px;
 
-  color: #4f46e5;
+    color: var(--profile-blue);
 
-  font-size: 0.75rem;
-  font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
 
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+    line-height: 1.3;
+
+    letter-spacing: 0.06em;
+
+    text-transform: uppercase;
 }
 
 
 /* ============================================================
-   FIELD GRID
+   13. FIELD GRID
    ============================================================ */
 
 .field-grid {
-  flex: 1;
+    flex: 1;
 
-  display: grid;
+    display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
-  gap: 14px;
+    gap: 15px;
 
-  align-content: start;
+    align-content: start;
 
-  min-width: 0;
+    min-width: 0;
 }
 
 .field-group {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 
-  gap: 6px;
+    gap: 6px;
 
-  min-width: 0;
+    min-width: 0;
 }
 
 .field-group--full {
-  grid-column: 1 / -1;
+    grid-column: 1 / -1;
 }
 
 
 /* ============================================================
-   LABELS
+   LABEL
    ============================================================ */
 
-.field-group label,
-.field-label-static {
-  display: block;
+.field-group label {
+    display: block;
 
-  color: var(--color-text-secondary);
+    margin: 0;
 
-  font-size: 0.6875rem;
-  font-weight: 500;
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.3;
 }
 
 
@@ -542,56 +737,56 @@
 
 .field-group input,
 .field-group select {
-  width: 100%;
-  min-width: 0;
-  min-height: 40px;
+    width: 100%;
+    min-width: 0;
 
-  box-sizing: border-box;
+    height: 44px;
 
-  padding: 0 12px;
+    padding: 0 13px;
 
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
+    box-sizing: border-box;
 
-  background: var(--color-card-bg);
+    border: 1px solid #DDE5EF;
 
-  color: var(--color-text-primary);
+    border-radius: 9px;
 
-  font-family: inherit;
-  font-size: 0.8125rem;
+    background: #FFFFFF;
 
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+    color: var(--profile-black);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
 }
 
 .field-group input::placeholder {
-  color: var(--color-text-secondary);
+    color: #94A3B8;
 }
 
 .field-group input:hover,
 .field-group select:hover {
-  border-color: rgba(79, 70, 229, 0.28);
-  background: #ffffff;
+    border-color: #BFDBFE;
+    background: #FFFFFF;
 }
 
 .field-group input:focus,
 .field-group select:focus {
-  outline: none;
+    outline: none;
 
-  border-color: #6366f1;
+    border-color: var(--profile-blue);
 
-  box-shadow:
-    0 0 0 3px rgba(99, 102, 241, 0.10);
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
 }
 
 .field-group input[readonly] {
-  background: var(--color-bg);
-
-  color: var(--color-text-secondary);
-
-  cursor: default;
+    background: #F8FAFC;
+    color: #64748B;
 }
 
 
@@ -600,199 +795,120 @@
    ============================================================ */
 
 .field-group select {
-  appearance: none;
+    appearance: none;
 
-  background-image:
-    linear-gradient(
-      45deg,
-      transparent 50%,
-      var(--color-text-secondary) 50%
-    ),
-    linear-gradient(
-      135deg,
-      var(--color-text-secondary) 50%,
-      transparent 50%
-    );
+    background-image:
+        linear-gradient(
+            45deg,
+            transparent 50%,
+            #64748B 50%
+        ),
+        linear-gradient(
+            135deg,
+            #64748B 50%,
+            transparent 50%
+        );
 
-  background-position:
-    calc(100% - 18px) center,
-    calc(100% - 13px) center;
+    background-position:
+        calc(100% - 18px) center,
+        calc(100% - 13px) center;
 
-  background-size:
-    5px 5px,
-    5px 5px;
+    background-size:
+        5px 5px,
+        5px 5px;
 
-  background-repeat: no-repeat;
+    background-repeat: no-repeat;
 
-  padding-right: var(--space-6);
+    padding-right: 35px;
+
+    cursor: pointer;
 }
 
 
 /* ============================================================
-   STATUS DISPLAY
-   ============================================================ */
-
-.status-display {
-  min-height: 40px;
-
-  display: inline-flex;
-  align-items: center;
-
-  gap: 8px;
-
-  margin: 0;
-
-  color: var(--color-text-primary);
-
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-
-  flex-shrink: 0;
-
-  border-radius: var(--radius-full);
-
-  background: var(--color-success);
-
-  box-shadow:
-    0 0 0 4px rgba(34, 197, 94, 0.08);
-}
-
-
-/* ============================================================
-   TAGS
-   ============================================================ */
-
-.tag-group {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 7px;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-
-  padding: 6px 10px;
-
-  border: 1px solid rgba(79, 70, 229, 0.14);
-  border-radius: 999px;
-
-  background: rgba(99, 102, 241, 0.055);
-
-  color: #4f46e5;
-
-  font-size: 0.75rem;
-  font-weight: 500;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.tag:hover {
-  transform: translateY(-2px) rotate(-1deg);
-
-  border-color: #8b5cf6;
-
-  background: rgba(139, 92, 246, 0.10);
-
-  color: #7c3aed;
-}
-
-.tag.is-selected {
-  background:
-    linear-gradient(
-      135deg,
-      rgba(79, 70, 229, 0.12),
-      rgba(139, 92, 246, 0.10)
-    );
-
-  border-color: #6366f1;
-
-  color: #4f46e5;
-}
-
-
-/* ============================================================
-   TITLE / DOODLE PANEL
+   14. TITLE PANEL
    ============================================================ */
 
 .title-panel {
-  position: relative;
+    position: relative;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+    width: 100%;
+    min-width: 0;
 
-  padding: 24px;
+    min-height: 330px;
 
-  box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
 
-  overflow: hidden;
+    justify-content: space-between;
 
-  border-radius: 16px;
+    padding: 24px;
 
-  background: transparent;
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #F8FAFC 100%
+        );
+
+    border: 1px solid #E2E8F0;
+
+    box-sizing: border-box;
 }
 
 
 /* ============================================================
-   TITLE PANEL BACKGROUND
+   TITLE PANEL DECORATION
    ============================================================ */
 
 .title-panel::before {
-  content: "";
+    content: "";
 
-  position: absolute;
+    position: absolute;
 
-  width: 220px;
-  height: 220px;
+    width: 220px;
+    height: 220px;
 
-  right: -95px;
-  top: -95px;
+    right: -90px;
+    top: -100px;
 
-  border-radius: 50%;
+    border-radius: 50%;
 
-  background:
-    radial-gradient(
-      circle,
-      rgba(99, 102, 241, 0.10),
-      transparent 68%
-    );
+    background:
+        radial-gradient(
+            circle,
+            rgba(37, 99, 235, 0.11),
+            transparent 68%
+        );
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 .title-panel::after {
-  content: "";
+    content: "";
 
-  position: absolute;
+    position: absolute;
 
-  width: 90px;
-  height: 90px;
+    width: 100px;
+    height: 100px;
 
-  left: -45px;
-  bottom: -45px;
+    left: -50px;
+    bottom: -50px;
 
-  border-radius: 50%;
+    border-radius: 50%;
 
-  background:
-    radial-gradient(
-      circle,
-      rgba(245, 158, 11, 0.07),
-      transparent 70%
-    );
+    background:
+        radial-gradient(
+            circle,
+            rgba(37, 99, 235, 0.06),
+            transparent 70%
+        );
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 
@@ -800,486 +916,686 @@
    TITLE CONTENT
    ============================================================ */
 
-.title-panel > * {
-  position: relative;
-  z-index: 1;
+.title-content {
+    position: relative;
+
+    z-index: 2;
 }
 
 .eyebrow {
-  margin-bottom: 5px;
+    display: block;
 
-  color: #7c3aed;
+    margin-bottom: 6px;
 
-  font-size: 0.6875rem;
-  font-weight: 600;
+    color: var(--profile-blue);
 
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.09em;
+
+    text-transform: uppercase;
 }
 
 .title-panel h2 {
-  margin: 0;
+    margin: 0;
 
-  font-size: 1.55rem;
-  font-weight: 650;
+    color: var(--profile-black);
 
-  letter-spacing: -0.4px;
+    font-size: 25px;
+    font-weight: 700;
 
-  background:
-    linear-gradient(
-      100deg,
-      #4f46e5,
-      #7c3aed,
-      #8b5cf6
-    );
+    line-height: 1.25;
 
-  -webkit-background-clip: text;
-  background-clip: text;
-
-  color: transparent;
+    letter-spacing: -0.5px;
 }
 
 .title-panel p {
-  max-width: 31ch;
+    max-width: 36ch;
 
-  margin: 7px 0 0;
+    margin: 8px 0 0;
 
-  color: var(--color-text-secondary);
+    color: #64748B;
 
-  font-size: 0.8125rem;
-  line-height: 1.55;
+    font-size: 12px;
+
+    line-height: 1.6;
 }
 
 
 /* ============================================================
-   DOODLE AREA
+   15. IMAGE AREA
+   This fixes the "tiny image" problem.
+   Images now occupy a deliberate visual area.
    ============================================================ */
 
-.doodle {
-  position: relative;
+.doodle-image {
+    position: relative;
 
-  width: 100%;
-  height: 72px;
+    z-index: 2;
 
-  margin-top: 18px;
+    width: 100%;
 
-  display: flex;
-  align-items: flex-start;
+    min-height: 145px;
+
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(239, 246, 255, 0.85),
+            rgba(255, 255, 255, 0.95)
+        );
+}
+
+.doodle-image img {
+    display: block;
+
+    width: min(100%, 285px);
+
+    height: 155px;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    border-radius: 8px;
+
+    transform: scale(1.05);
+
+    transition:
+        transform 220ms ease;
+}
+
+.title-panel:hover .doodle-image img {
+    transform: scale(1.09);
 }
 
 
 /* ============================================================
-   DOODLE ICON
+   16. TAGS
    ============================================================ */
 
-.doodle-icon {
-  display: inline-flex;
+.tag-group {
+    display: flex;
 
-  align-items: center;
-  justify-content: center;
+    flex-wrap: wrap;
 
-  color: #7c3aed;
-
-  font-size: 1.8rem;
-
-  opacity: 0.70;
-
-  transform: rotate(-4deg);
-
-  transition:
-    transform 0.25s ease,
-    opacity 0.25s ease;
+    gap: 7px;
 }
 
-.title-panel:hover .doodle-icon {
-  transform:
-    rotate(-2deg)
-    translateY(-2px)
-    scale(1.04);
+.tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-  opacity: 0.88;
+    min-height: 34px;
+
+    padding: 0 12px;
+
+    border: 1px solid #BFDBFE;
+
+    border-radius: 999px;
+
+    background: #F8FBFF;
+
+    color: var(--profile-blue);
+
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
 }
 
+.tag:hover {
+    background: #EFF6FF;
 
-/* ============================================================
-   HAND-DRAWN UNDERLINE
-   ============================================================ */
+    border-color: #93C5FD;
 
-.doodle-underline {
-  display: block;
+    color: var(--profile-blue-dark);
 
-  width: 78px;
-  height: 10px;
-
-  margin-top: 8px;
-
-  border-bottom: 2px solid #8b5cf6;
-
-  border-radius: 50%;
-
-  opacity: 0.45;
-
-  transform: rotate(-2deg);
+    transform: translateY(-1px);
 }
 
+.tag.is-selected {
+    background: #EFF6FF;
 
-/* ============================================================
-   STAR
-   ============================================================ */
+    border-color: #60A5FA;
 
-.doodle-star {
-  position: absolute;
+    color: var(--profile-blue);
 
-  top: 0;
-  left: 52px;
-
-  color: #f59e0b;
-
-  font-size: 0.6875rem;
-
-  opacity: 0.75;
-
-  transform: rotate(12deg);
-
-  transition:
-    transform 0.25s ease;
-}
-
-.title-panel:hover .doodle-star {
-  transform:
-    rotate(25deg)
-    scale(1.12);
+    font-weight: 600;
 }
 
 
 /* ============================================================
-   ZIGZAG
-   ============================================================ */
-
-.doodle-zigzag {
-  display: block;
-
-  width: 82px;
-  height: 10px;
-
-  margin-top: 10px;
-
-  opacity: 0.55;
-
-  background-image:
-    linear-gradient(
-      135deg,
-      #8b5cf6 25%,
-      transparent 25%
-    ),
-    linear-gradient(
-      225deg,
-      #8b5cf6 25%,
-      transparent 25%
-    );
-
-  background-position:
-    0 0,
-    0 0;
-
-  background-size:
-    10px 10px,
-    10px 10px;
-
-  background-repeat: repeat-x;
-}
-
-
-/* ============================================================
-   SCHOLARSHIP DOODLE
-   ============================================================ */
-
-.doodle-scholarship {
-  position: relative;
-}
-
-.doodle-scholarship .doodle-star-sm {
-  position: absolute;
-
-  left: 44px;
-  top: 4px;
-
-  color: #f59e0b;
-
-  font-size: 0.625rem;
-}
-
-.doodle-scholarship .doodle-star-tiny {
-  position: absolute;
-
-  left: 62px;
-  top: 22px;
-
-  color: #60a5fa;
-
-  font-size: 0.5rem;
-
-  opacity: 0.65;
-}
-
-
-/* ============================================================
-   ACCOUNT DOODLE
-   ============================================================ */
-
-.doodle-account {
-  display: flex;
-  align-items: center;
-}
-
-.doodle-check {
-  margin-left: 10px;
-
-  color: #22c55e;
-
-  font-size: 0.75rem;
-
-  opacity: 0.80;
-}
-
-
-/* ============================================================
-   FOOTER
+   17. FOOTER
    ============================================================ */
 
 .profile-footer {
-  width: 100%;
-  box-sizing: border-box;
+    width: 100%;
 
-  margin-top: 2px;
+    min-height: 60px;
 
-  padding:
-    6px
-    2px
-    2px;
+    padding: 10px 30px;
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-  gap: var(--space-3);
+    gap: 15px;
 
-  color: var(--color-text-secondary);
+    border-top: 1px solid #E2E8F0;
 
-  font-size: 0.6875rem;
+    background: #FFFFFF;
+
+    color: #64748B;
+
+    font-size: 10px;
+
+    box-sizing: border-box;
 }
 
 .profile-footer p {
-  margin: 0;
+    margin: 0;
+
+    color: inherit;
+
+    font-size: inherit;
 }
 
 .profile-footer-note {
-  display: inline-flex;
-  align-items: center;
+    display: inline-flex;
+    align-items: center;
 
-  gap: 6px;
+    gap: 6px;
+
+    text-align: right;
+}
+
+.profile-footer-note i {
+    color: var(--profile-blue);
 }
 
 
 /* ============================================================
-   TABLET
+   18. LARGE DESKTOP
    ============================================================ */
 
-@media (max-width: 1024px) {
+@media (min-width: 1440px) {
 
-  .profile-main {
-    padding: 20px;
-    gap: 16px;
-  }
+    .profile-sidebar {
+        width: 270px;
+    }
 
-  .profile-row,
-  .profile-row.profile-row--reverse {
-    gap: 16px;
-  }
+    .profile-content {
+        width: calc(100% - 270px);
+        margin-left: 270px;
+    }
 
-  .profile-row > .info-panel,
-  .profile-row > .title-panel {
-    height: 310px;
-    min-height: 310px;
-  }
+    .profile-main {
+        padding: 30px 34px 38px;
+        gap: 22px;
+    }
 
-  .field-grid {
-    gap: 12px;
-  }
+    .profile-row {
+        grid-template-columns:
+            minmax(0, 1.35fr)
+            minmax(360px, 0.65fr);
 
-  .title-panel {
-    padding: 20px;
-  }
+        gap: 22px;
+    }
+
+    .profile-row.profile-row--reverse {
+        grid-template-columns:
+            minmax(360px, 0.65fr)
+            minmax(0, 1.35fr);
+    }
+
+    .info-panel,
+    .title-panel {
+        min-height: 350px;
+    }
+
+    .doodle-image {
+        min-height: 160px;
+    }
+
+    .doodle-image img {
+        width: min(100%, 320px);
+        height: 170px;
+    }
 }
 
 
 /* ============================================================
-   SMALL TABLET
+   19. TABLET / SMALL LAPTOP
    ============================================================ */
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
 
-  .profile-row,
-  .profile-row.profile-row--reverse {
-    grid-template-columns: 1fr;
+    .profile-sidebar {
+        width: 230px;
+    }
 
-    gap: 14px;
-  }
+    .profile-content {
+        width: calc(100% - 230px);
+        margin-left: 230px;
+    }
 
-  .profile-row .info-panel,
-  .profile-row .title-panel,
-  .profile-row.profile-row--reverse .info-panel,
-  .profile-row.profile-row--reverse .title-panel {
-    grid-column: 1;
-    grid-row: auto;
-  }
+    .profile-header {
+        padding-inline: 24px;
+    }
 
-  .profile-row > .info-panel,
-  .profile-row > .title-panel {
-    height: auto;
-    min-height: 300px;
-  }
+    .profile-main {
+        padding-inline: 20px;
+    }
+
+    .profile-row,
+    .profile-row.profile-row--reverse {
+        grid-template-columns:
+            minmax(0, 1.2fr)
+            minmax(270px, 0.8fr);
+
+        gap: 16px;
+    }
+
+    .profile-row.profile-row--reverse {
+        grid-template-columns:
+            minmax(270px, 0.8fr)
+            minmax(0, 1.2fr);
+    }
+
+    .title-panel h2 {
+        font-size: 22px;
+    }
+
+    .doodle-image img {
+        width: min(100%, 245px);
+    }
 }
 
 
 /* ============================================================
-   MOBILE
+   20. TABLET
+   At this point, don't squeeze two panels until they're
+   unreadable. Stack them.
    ============================================================ */
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
 
-  .profile-header {
-    min-height: auto;
+    .profile-sidebar {
+        width: 220px;
+    }
 
-    padding:
-      12px
-      16px;
+    .profile-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+    }
 
-    flex-wrap: wrap;
-  }
+    .profile-row,
+    .profile-row.profile-row--reverse {
+        grid-template-columns: 1fr;
 
-  .profile-header-left h1 {
-    font-size: 1.125rem;
-  }
+        gap: 14px;
+    }
 
-  .profile-header-left p {
-    font-size: 0.75rem;
-  }
+    .profile-row.profile-row--reverse .title-panel {
+        order: 1;
+    }
 
-  .mini-profile-text {
-    display: none;
-  }
+    .profile-row.profile-row--reverse .info-panel {
+        order: 2;
+    }
 
-  .profile-main {
-    padding: 16px;
-    gap: 14px;
-  }
+    .info-panel,
+    .title-panel {
+        min-height: 320px;
+    }
 
-  .profile-intro {
-    align-items: flex-start;
-    flex-direction: column;
+    .doodle-image {
+        min-height: 150px;
+    }
 
-    padding: 16px;
-  }
-
-  .profile-intro-left {
-    width: 100%;
-  }
-
-  .btn-edit-profile {
-    width: 100%;
-  }
-
-  .field-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .field-group--full {
-    grid-column: auto;
-  }
-
-  .info-panel,
-  .title-panel {
-    padding: 16px;
-  }
-
-  .profile-row > .info-panel,
-  .profile-row > .title-panel {
-    min-height: 280px;
-  }
-
-  .profile-footer {
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 5px;
-  }
+    .doodle-image img {
+        width: min(100%, 280px);
+        height: 155px;
+    }
 }
 
 
 /* ============================================================
-   VERY SMALL MOBILE
+   21. MOBILE
+   Sidebar becomes an off-canvas drawer.
    ============================================================ */
 
-@media (max-width: 400px) {
+@media (max-width: 767px) {
 
-  .profile-main {
-    padding: 12px;
-  }
+    .profile-sidebar {
+        width: min(280px, 84vw);
 
-  .profile-header {
-    padding: 12px;
-  }
+        transform: translateX(-100%);
 
-  .profile-intro-left {
-    align-items: flex-start;
-  }
+        transition:
+            transform 220ms ease;
 
-  .profile-avatar {
-    width: 50px;
-    height: 50px;
+        box-shadow:
+            8px 0 25px rgba(15, 23, 42, 0.14);
+    }
 
-    font-size: 1.125rem;
-  }
+    .profile-sidebar.is-open {
+        transform: translateX(0);
+    }
 
-  .profile-meta {
-    display: flex;
-  }
+    .profile-content {
+        width: 100%;
 
-  .profile-meta + .profile-meta {
-    margin-left: 0;
-  }
+        margin-left: 0;
+    }
 
-  .title-panel h2 {
-    font-size: 1.3rem;
-  }
+    .profile-mobile-menu {
+        display: inline-flex;
+    }
+
+    .profile-header {
+        min-height: 68px;
+
+        padding:
+            12px 16px;
+    }
+
+    .profile-header-left {
+        gap: 9px;
+    }
+
+    .profile-header-left h1 {
+        font-size: 19px;
+    }
+
+    .profile-header-left p {
+        font-size: 10px;
+    }
+
+    .profile-header-user-text {
+        display: none;
+    }
+
+    .profile-header-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .profile-main {
+        padding:
+            16px;
+
+        gap: 14px;
+    }
+
+    .profile-intro {
+        min-height: 90px;
+
+        padding:
+            16px;
+    }
+
+    .profile-avatar {
+        width: 52px;
+        height: 52px;
+
+        font-size: 17px;
+    }
+
+    .profile-intro-text h2 {
+        font-size: 17px;
+    }
+
+    .profile-meta-row {
+        gap: 7px 12px;
+    }
+
+    .profile-meta {
+        font-size: 10px;
+    }
+
+    .info-panel,
+    .title-panel {
+        min-height: auto;
+
+        padding: 18px;
+    }
+
+    .title-panel {
+        min-height: 330px;
+    }
+
+    .title-panel h2 {
+        font-size: 22px;
+    }
+
+    .title-panel p {
+        font-size: 11px;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr;
+
+        gap: 13px;
+    }
+
+    .field-group--full {
+        grid-column: auto;
+    }
+
+    .doodle-image {
+        min-height: 155px;
+        margin-top: 20px;
+    }
+
+    .doodle-image img {
+        width: min(100%, 290px);
+        height: 165px;
+    }
+
+    .profile-footer {
+        min-height: auto;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding:
+            14px 16px;
+
+        gap: 6px;
+    }
+
+    .profile-footer-note {
+        text-align: left;
+    }
+
+
+    /* Sidebar overlay */
+
+    .profile-sidebar-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        background:
+            rgba(15, 23, 42, 0.40);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity 220ms ease,
+            visibility 220ms ease;
+
+        z-index: 999;
+    }
+
+    .profile-sidebar-overlay.is-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
 }
 
 
 /* ============================================================
-   REDUCED MOTION
+   22. SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .profile-header {
+        align-items: flex-start;
+    }
+
+    .profile-header-left {
+        align-items: flex-start;
+    }
+
+    .profile-header-left p {
+        max-width: 230px;
+    }
+
+    .profile-main {
+        padding: 12px;
+    }
+
+    .profile-intro {
+        padding: 14px;
+    }
+
+    .profile-intro-left {
+        align-items: flex-start;
+    }
+
+    .profile-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .profile-meta-row {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 3px;
+    }
+
+    .info-panel,
+    .title-panel {
+        padding: 16px;
+    }
+
+    .info-panel-heading {
+        margin-bottom: 15px;
+    }
+
+    .title-panel {
+        min-height: 315px;
+    }
+
+    .title-panel h2 {
+        font-size: 20px;
+    }
+
+    .doodle-image {
+        min-height: 145px;
+    }
+
+    .doodle-image img {
+        width: min(100%, 270px);
+        height: 150px;
+    }
+}
+
+
+/* ============================================================
+   23. VERY SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 360px) {
+
+    .profile-header-left h1 {
+        font-size: 17px;
+    }
+
+    .profile-header-left p {
+        display: none;
+    }
+
+    .profile-main {
+        padding: 10px;
+    }
+
+    .profile-intro {
+        min-height: 82px;
+    }
+
+    .profile-avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    .profile-intro-text h2 {
+        font-size: 16px;
+    }
+
+    .info-panel,
+    .title-panel {
+        padding: 14px;
+    }
+
+    .title-panel h2 {
+        font-size: 19px;
+    }
+
+    .doodle-image {
+        min-height: 135px;
+    }
+
+    .doodle-image img {
+        height: 140px;
+    }
+}
+
+
+/* ============================================================
+   24. REDUCED MOTION
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .icon-btn,
-  .btn-edit-profile,
-  .info-panel,
-  .tag,
-  .doodle-icon,
-  .doodle-star {
-    transition: none;
-  }
+    .profile-sidebar,
+    .profile-sidebar-link,
+    .info-panel,
+    .doodle-image img,
+    .profile-sidebar-overlay {
+        transition: none;
+    }
 
-  .icon-btn:hover,
-  .btn-edit-profile:hover,
-  .info-panel:hover,
-  .tag:hover {
-    transform: none;
-  }
+    .profile-sidebar-link:hover,
+    .info-panel:hover {
+        transform: none;
+    }
 
-  .title-panel:hover .doodle-icon,
-  .title-panel:hover .doodle-star {
-    transform: none;
-  }
 }
