@@ -1,46 +1,521 @@
- <footer class="footer">
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
 
-        <div class="container">
+<footer class="footer">
 
-            <div
-                class="d-flex items-center justify-between flex-wrap gap-3"
-            >
+    <div class="container">
 
+        <!-- ================================
+             FOOTER MAIN
+             ================================ -->
 
-                <div>
+        <div class="footer-main">
 
-                    <p class="text-small">
+            <!-- ================================
+                 BRAND / ABOUT
+                 ================================ -->
 
-                        <strong>
-                            ScholarBridge
-                        </strong>
+            <div class="footer-about">
 
-                    </p>
+                <h2 class="footer-logo">
+                    ScholarBridge
+                </h2>
 
-                    <p class="text-small">
+                <p class="footer-tagline">
+                    Scholarship Application,
+                    Verification & Disbursement Portal
+                </p>
 
-                        Scholarship Application,
-                        Verification & Disbursement Portal
-
-                    </p>
-
-                </div>
+                <p class="footer-description">
+                    Helping students discover scholarships
+                    and make their application journey
+                    simple, transparent and accessible.
+                </p>
 
             </div>
 
 
-            <hr>
+            <!-- ================================
+                 QUICK LINKS
+                 ================================ -->
+
+            <div class="footer-navigation">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <nav aria-label="Footer navigation">
+
+                    <a href="#home">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+
+                    <a href="#scholarships">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Scholarships</span>
+                    </a>
+
+                    <a href="#how-it-works">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>How It Works</span>
+                    </a>
+
+                    <a href="#stories">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Stories</span>
+                    </a>
+
+                    <a href="#contact">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Contact</span>
+                    </a>
+
+                    <a href="pages/login.html">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Login</span>
+                    </a>
+
+                </nav>
+
+            </div>
 
 
-            <p class="text-small">
+            <!-- ================================
+                 SOCIAL MEDIA
+                 ================================ -->
 
+            <div class="footer-social">
+
+                <h3>
+                    Connect With Us
+                </h3>
+
+                <p class="social-text">
+                    Stay connected with ScholarBridge
+                    and never miss important updates.
+                </p>
+
+
+                <div class="social-links">
+
+                    <!-- Instagram -->
+
+                    <a
+                        href="#"
+                        class="social-link"
+                        aria-label="Instagram"
+                        title="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+
+                    <!-- LinkedIn -->
+
+                    <a
+                        href="#"
+                        class="social-link"
+                        aria-label="LinkedIn"
+                        title="LinkedIn"
+                    >
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+
+                    <!-- GitHub -->
+
+                    <a
+                        href="#"
+                        class="social-link"
+                        aria-label="GitHub"
+                        title="GitHub"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+
+                    <!-- X / Twitter -->
+
+                    <a
+                        href="#"
+                        class="social-link"
+                        aria-label="X"
+                        title="X"
+                    >
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+
+                <p class="social-message">
+                    Empowering students, one scholarship at a time.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================
+             FOOTER BOTTOM
+             ================================ -->
+
+        <div class="footer-bottom">
+
+            <p>
                 &copy; 2026 ScholarBridge.
+                All rights reserved.
+            </p>
 
-                Scholarship application, verification
-                and disbursement management.
-
+            <p>
+                Built to make scholarship applications easier.
             </p>
 
         </div>
 
-    </footer>
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     FOOTER STYLES
+     ===================================================== -->
+
+<style>
+
+    /* =====================================================
+       FOOTER
+       ===================================================== */
+
+    .footer {
+
+        background: #f8fbff;
+
+        border-top: 1px solid #e2e8f0;
+
+        margin-top: 0;
+
+        padding: 65px 0 25px;
+
+    }
+
+
+    /* =====================================================
+       MAIN FOOTER LAYOUT
+       ===================================================== */
+
+    .footer-main {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(280px, 1.4fr)
+            minmax(180px, 0.8fr)
+            minmax(240px, 1fr);
+
+        gap: 70px;
+
+        padding-bottom: 50px;
+
+        width: 100%;
+
+    }
+
+
+    /* =====================================================
+       ABOUT SECTION
+       ===================================================== */
+
+    .footer-about {
+
+        max-width: 430px;
+
+    }
+
+
+    .footer-logo {
+
+        font-size: 1.8rem;
+
+        font-weight: 700;
+
+        margin: 0 0 12px;
+
+        color: #172554;
+
+        letter-spacing: -0.5px;
+
+    }
+
+
+    .footer-tagline {
+
+        color: #475569;
+
+        font-size: 1rem;
+
+        line-height: 1.7;
+
+        margin: 0;
+
+        max-width: 390px;
+
+    }
+
+
+    .footer-description {
+
+        color: #64748b;
+
+        font-size: 0.92rem;
+
+        line-height: 1.8;
+
+        margin-top: 20px;
+
+        max-width: 390px;
+
+    }
+
+
+    /* =====================================================
+       FOOTER HEADINGS
+       ===================================================== */
+
+    .footer-navigation h3,
+    .footer-social h3 {
+
+        font-size: 1.08rem;
+
+        font-weight: 600;
+
+        margin: 0 0 22px;
+
+        color: #172554;
+
+    }
+
+
+    /* =====================================================
+       QUICK LINKS
+       ===================================================== */
+
+    .footer-navigation nav {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 14px;
+
+    }
+
+
+    .footer-navigation a {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 11px;
+
+        color: #475569;
+
+        text-decoration: none;
+
+        font-size: 0.94rem;
+
+        transition:
+            color 0.25s ease,
+            transform 0.25s ease;
+
+    }
+
+
+    .footer-navigation a i {
+
+        width: 18px;
+
+        color: #2563eb;
+
+        font-size: 0.85rem;
+
+        text-align: center;
+
+        transition:
+            transform 0.25s ease;
+
+    }
+
+
+    .footer-navigation a:hover {
+
+        color: #2563eb;
+
+        transform: translateX(5px);
+
+    }
+
+
+    .footer-navigation a:hover i {
+
+        transform: scale(1.15);
+
+    }
+
+
+    /* =====================================================
+       SOCIAL MEDIA SECTION
+       ===================================================== */
+
+    .footer-social {
+
+        max-width: 320px;
+
+    }
+
+
+    .social-text {
+
+        color: #64748b;
+
+        font-size: 0.92rem;
+
+        line-height: 1.7;
+
+        margin: 0 0 22px;
+
+        max-width: 300px;
+
+    }
+
+
+    /* =====================================================
+       SOCIAL ICONS
+       ===================================================== */
+
+    .social-links {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 24px;
+
+    }
+
+
+    .social-link {
+
+        width: 43px;
+
+        height: 43px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border: 1px solid #dbe4f0;
+
+        border-radius: 50%;
+
+        background: #ffffff;
+
+        color: #2563eb;
+
+        text-decoration: none;
+
+        font-size: 1rem;
+
+        transition:
+            transform 0.25s ease,
+            background 0.25s ease,
+            color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+
+    }
+
+
+    .social-link:hover {
+
+        transform: translateY(-5px);
+
+        background: #2563eb;
+
+        color: #ffffff;
+
+        border-color: #2563eb;
+
+        box-shadow:
+            0 8px 18px rgba(37, 99, 235, 0.18);
+
+    }
+
+
+    /* =====================================================
+       SOCIAL MESSAGE
+       ===================================================== */
+
+    .social-message {
+
+        color: #64748b;
+
+        font-size: 0.84rem;
+
+        line-height: 1.6;
+
+        margin: 0;
+
+        max-width: 280px;
+
+    }
+
+
+    /* =====================================================
+       FOOTER BOTTOM
+       ===================================================== */
+
+    .footer-bottom {
+
+        border-top: 1px solid #dbe4f0;
+
+        padding-top: 23px;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        gap: 20px;
+
+    }
+
+
+    .footer-bottom p {
+
+        margin: 0;
+
+        color: #64748b;
+
+        font-size: 0.82rem;
+
+        line-height: 1.5;
+
+    }
+
+
+</style>
