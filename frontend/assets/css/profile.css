@@ -242,64 +242,52 @@
    6. SIDEBAR FOOTER
    ============================================================ */
 
+/* ============================================================
+   SIMPLE SIDEBAR LOGOUT
+   ============================================================ */
+
 .profile-sidebar-footer {
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-
-    margin: 14px;
-
-    padding: 12px;
-
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-
-    background: #F8FAFC;
-
-    flex-shrink: 0;
+    margin-top: auto;
+    padding: 20px 32px;
 }
 
-.profile-sidebar-footer-icon {
-    width: 30px;
-    height: 30px;
-
+.profile-logout-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
 
-    border-radius: 8px;
+    color: #dc2626;
+    background: transparent;
+    border: none;
 
-    background: #FFFFFF;
-
-    color: var(--profile-blue);
-
-    border: 1px solid #DBEAFE;
-
-    flex-shrink: 0;
-
-    font-size: 13px;
-}
-
-.profile-sidebar-footer strong {
-    display: block;
-
-    color: var(--profile-black);
-
-    font-size: 11px;
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
 }
 
-.profile-sidebar-footer span {
-    display: block;
-
-    margin-top: 1px;
-
-    color: var(--profile-muted);
-
-    font-size: 9px;
+.profile-logout-btn i {
+    color: #dc2626;
+    font-size: 15px;
 }
 
+.profile-logout-btn:hover {
+    color: #b91c1c;
+}
+
+.profile-logout-btn:hover i {
+    color: #b91c1c;
+}
+
+.profile-logout-btn:focus-visible {
+    outline: 2px solid rgba(220, 38, 38, 0.25);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
 
 /* ============================================================
    7. MAIN CONTENT
@@ -316,6 +304,40 @@
     margin-left: 260px;
 }
 
+/* ============================================================
+   SIDEBAR LOGOUT
+   ============================================================ */
+
+.profile-sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #e5eaf2;
+}
+
+.profile-logout-btn {
+        color: #dc2626;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profile-logout-btn i {
+    font-size: 15px;
+}
+
+.profile-logout-btn:focus-visible {
+    outline: 3px solid rgba(220, 38, 38, 0.18);
+    outline-offset: 2px;
+}
 
 /* ============================================================
    8. TOP HEADER
@@ -927,7 +949,7 @@
 
     margin-bottom: 6px;
 
-    color: var(--profile-blue);
+    color: #1D4ED8;
 
     font-size: 10px;
     font-weight: 700;
