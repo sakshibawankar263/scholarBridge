@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Student Dashboard | ScholarBridge</title>
+
+  <!-- Global project styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="../../assets/css/dashboard.css">
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#mainContent">
+    Skip to content
+  </a>
+
+
+  <!-- =========================================================
+       TOP NAVBAR
+       ========================================================= -->
+
+  <header class="navbar dashboard-navbar" data-sticky>
+
+    <div class="navbar-left">
+
+      <!-- Mobile sidebar button -->
+      <button
+        class="navbar-toggle dashboard-mobile-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        data-sidebar-toggle>
+
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+
+      </button>
+
+
+      <!-- Brand -->
+      <a
+        class="navbar-brand dashboard-brand"
+        href="../../index.html"
+        aria-label="ScholarBridge home">
+
+        <span class="logo-mark" aria-hidden="true">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </span>
+
+        <span>
+          Scholar<span class="brand-accent">Bridge</span>
+        </span>
+
+      </a>
+
+    </div>
+
+
+    <!-- Desktop navigation -->
+
+    <nav
+      class="navbar-nav dashboard-top-nav"
+      aria-label="Primary navigation">
+
+      <a
+        class="navbar-link active"
+        href="dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        class="navbar-link"
+        href="scholarships.html">
+        Scholarships
+      </a>
+
+      <a
+        class="navbar-link"
+        href="my-applications.html">
+        Applications
+      </a>
+
+    </nav>
+
+
+    <!-- Right side -->
+
+    <div class="navbar-actions dashboard-actions">
+
+      <!-- Search -->
+
+      <label
+        class="dashboard-search"
+        for="dashboardSearch">
+
+        <i
+          class="fa-solid fa-magnifying-glass"
+          aria-hidden="true"></i>
+
+        <input
+          id="dashboardSearch"
+          type="search"
+          placeholder="Search scholarships..."
+          autocomplete="off"
+          aria-label="Search scholarships">
+
+      </label>
+
+
+      <!-- Profile -->
+
+      <div class="dropdown dashboard-profile">
+
+        <button
+          class="profile-trigger"
+          type="button"
+          data-dropdown-toggle
+          aria-expanded="false"
+          aria-label="Open profile menu">
+
+          <span class="profile-avatar">
+            MS
+          </span>
+
+          <span class="profile-copy">
+
+            <strong>Mahi</strong>
+
+            <small>Student</small>
+
+          </span>
+
+          <i
+            class="fa-solid fa-chevron-down profile-chevron"
+            aria-hidden="true"></i>
+
+        </button>
+
+
+        <div
+          class="dropdown-menu profile-menu"
+          role="menu">
+
+          <a
+            class="dropdown-item"
+            href="profile.html"
+            role="menuitem">
+
+            <i class="fa-regular fa-user"></i>
+
+            <span>Profile</span>
+
+          </a>
+
+
+          <a
+            class="dropdown-item"
+            href="settings.html"
+            role="menuitem">
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Settings</span>
+
+          </a>
+
+
+          <button
+            class="dropdown-item"
+            type="button"
+            data-logout
+            role="menuitem">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- =========================================================
+       DASHBOARD LAYOUT
+       ========================================================= -->
+
+  <div class="dashboard-layout">
+
+
+    <!-- =======================================================
+         SIDEBAR
+         ======================================================= -->
+
+    <aside
+      class="sidebar dashboard-sidebar"
+      aria-label="Student navigation">
+
+
+      <!-- Sidebar header -->
+
+      <div class="sidebar-header dashboard-sidebar-header">
+
+        <a
+          href="../../index.html"
+          class="sidebar-brand"
+          aria-label="ScholarBridge">
+
+          <span class="sidebar-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </span>
+
+          <span class="sidebar-brand-text">
+            ScholarBridge
+          </span>
+
+        </a>
+
+
+        <button
+          class="sidebar-collapse-btn"
+          type="button"
+          data-sidebar-collapse
+          aria-label="Collapse sidebar"
+          title="Collapse sidebar">
+
+          <i
+            class="fa-solid fa-angles-left"
+            aria-hidden="true"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- Sidebar navigation -->
+
+      <nav
+        class="sidebar-menu"
+        aria-label="Dashboard sections">
+
+
+        <p class="sidebar-menu-title">
+          Workspace
+        </p>
+
+
+        <a
+          class="sidebar-link active"
+          href="dashboard.html">
+
+          <span class="icon">
+            <i class="fa-solid fa-house"></i>
+          </span>
+
+          <span>Dashboard</span>
+
+        </a>
+
+
+        <a
+          class="sidebar-link"
+          href="scholarships.html">
+
+          <span class="icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </span>
+
+          <span>Scholarships</span>
+
+        </a>
+
+
+        <a
+          class="sidebar-link sidebar-link-with-badge"
+          href="my-applications.html">
+
+          <span class="icon">
+            <i class="fa-regular fa-file-lines"></i>
+          </span>
+
+          <span>Applications</span>
+
+          <span class="sidebar-badge">
+            4
+          </span>
+
+        </a>
+
+
+        <a
+          class="sidebar-link"
+          href="profile.html">
+
+          <span class="icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+
+          <span>Profile</span>
+
+        </a>
+
+
+        <p class="sidebar-menu-title sidebar-account-title">
+          Account
+        </p>
+
+
+        <a
+          class="sidebar-link"
+          href="settings.html">
+
+          <span class="icon">
+            <i class="fa-solid fa-gear"></i>
+          </span>
+
+          <span>Settings</span>
+
+        </a>
+
+
+        <button
+          class="sidebar-link sidebar-logout"
+          type="button"
+          data-logout>
+
+          <span class="icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </span>
+
+          <span>Logout</span>
+
+        </button>
+
+      </nav>
+
+
+      <!-- Sidebar footer -->
+
+      <div class="sidebar-footer-note">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <span>
+          Your information is protected.
+        </span>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- =======================================================
+         MAIN CONTENT
+         ======================================================= -->
+
+    <main
+      class="dashboard-main"
+      id="mainContent">
+
+      <div class="dashboard-container">
+
+
+        <!-- ===================================================
+             PAGE INTRO
+             =================================================== -->
+
+        <section
+          class="dashboard-intro"
+          aria-labelledby="welcomeHeading">
+
+          <div class="intro-copy">
+
+            <p class="eyebrow">
+              STUDENT DASHBOARD
+            </p>
+
+            <h1 id="welcomeHeading">
+              Good evening, Mahi!
+            </h1>
+
+            <p class="intro-text">
+              Your scholarship journey is moving forward.
+              Here's where you stand today.
+            </p>
+
+          </div>
+
+
+          <a
+            class="btn btn-primary dashboard-cta"
+            href="scholarships.html">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <span>
+              Find Scholarships
+            </span>
+
+          </a>
+
+        </section>
+
+
+
+        <!-- ===================================================
+             SCHOLARSHIP JOURNEY TRACKER
+             =================================================== -->
+
+        <section
+          class="scholarship-tracker"
+          id="scholarshipTracker"
+          aria-labelledby="trackerHeading">
+
+
+          <!-- Decorative background -->
+
+          <div
+            class="tracker-decoration tracker-decoration-one"
+            aria-hidden="true"></div>
+
+          <div
+            class="tracker-decoration tracker-decoration-two"
+            aria-hidden="true"></div>
+
+
+          <!-- =================================================
+               TRACKER HEADER
+               ================================================= -->
+
+          <div class="tracker-header">
+
+
+            <div class="tracker-title-area">
+
+              <div class="tracker-heading-icon">
+                <i class="fa-solid fa-route"></i>
+              </div>
+
+              <div>
+
+                <p class="eyebrow">
+                  SCHOLARSHIP JOURNEY
+                </p>
+
+                <h2 id="trackerHeading">
+                  Track your scholarship
+                </h2>
+
+                <p class="tracker-subtitle">
+                  Academic Excellence Scholarship
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Current status -->
+
+            <div class="tracker-status">
+
+              <span class="status-dot"></span>
+
+              <span id="trackerStatus">
+                Verification in progress
+              </span>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- =================================================
+               SCHOLARSHIP META
+               ================================================= -->
+
+          <div class="tracker-meta">
+
+
+            <div class="tracker-meta-item">
+
+              <span class="tracker-meta-icon">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+              </span>
+
+              <div>
+
+                <small>
+                  Scholarship value
+                </small>
+
+                <strong>
+                  Up to ₹50,000
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <div class="tracker-meta-item">
+
+              <span class="tracker-meta-icon">
+                <i class="fa-regular fa-calendar"></i>
+              </span>
+
+              <div>
+
+                <small>
+                  Application deadline
+                </small>
+
+                <strong>
+                  31 December 2026
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <div class="tracker-meta-item tracker-progress-meta">
+
+              <div class="tracker-percent">
+
+                <small>
+                  Journey completed
+                </small>
+
+                <strong id="trackerPercent">
+                  50%
+                </strong>
+
+              </div>
+
+              <div class="tracker-mini-progress">
+
+                <span
+                  id="trackerMiniBar"
+                  style="width: 50%">
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- =================================================
+               MAIN TRACKER
+               ================================================= -->
+
+          <div class="tracker-stage-area">
+
+
+            <!-- Horizontal scroll wrapper on mobile -->
+
+            <div
+              class="tracker-scroll"
+              id="trackerScroll">
+
+
+              <div
+                class="tracker-line-area"
+                id="trackerLineArea">
+
+
+                <!-- Background line -->
+
+                <div
+                  class="tracker-line-background"
+                  aria-hidden="true">
+                </div>
+
+
+                <!-- Active line -->
+
+                <div
+                  class="tracker-line-progress"
+                  id="trackerLineProgress"
+                  aria-hidden="true">
+                </div>
+
+
+                <!-- =================================================
+                     STEP 1
+                     ================================================= -->
+
+                <button
+                  class="tracker-step is-complete"
+                  type="button"
+                  data-step="0"
+                  aria-label="Profile ready - completed">
+
+                  <span class="tracker-node">
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                  </span>
+
+                  <span class="tracker-step-number">
+                    01
+                  </span>
+
+                  <strong>
+                    Profile Ready
+                  </strong>
+
+                  <small>
+                    Basic details
+                  </small>
+
+                </button>
+
+
+                <!-- =================================================
+                     STEP 2
+                     ================================================= -->
+
+                <button
+                  class="tracker-step is-complete"
+                  type="button"
+                  data-step="1"
+                  aria-label="Eligibility checked - completed">
+
+                  <span class="tracker-node">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                  </span>
+
+                  <span class="tracker-step-number">
+                    02
+                  </span>
+
+                  <strong>
+                    Eligibility
+                  </strong>
+
+                  <small>
+                    Criteria matched
+                  </small>
+
+                </button>
+
+
+                <!-- =================================================
+                     STEP 3
+                     ================================================= -->
+
+                <button
+                  class="tracker-step is-complete"
+                  type="button"
+                  data-step="2"
+                  aria-label="Application submitted - completed">
+
+                  <span class="tracker-node">
+
+                    <i class="fa-solid fa-file-circle-check"></i>
+
+                  </span>
+
+                  <span class="tracker-step-number">
+                    03
+                  </span>
+
+                  <strong>
+                    Application
+                  </strong>
+
+                  <small>
+                    Submitted
+                  </small>
+
+                </button>
+
+
+                <!-- =================================================
+                     STEP 4 — CURRENT
+                     ================================================= -->
+
+                <button
+                  class="tracker-step is-current"
+                  type="button"
+                  data-step="3"
+                  aria-label="Documents verification - current stage">
+
+                  <span class="tracker-node">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                  </span>
+
+                  <span class="tracker-step-number">
+                    04
+                  </span>
+
+                  <strong>
+                    Verification
+                  </strong>
+
+                  <small>
+                    Documents review
+                  </small>
+
+
+                  <!-- Mascot -->
+
+                  <span
+                    class="tracker-mascot"
+                    id="trackerMascot"
+                    aria-hidden="true">
+
+                    <span class="mascot-shadow"></span>
+
+                    <span class="mascot-body">
+
+                      <span class="mascot-backpack"></span>
+
+                      <span class="mascot-shirt"></span>
+
+                    </span>
+
+                    <span class="mascot-neck"></span>
+
+                    <span class="mascot-head">
+
+                      <span class="mascot-hair"></span>
+
+                      <span class="mascot-face">
+
+                        <span class="mascot-eye mascot-eye-left"></span>
+
+                        <span class="mascot-eye mascot-eye-right"></span>
+
+                        <span class="mascot-smile"></span>
+
+                      </span>
+
+                    </span>
+
+                    <span class="mascot-cap">
+
+                      <span class="mascot-cap-top"></span>
+
+                      <span class="mascot-cap-brim"></span>
+
+                    </span>
+
+                    <span class="mascot-arm mascot-arm-left"></span>
+
+                    <span class="mascot-arm mascot-arm-right"></span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- =================================================
+                     STEP 5
+                     ================================================= -->
+
+                <button
+                  class="tracker-step"
+                  type="button"
+                  data-step="4"
+                  aria-label="Approval - upcoming">
+
+                  <span class="tracker-node">
+
+                    <i class="fa-solid fa-award"></i>
+
+                  </span>
+
+                  <span class="tracker-step-number">
+                    05
+                  </span>
+
+                  <strong>
+                    Approved
+                  </strong>
+
+                  <small>
+                    Scholarship decision
+                  </small>
+
+                </button>
+
+
+                <!-- =================================================
+                     STEP 6
+                     ================================================= -->
+
+                <button
+                  class="tracker-step"
+                  type="button"
+                  data-step="5"
+                  aria-label="Disbursement - upcoming">
+
+                  <span class="tracker-node">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                  </span>
+
+                  <span class="tracker-step-number">
+                    06
+                  </span>
+
+                  <strong>
+                    Disbursed
+                  </strong>
+
+                  <small>
+                    Funds released
+                  </small>
+
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- Scroll hint -->
+
+            <div class="tracker-scroll-hint">
+
+              <i class="fa-solid fa-arrows-left-right"></i>
+
+              <span>
+                Swipe to explore your journey
+              </span>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- =================================================
+               CURRENT STAGE PANEL
+               ================================================= -->
+
+          <div class="tracker-bottom">
+
+
+            <div class="current-stage">
+
+              <div class="current-stage-icon">
+
+                <i
+                  class="fa-solid fa-shield-halved">
+                </i>
+
+              </div>
+
+              <div class="current-stage-copy">
+
+                <span>
+                  CURRENT STAGE
+                </span>
+
+                <strong id="currentStage">
+                  Document Verification
+                </strong>
+
+                <p id="currentStageDescription">
+                  Your application has been submitted successfully.
+                  Documents are currently being checked by the scholarship team.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="tracker-next">
+
+              <span>
+                <i class="fa-regular fa-clock"></i>
+                NEXT
+              </span>
+
+              <strong id="nextStage">
+                Scholarship Approval
+              </strong>
+
+            </div>
+
+
+            <a
+              class="tracker-action"
+              href="my-applications.html">
+
+              <span>
+                View application
+              </span>
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+          </div>
+
+
+          <!-- Encouragement -->
+
+          <div class="tracker-message">
+
+            <span class="message-spark">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </span>
+
+            <span id="trackerMessage">
+              You're making excellent progress!
+            </span>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- ===================================================
+             APPLICATION OVERVIEW
+             =================================================== -->
+
+        <section
+          class="overview-section"
+          aria-labelledby="overviewHeading">
+
+          <div class="section-heading">
+
+            <div>
+
+              <p class="eyebrow">
+                AT A GLANCE
+              </p>
+
+              <h2 id="overviewHeading">
+                Your scholarship overview
+              </h2>
+
+            </div>
+
+            <a
+              href="my-applications.html"
+              class="section-link">
+
+              View applications
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+          </div>
+
+
+          <div class="overview-grid">
+
+
+            <!-- Applications -->
+
+            <article class="overview-card">
+
+              <div class="overview-icon blue">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+
+              <div class="overview-copy">
+
+                <span>
+                  Applications
+                </span>
+
+                <strong>
+                  4
+                </strong>
+
+                <small>
+                  Submitted this year
+                </small>
+
+              </div>
+
+              <span class="overview-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+
+            </article>
+
+
+            <!-- Pending -->
+
+            <article class="overview-card">
+
+              <div class="overview-icon amber">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+
+              <div class="overview-copy">
+
+                <span>
+                  Pending
+                </span>
+
+                <strong>
+                  2
+                </strong>
+
+                <small>
+                  Awaiting verification
+                </small>
+
+              </div>
+
+              <span class="overview-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+
+            </article>
+
+
+            <!-- Approved -->
+
+            <article class="overview-card">
+
+              <div class="overview-icon green">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+
+              <div class="overview-copy">
+
+                <span>
+                  Approved
+                </span>
+
+                <strong>
+                  1
+                </strong>
+
+                <small>
+                  Scholarship awarded
+                </small>
+
+              </div>
+
+              <span class="overview-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+
+            </article>
+
+
+            <!-- Profile -->
+
+            <article class="overview-card">
+
+              <div class="overview-icon purple">
+                <i class="fa-regular fa-user"></i>
+              </div>
+
+              <div class="overview-copy">
+
+                <span>
+                  Profile
+                </span>
+
+                <strong>
+                  85%
+                </strong>
+
+                <small>
+                  Profile completion
+                </small>
+
+              </div>
+
+              <span class="overview-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- ===================================================
+             LOWER CONTENT
+             =================================================== -->
+
+        <section class="dashboard-content-grid">
+
+
+          <!-- =================================================
+               RECOMMENDED SCHOLARSHIPS
+               ================================================= -->
+
+          <article
+            class="dashboard-panel"
+            id="recommendedScholarships">
+
+            <div class="panel-heading">
+
+              <div>
+
+                <p class="eyebrow">
+                  MATCHED FOR YOU
+                </p>
+
+                <h2>
+                  Recommended Scholarships
+                </h2>
+
+              </div>
+
+              <a
+                href="scholarships.html"
+                class="panel-link">
+
+                View all
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+              </a>
+
+            </div>
+
+
+            <div class="scholarship-list">
+
+
+              <a
+                class="scholarship-item"
+                data-search-item
+                href="scholarship-details.html">
+
+                <span class="scholarship-icon blue">
+
+                  <i class="fa-solid fa-graduation-cap"></i>
+
+                </span>
+
+                <span class="scholarship-content">
+
+                  <strong>
+                    Academic Excellence Scholarship
+                  </strong>
+
+                  <small>
+                    Merit based · Up to ₹50,000
+                  </small>
+
+                </span>
+
+                <span class="match-badge">
+                  96% match
+                </span>
+
+                <i class="fa-solid fa-chevron-right scholarship-arrow"></i>
+
+              </a>
+
+
+              <a
+                class="scholarship-item"
+                data-search-item
+                href="scholarship-details.html">
+
+                <span class="scholarship-icon green">
+
+                  <i class="fa-solid fa-flask"></i>
+
+                </span>
+
+                <span class="scholarship-content">
+
+                  <strong>
+                    STEM Opportunity Award
+                  </strong>
+
+                  <small>
+                    STEM students · Up to ₹35,000
+                  </small>
+
+                </span>
+
+                <span class="match-badge">
+                  91% match
+                </span>
+
+                <i class="fa-solid fa-chevron-right scholarship-arrow"></i>
+
+              </a>
+
+
+              <a
+                class="scholarship-item"
+                data-search-item
+                href="scholarship-details.html">
+
+                <span class="scholarship-icon purple">
+
+                  <i class="fa-solid fa-lightbulb"></i>
+
+                </span>
+
+                <span class="scholarship-content">
+
+                  <strong>
+                    Future Leaders Grant
+                  </strong>
+
+                  <small>
+                    Leadership · Up to ₹25,000
+                  </small>
+
+                </span>
+
+                <span class="match-badge">
+                  87% match
+                </span>
+
+                <i class="fa-solid fa-chevron-right scholarship-arrow"></i>
+
+              </a>
+
+
+              <div
+                class="dashboard-search-empty"
+                data-search-empty>
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <span>
+                  No scholarships found.
+                </span>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+
+          <!-- =================================================
+               NEXT ACTION
+               ================================================= -->
+
+          <article class="dashboard-panel next-action-panel">
+
+            <div class="panel-heading">
+
+              <div>
+
+                <p class="eyebrow">
+                  NEXT STEP
+                </p>
+
+                <h2>
+                  Keep moving forward
+                </h2>
+
+              </div>
+
+            </div>
+
+
+            <div class="action-card">
+
+              <div class="action-card-icon">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+              </div>
+
+              <div class="action-card-copy">
+
+                <span>
+                  Verification in progress
+                </span>
+
+                <strong>
+                  Your documents are being reviewed
+                </strong>
+
+                <p>
+                  Nothing is required from you right now.
+                  We'll update your journey when the next stage begins.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="quick-links">
+
+              <a href="my-applications.html">
+
+                <span class="quick-link-icon">
+                  <i class="fa-regular fa-file-lines"></i>
+                </span>
+
+                <span>
+                  My applications
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+              </a>
+
+
+              <a href="profile.html">
+
+                <span class="quick-link-icon">
+                  <i class="fa-regular fa-user"></i>
+                </span>
+
+                <span>
+                  Complete profile
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+              </a>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+
+        <!-- ===================================================
+             UPCOMING DEADLINE
+             =================================================== -->
+
+        <section
+          class="deadline-banner"
+          aria-labelledby="deadlineHeading">
+
+
+          <div class="deadline-banner-icon">
+
+            <i class="fa-regular fa-calendar-days"></i>
+
+          </div>
+
+
+          <div class="deadline-banner-copy">
+
+            <span>
+              UPCOMING DEADLINE
+            </span>
+
+            <h2 id="deadlineHeading">
+              Keep an eye on new scholarship opportunities
+            </h2>
+
+            <p>
+              Explore available scholarships and never miss an opportunity
+              that matches your profile.
+            </p>
+
+          </div>
+
+
+          <a
+            class="deadline-banner-button"
+            href="scholarships.html">
+
+            Explore now
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+          </a>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+
+  <!-- Sidebar overlay -->
+
+  <div class="sidebar-overlay"></div>
+
+
+  <!-- Toast container -->
+
+  <div
+    class="toast-container"
+    aria-live="polite"
+    aria-atomic="true">
+  </div>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+
+  <script src="../../assets/js/common.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+
+</body>
+</html>
