@@ -1,76 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Applications | ScholarBridge Student Portal</title>
+    <meta name="description" content="Track and manage your submitted scholarship applications on ScholarBridge." />
 
-    <title>My Applications | ScholarBridge</title>
-
-   <!-- Font Awesome -->
-<link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
->
-
-<link rel="stylesheet" href="../../assets/css/global.css">
-<link rel="stylesheet" href="../../assets/css/responsive.css">
-<link rel="stylesheet" href="../../assets/css/student.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../../assets/css/global.css" />
+    <link rel="stylesheet" href="../../assets/css/student.css" />
+    <link rel="stylesheet" href="../../assets/css/responsive.css" />
+    <link rel="stylesheet" href="../../assets/css/my-applications.css" />
 </head>
+<body class="my-applications-page">
+<div class="app-shell">
+    <aside class="sidebar" id="applicationsSidebar">
 
-<body>
+    <!-- Logo -->
+    <div class="sidebar-brand">
 
-    <!-- Sidebar -->
+        <a href="#" class="brand-link">
+            <span class="brand-mark">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </span>
 
-    <!-- Navbar -->
+            <span class="brand-text">
+                <strong>ScholarBridge</strong>
+            </span>
+        </a>
 
-    <main class="student-applications">
-        <!-- Recent Activity -->
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h3>Recent Activity</h3>
-                <p>Everything that's happened lately.</p>
-              </div>
-              <button class="btn btn-outline-sm">View all</button>
-            </div>
+    </div>
 
-            <ul class="activity">
-              <li>
-                <div class="act-icon a-success"><i class="fa-solid fa-check"></i></div>
-                <div class="act-body">
-                  <p><strong>Application approved</strong> for Tata Research Fellowship.</p>
-                  <span>2 hours ago</span>
-                </div>
-              </li>
-              <li>
-                <div class="act-icon a-primary"><i class="fa-solid fa-file-arrow-up"></i></div>
-                <div class="act-body">
-                  <p>Uploaded <strong>Income Certificate 2025</strong>.</p>
-                  <span>Yesterday · 4:20 PM</span>
-                </div>
-              </li>
-              <li>
-                <div class="act-icon a-warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                <div class="act-body">
-                  <p><strong>Reminder:</strong> STEM Grant closes in 18 days.</p>
-                  <span>2 days ago</span>
-                </div>
-              </li>
-              <li>
-                <div class="act-icon a-purple"><i class="fa-solid fa-trophy"></i></div>
-                <div class="act-body">
-                  <p>Unlocked new badge — <strong>Consistent Applicant</strong>.</p>
-                  <span>3 days ago</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav" aria-label="Student navigation">
+
+        <div class="nav-section-title">
+            STUDENT PORTAL
         </div>
 
+        <a
+            href="dashboard.html"
+            class="nav-item"
+        >
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+        </a>
+
+
+        <a
+            href="scholarships.html"
+            class="nav-item"
+        >
+            <i class="fa-solid fa-award"></i>
+            <span>Scholarships</span>
+        </a>
+
+
+        <a
+            href="my-applications.html"
+            class="nav-item active"
+            aria-current="page"
+        >
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Applications</span>
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="nav-item"
+        >
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+
+    <!-- Sidebar bottom -->
+    <div class="sidebar-bottom">
+
+        <a
+            href="../../index.html"
+            class="profile-logout-btn"
+        >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- Mobile overlay -->
+<div
+    class="sidebar-overlay"
+    id="applicationsSidebarOverlay"
+></div>
+
+
+    <main class="main-content my-applications-main">
+        <header class="page-header applications-header">
+            <h1>My Applications</h1>
+            <p>Track and manage your submitted scholarship applications.</p>
+        </header>
+
+        <section class="applications-toolbar" aria-label="Application filters">
+            <div class="toolbar-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <label class="sr-only" for="applicationSearch">Search applications</label>
+                <input type="search" id="applicationSearch" placeholder="Search applications..." autocomplete="off" />
+            </div>
+
+            <div class="toolbar-controls">
+                <label class="sr-only" for="statusFilter">Filter by status</label>
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Under Verification">Under Verification</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <label class="sr-only" for="sortSelect">Sort applications</label>
+                <select id="sortSelect">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="name">Scholarship Name</option>
+                    <option value="status">Status</option>
+                </select>
+            </div>
+        </section>
+
+        <p class="applications-count" id="resultCount" aria-live="polite">Showing 0 applications</p>
+        <section class="applications-list" aria-label="Submitted applications">
+            <div class="applications-table-wrap">
+                <table class="applications-table">
+                    <caption class="sr-only">List of submitted scholarship applications</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Scholarship</th>
+                            <th scope="col">Provider</th>
+                            <th scope="col">Application ID</th>
+                            <th scope="col">Submitted</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Current Stage</th>
+                            <th scope="col" class="col-action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsBody"></tbody>
+                </table>
+            </div>
+
+            <div class="applications-empty" id="emptyState" hidden>
+                <h2>No applications found.</h2>
+                <p>Try adjusting your search or status filter.</p>
+                <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Clear Filters</button>
+            </div>
+        </section>
+
+        <nav class="applications-pagination" id="pagination" aria-label="Application pages" hidden></nav>
+
+        <div id="footerContainer" data-footer-src="../../components/footer.html"></div>
     </main>
+</div>
 
-    <script src="../../assets/js/common.js"></script>
-    <script src="../../assets/js/student.js"></script>
+<div class="application-details-overlay" id="detailsOverlay" hidden>
+    <div class="application-details" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" id="detailsPanel">
+        <header class="details-head">
+            <div>
+                <h2 id="detailsTitle">Application</h2>
+                <p id="detailsProvider"></p>
+            </div>
+            <button type="button" class="details-close" id="detailsCloseIcon" aria-label="Close application details">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </header>
 
+        <div class="details-body">
+            <dl class="details-meta" id="detailsMeta"></dl>
+
+            <section class="details-section">
+                <h3>Application Journey</h3>
+                <ol class="application-journey" id="detailsJourney"></ol>
+            </section>
+
+            <section class="details-section">
+                <h3>Current Status</h3>
+                <p class="details-text" id="detailsStatusText"></p>
+            </section>
+
+            <section class="details-section">
+                <h3>Documents</h3>
+                <p class="details-text" id="detailsDocuments"></p>
+            </section>
+
+            <section class="details-section">
+                <h3>Next Step</h3>
+                <p class="details-text" id="detailsNextStep"></p>
+            </section>
+
+            <section class="details-section">
+                <h3>Recent Activity</h3>
+                <ul class="application-activity" id="detailsActivity"></ul>
+            </section>
+        </div>
+
+        <footer class="details-foot">
+            <button type="button" class="btn btn-secondary" id="downloadSummaryBtn">Download Summary</button>
+            <button type="button" class="btn btn-primary" id="detailsCloseBtn">Close</button>
+        </footer>
+    </div>
+</div>
+
+<div class="app-toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/student.js"></script>
+<script src="../../assets/js/my-applications.js"></script>
 </body>
 </html>
