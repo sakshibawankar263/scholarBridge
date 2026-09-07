@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarBridge - User Management </title>
+
+  <!-- Tailwind CSS: Utility-first CSS framework for rapid UI styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome: Icon library for UI icons (e.g., search, user groups, graduation cap) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Inter Font: Clean Google Font for web dashboard interfaces -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS: Local custom styles and component utility overrides -->
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+
+  <!-- Chart.js: JavaScript library used for rendering interactive analytical charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-[#F1F5F9] text-slate-800 antialiased selection:bg-blue-500 selection:text-white">
+  <!-- Main Viewport Layout Wrapper (Flexbox prevents scrolling issues by fixing screen height) -->
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- ========================================== -->
+    <!-- 1. LEFT SIDEBAR NAVIGATION                 -->
+    <!-- ========================================== -->
+    <aside
+      class="w-64 bg-white/80 backdrop-blur-xl border-r border-slate-200/60 p-6 flex flex-col justify-between hidden lg:flex shadow-sm z-20">
+
+      <!-- Upper Section: Logo, Admin Profile, and Menu Links -->
+      <div>
+
+        <!-- Application Logo Header -->
+        <div class="flex items-center gap-3 mb-8">
+          <div
+            class="bg-gradient-to-tr from-blue-600 to-blue-600 text-white p-2.5 rounded-2xl font-bold text-lg flex items-center justify-center w-11 h-11 shadow-lg shadow-blue-500/25">
+            <i class="fa-solid fa-graduation-cap text-base"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-slate-900 leading-tight tracking-tight">ScholarBridge</h1>
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Portal v2.0</span>
+          </div>
+        </div>
+
+        <!-- Active Admin Profile Card -->
+        <div
+          class="bg-gradient-to-r from-blue-500/10 via-blue-500/5 to-transparent p-3.5 rounded-2xl border border-blue-100 flex items-center gap-3 mb-6 transition-all hover:shadow-md hover:shadow-blue-500/5">
+          <div
+            class="bg-gradient-to-tr from-blue-600 to-blue-600 text-white rounded-xl text-xs font-bold w-9 h-9 flex items-center justify-center shadow-md shadow-blue-500/20">
+            ⚡</div>
+          <div>
+            <p class="font-bold text-xs text-slate-900">Dr. Raj Mehta</p>
+            <p class="text-[11px] text-blue-500 font-semibold">Admin Overview</p>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation Menu Links -->
+        <nav class="space-y-2">
+          <p class="text-[10px] font-bold text-slate-400 px-3 mb-2 tracking-wider uppercase">Menu</p>
+
+          <!-- Navigation Item: Overview -->
+          <a href="dashboard.html"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <div
+              class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-600 text-white flex items-center justify-center text-xs shadow-sm shadow-blue-500/30">
+              <i class="fa-solid fa-chart-column"></i>
+            </div>
+            <span class="text-slate-600 ">Overview</span>
+          </a>
+
+          <!-- Navigation Item: Scholarships -->
+          <a href="Scholarships.html"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <div
+              class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-600 text-white flex items-center justify-center text-xs shadow-sm shadow-blue-500/30">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="text-slate-600">Scholarships</span>
+          </a>
+
+          <!-- Navigation Item: User Management -->
+          <a href="UserManagement.html"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <div
+              class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-600 text-white flex items-center justify-center text-xs shadow-sm shadow-blue-500/30">
+              <i class="fa-solid fa-user-group"></i>
+            </div>
+            <span class="text-slate-600 ">User Management</span>
+          </a>
+
+          <!-- Navigation Item: Reports & Analytics (Active Page) -->
+          <a href="Reports_Analytics.html"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs transition-all bg-slate-100 text-blue-600">
+            <div
+              class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-600 text-white flex items-center justify-center text-xs shadow-sm shadow-blue-500/30">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <span class="text-blue-600 font-extrabold text-xs">Reports & Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Lower Section: Logout Action Button -->
+      <button class="logout-btn" onclick="window.location.href='../login.html'">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN DASHBOARD CONTENT AREA             -->
+    <!-- ========================================== -->
+    <main class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
+
+      <!-- Top Navigation / Search Header -->
+      <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Reports & Analytics</h2>
+          <p class="text-xs text-slate-400 font-medium mt-0.5">Comprehensive data insights for FY 2026-27</p>
+        </div>
+
+        <!-- Right Header Items: Global Search Bar & Admin Avatar -->
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <div class="relative flex-1 md:w-64">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-2.5"></i>
+            <input type="text" placeholder="Search..."
+              class="search-input w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500">
+          </div>
+          <div
+            class="w-9 h-9 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center shadow-md shadow-blue-500/20 ring-2 ring-white">
+            RM</div>
+        </div>
+      </header>
+      <!-- Main Content Wrapper -->
+      <!-- Separate Control Line (Left-Aligned) -->
+      <div class="flex items-center justify-start gap-3 flex-wrap">
+        <!-- Timeframe Selector -->
+        <div class="bg-white p-1 rounded-xl border border-slate-200/80 flex items-center shadow-sm">
+          <button
+            class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-blue-50 text-blue-600 transition-all">Monthly</button>
+          <button
+            class="px-3.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">Quarterly</button>
+          <button
+            class="px-3.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">Yearly</button>
+        </div>
+
+        <!-- Export PDF Button -->
+        <button
+          class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Export PDF
+        </button>
+
+        <!-- Export CSV Button -->
+        <button
+          class="bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm transition-all flex items-center gap-2 active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Export CSV
+        </button>
+
+      </div>
+
+      <!-- Key Metrics Row (4 Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Metric 1: Total Applications -->
+        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <div class="icon-box bg-blue-50 text-blue-600 p-2.5 rounded-xl text-sm flex items-center justify-center">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <span
+              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑24.0%</span>
+          </div>
+          <h3 class="stat-value text-xl font-extrabold text-slate-900">3,110</h3>
+          <p class="stat-label text-xs font-medium text-slate-400">Total Applications</p>
+        </div>
+
+        <!-- Metric 2: Total Approved -->
+        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <div class="icon-box bg-blue-50 text-blue-600 p-2.5 rounded-xl text-sm flex items-center justify-center">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span
+              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑18.0%</span>
+          </div>
+          <h3 class="stat-value text-xl font-extrabold text-slate-900">1,935</h3>
+          <p class="stat-label text-xs font-medium text-slate-400">Total Approved</p>
+        </div>
+
+        <!-- Metric 3: Disbursed (Cr) -->
+        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <div class="icon-box bg-blue-50 text-blue-600 p-2.5 rounded-xl text-sm flex items-center justify-center">
+              <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+            <span
+              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑32.0%</span>
+          </div>
+          <h3 class="stat-value text-xl font-extrabold text-slate-900">₹4.50</h3>
+          <p class="stat-label text-xs font-medium text-slate-400">Disbursed (Cr)</p>
+        </div>
+
+        <!-- Metric 4: Avg. Process Days -->
+        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <div class="icon-box bg-blue-50 text-blue-600 p-2.5 rounded-xl text-sm flex items-center justify-center">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="badge-rose text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">↓12.0%</span>
+          </div>
+          <h3 class="stat-value text-xl font-extrabold text-slate-900">8.4d</h3>
+          <p class="stat-label text-xs font-medium text-slate-400">Avg. Process Days</p>
+        </div>
+
+      </div>
+
+      <!-- Analytics Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Monthly Applications Line Chart -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-900">Monthly Applications</h3>
+            <p class="text-[11px] text-slate-400">Application volume trend</p>
+          </div>
+          <div class="h-64">
+            <canvas id="monthlyApplicationsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Approval Ratio Bar Chart -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-900">Approval Ratio</h3>
+            <p class="text-[11px] text-slate-400">Approved vs rejected applications</p>
+          </div>
+          <div class="h-64">
+            <canvas id="approvalRatioChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Analytics Charts Row 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Disbursement Bar Chart -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-900">Disbursement (₹ Lakhs)</h3>
+            <p class="text-[11px] text-slate-400">Monthly funds released</p>
+          </div>
+          <div class="h-64">
+            <canvas id="disbursementChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Weekly Verifications Chart -->
+        <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-900">Weekly Verifications</h3>
+            <p class="text-[11px] text-slate-400">This week's verification activity</p>
+          </div>
+          <div class="h-64">
+            <canvas id="weeklyVerificationsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Scholarship Distribution Doughnut Chart -->
+        <div
+          class="lg:col-span-3 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Scholarship Distribution</h3>
+            <p class="text-[11px] text-slate-400 mb-2">By category</p>
+            <div class="h-44 relative flex items-center justify-center">
+              <canvas id="scholarshipDistributionChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Doughnut Legend -->
+          <div class="space-y-1.5 text-xs font-semibold text-slate-600 mt-2">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                Merit</span>
+              <span class="font-bold text-slate-800">35%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                STEM</span>
+              <span class="font-bold text-slate-800">25%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                Need-Based</span>
+              <span class="font-bold text-slate-800">20%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                Women</span>
+              <span class="font-bold text-slate-800">12%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                Minority</span>
+              <span class="font-bold text-slate-800">8%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- State-wise Enrollment Report Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">State-wise Enrollment Report</h3>
+            <p class="text-xs text-slate-400">Students enrolled and approved by state</p>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-bold text-slate-400 uppercase border-b border-slate-100 pb-3">
+                <th class="py-3 px-4">Rank</th>
+                <th class="py-3 px-4">State</th>
+                <th class="py-3 px-4">Students Enrolled</th>
+                <th class="py-3 px-4">Approved</th>
+                <th class="py-3 px-4">Approval Rate</th>
+                <th class="py-3 px-4">Distribution</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50 text-xs font-semibold">
+
+              <!-- Row 1 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="py-4 px-4 text-slate-400 font-bold">#1</td>
+                <td class="py-4 px-4 font-bold text-slate-900">Maharashtra</td>
+                <td class="py-4 px-4 text-slate-700">8,420</td>
+                <td class="py-4 px-4 text-emerald-600 font-bold">6,315</td>
+                <td class="py-4 px-4"><span
+                    class="bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-lg font-bold">75%</span></td>
+                <td class="py-4 px-4 w-48">
+                  <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 75%"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="py-4 px-4 text-slate-400 font-bold">#2</td>
+                <td class="py-4 px-4 font-bold text-slate-900">Uttar Pradesh</td>
+                <td class="py-4 px-4 text-slate-700">7,840</td>
+                <td class="py-4 px-4 text-emerald-600 font-bold">5,488</td>
+                <td class="py-4 px-4"><span
+                    class="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-bold">70%</span></td>
+                <td class="py-4 px-4 w-48">
+                  <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 70%"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="py-4 px-4 text-slate-400 font-bold">#3</td>
+                <td class="py-4 px-4 font-bold text-slate-900">Tamil Nadu</td>
+                <td class="py-4 px-4 text-slate-700">6,230</td>
+                <td class="py-4 px-4 text-emerald-600 font-bold">4,983</td>
+                <td class="py-4 px-4"><span
+                    class="bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-lg font-bold">80%</span></td>
+                <td class="py-4 px-4 w-48">
+                  <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 80%"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="py-4 px-4 text-slate-400 font-bold">#4</td>
+                <td class="py-4 px-4 font-bold text-slate-900">West Bengal</td>
+                <td class="py-4 px-4 text-slate-700">5,890</td>
+                <td class="py-4 px-4 text-emerald-600 font-bold">3,828</td>
+                <td class="py-4 px-4"><span
+                    class="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-bold">65%</span></td>
+                <td class="py-4 px-4 w-48">
+                  <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 65%"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="py-4 px-4 text-slate-400 font-bold">#5</td>
+                <td class="py-4 px-4 font-bold text-slate-900">Karnataka</td>
+                <td class="py-4 px-4 text-slate-700">4,720</td>
+                <td class="py-4 px-4 text-emerald-600 font-bold">3,776</td>
+                <td class="py-4 px-4"><span
+                    class="bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-lg font-bold">80%</span></td>
+                <td class="py-4 px-4 w-48">
+                  <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 80%"></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 6 -->
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="py-4 px-4 text-slate-400 font-bold">#6</td>
+                <td class="py-4 px-4 font-bold text-slate-900">Rajasthan</td>
+                <td class="py-4 px-4 text-slate-700">3,680</td>
+                <td class="py-4 px-4 text-emerald-600 font-bold">2,576</td>
+                <td class="py-4 px-4"><span
+                    class="bg-amber-50 text-amber-600 px-2.5 py-1 rounded-lg font-bold">70%</span></td>
+                <td class="py-4 px-4 w-48">
+                  <div class="w-full bg-slate-100 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 70%"></div>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <script>
+    fetch('../../components/footer.html')
+      .then(response => {
+        console.log("Response:", response.status);
+
+        if (!response.ok) {
+          throw new Error("Footer not found: " + response.status);
+        }
+
+        return response.text();
+      })
+      .then(data => {
+        console.log("Footer loaded!");
+        document.getElementById('footer').innerHTML = data;
+      })
+      .catch(error => {
+        console.error("Footer error:", error);
+      });
+  </script>
+
+  <script src="../../assets/js/admin.js"></script>
+  <script src="../../assets/js/common.js"></script>
+
+</body>
+
+</html>

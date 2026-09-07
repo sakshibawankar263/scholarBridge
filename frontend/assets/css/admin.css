@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Base font setup */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Sidebar Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #64748b;
+  font-weight: 600;
+  border-radius: 0.875rem;
+  font-size: 0.75rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  transform: translateX(2px);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.3);
+}
+
+/* Logout Button */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f43f5e;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #fff1f2;
+  transform: translateY(-1px);
+}
+
+/* Top Header Inputs & Buttons */
+.search-input {
+  width: 100%;
+  padding-left: 2.5rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  font-size: 0.75rem;
+  color: #334155;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+}
+
+.search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.icon-btn {
+  padding: 0.625rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  position: relative;
+  color: #64748b;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.875rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: all 0.2s ease;
+}
+
+.export-btn:hover {
+  box-shadow: 0 6px 16px rgba(10, 84, 243, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Cards styling */
+.stat-card {
+  background-color: #ffffff;
+  padding: 1.125rem;
+  border-radius: 1.125rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.05);
+  border-color: #cbd5e1;
+}
+
+.icon-box {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.badge-green {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #059669;
+  background-color: #ecfdf5;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.badge-red {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #e11d48;
+  background-color: #fff1f2;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.chart-card {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.chart-card:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
+}
+
+#applicationsChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Status Badges */
+.status-pill {
+  padding: 0.2rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.status-pending { background-color: #fffbeb; color: #d97706; border: 1px solid #fef3c7; }
+.status-approved { background-color: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+.status-review { background-color: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; }
+.status-rejected { background-color: #fff1f2; color: #e11d48; border: 1px solid #ffe4e6; }
+
+/* Miscellaneous */
+.dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  margin-right: 0.4rem;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  background-color: #f1f5f9;
+  height: 0.45rem;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.8s ease-in-out;
+}
+
+/* Custom Select Styling */
+select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+select option:checked {
+  background: #2563eb;
+  color: #fff;
+}
+
+select option:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Flatpickr Calendar Custom Color Theme */
+.flatpickr-calendar {
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Selected Date - Solid Blue */
+.flatpickr-day.selected, 
+.flatpickr-day.selected:hover {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Hovered Date - Dark Gray */
+.flatpickr-day:hover {
+  background: #4b5563 !important;
+  border-color: #4b5563 !important;
+  color: #ffffff !important;
+}
+
+/* Current Today Tile */
+.flatpickr-day.today {
+  border-color: #2563eb !important;
+  color: #2563eb !important;
+}
+
+/* Custom input styling focus state override */
+input:focus, select:focus {
+  outline: none;
+}
+/* ---------- Toast notifications ---------- */
+.sb-toast-host {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sb-toast {
+  padding: 0.625rem 1rem;
+  border-radius: 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.35);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sb-toast-ok {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.sb-toast-error {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+}
+
+/* ---------- Print / Save as PDF ---------- */
+@media print {
+  aside,
+  .sb-toast-host,
+  header input,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .flex.h-screen.overflow-hidden,
+  main {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .stat-card,
+  table {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
+
+/* ---------- Export fallback modal ---------- */
+.sb-export-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10000;
+}
+
+.sb-export-card {
+  background: #ffffff;
+  border-radius: 18px;
+  width: min(640px, 100%);
+  padding: 20px;
+  box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.5);
+}
+
+.sb-export-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.sb-export-close {
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.sb-export-text {
+  width: 100%;
+  height: 220px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  resize: vertical;
+}
+
+.sb-export-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sb-export-actions button {
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.sb-export-actions .sb-export-open {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+@media print {
+  .sb-export-modal {
+    display: none !important;
+  }
+}
+

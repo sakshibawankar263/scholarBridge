@@ -1,0 +1,1419 @@
+document.addEventListener('DOMContentLoaded', () => {
+
+  // -------------------------------------------------------------
+  // 1. PRIMARY CHARTS INITIALIZATION
+  // -------------------------------------------------------------
+  const applicationsCanvas = document.getElementById('applicationsChart');
+  if (applicationsCanvas) {
+    const ctx1 = applicationsCanvas.getContext('2d');
+
+    const gradientBlue = ctx1.createLinearGradient(0, 0, 0, 240);
+    gradientBlue.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
+    gradientBlue.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+    const gradientGreen = ctx1.createLinearGradient(0, 0, 0, 240);
+    gradientGreen.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+    gradientGreen.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        datasets: [
+          {
+            label: 'Applications',
+            data: [280, 420, 380, 540, 640, 720],
+            borderColor: '#2563eb',
+            borderWidth: 3,
+            fill: true,
+            backgroundColor: gradientBlue,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#2563eb',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2
+          },
+          {
+            label: 'Approved',
+            data: [160, 240, 220, 320, 384, 430],
+            borderColor: '#10b981',
+            borderWidth: 3,
+            fill: true,
+            backgroundColor: gradientGreen,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#10b981',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 }, color: '#94a3b8' } },
+          y: { min: 0, max: 800, ticks: { stepSize: 200, font: { family: 'Inter', size: 11 }, color: '#94a3b8' }, grid: { color: '#f1f5f9' } }
+        }
+      }
+    });
+  }
+
+  const categoryCanvas = document.getElementById('categoryChart');
+  if (categoryCanvas) {
+    const ctx2 = categoryCanvas.getContext('2d');
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Merit', 'STEM', 'Need-Based', 'Women', 'Minority'],
+        datasets: [{
+          data: [35, 25, 20, 12, 8],
+          backgroundColor: ['#2563eb', '#a855f7', '#10b981', '#ec4899', '#f59e0b'],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '78%',
+        plugins: { legend: { display: false } }
+      }
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 2. SCHOLARSHIP MODAL & TABLE LOGIC
+  // -------------------------------------------------------------
+  const addScholarshipBtn = document.getElementById('addScholarshipBtn');
+  const modalOverlay = document.getElementById('addScholarshipModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const addScholarshipForm = document.getElementById('addScholarshipForm');
+  const tableBody = document.getElementById('tableBody');
+  const visibleCount = document.getElementById('visibleCount');
+
+  if (modalOverlay) {
+    modalOverlay.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 hidden';
+  }
+
+  if (addScholarshipBtn && modalOverlay) {
+    addScholarshipBtn.addEventListener('click', () => {
+      modalOverlay.classList.remove('hidden');
+    });
+  }
+
+  const closeModal = () => {
+    if (modalOverlay) modalOverlay.classList.add('hidden');
+    if (addScholarshipForm) addScholarshipForm.reset();
+  };
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+  }
+
+  if (addScholarshipForm) {
+    addScholarshipForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('modalName')?.value || '';
+      const org = document.getElementById('modalOrg')?.value || '';
+      const category = document.getElementById('modalCategory')?.value || '';
+      const amountRaw = parseFloat(document.getElementById('modalAmount')?.value) || 0;
+      const seats = document.getElementById('modalSeats')?.value || '0';
+      const deadlineVal = document.getElementById('modalDeadline')?.value || '';
+
+      const formattedAmount = amountRaw >= 1000 ? `₹${(amountRaw / 1000).toFixed(0)}K` : `₹${amountRaw}`;
+      const deadlineDate = deadlineVal ? new Date(deadlineVal) : new Date();
+      const formattedDeadline = deadlineDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+      const randomID = `SCH00${Math.floor(Math.random() * 90) + 10}`;
+
+      const newRowHTML = `
+        <tr class="hover:bg-slate-50/60 transition-colors animate-in fade-in duration-300">
+          <td class="py-4 px-4 text-center">
+            <input type="checkbox" class="row-checkbox rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+          </td>
+          <td class="py-4 px-4">
+            <div class="font-bold text-slate-900">${name}</div>
+            <div class="text-xs text-slate-400 font-mono">${randomID}</div>
+          </td>
+          <td class="py-4 px-4 text-slate-600 max-w-[180px]">${org}</td>
+          <td class="py-4 px-4">
+            <span class="bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full">${category}</span>
+          </td>
+          <td class="py-4 px-4 font-bold text-slate-900">${formattedAmount}</td>
+          <td class="py-4 px-4 text-slate-600">${seats}</td>
+          <td class="py-4 px-4">
+            <div class="font-semibold text-slate-900">0</div>
+            <div class="text-[11px] text-slate-400 font-medium">New</div>
+          </td>
+          <td class="py-4 px-4">
+            <div class="font-semibold text-slate-700">${formattedDeadline}</div>
+          </td>
+          <td class="py-4 px-4">
+            <span class="bg-emerald-50 text-emerald-600 text-xs font-semibold px-3 py-1 rounded-full">Open</span>
+          </td>
+          <td class="py-4 px-4">
+            <div class="flex items-center justify-center gap-2">
+              <button class="edit-btn p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors"><i class="fa-regular fa-pen-to-square"></i></button>
+              <button class="view-btn p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors"><i class="fa-regular fa-eye"></i></button>
+              <button class="delete-btn p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      if (tableBody) tableBody.insertAdjacentHTML('afterbegin', newRowHTML);
+
+      if (visibleCount) {
+        const currentCount = parseInt(visibleCount.textContent, 10) || 0;
+        visibleCount.textContent = currentCount + 1;
+      }
+
+      closeModal();
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 3. SCHOLARSHIP SEARCH & CATEGORY/STATUS FILTERING
+  // -------------------------------------------------------------
+  const searchInput = document.getElementById('searchInput');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const statusFilter = document.getElementById('statusFilter');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function filterTable() {
+    if (!tableBody) return;
+
+    const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    const selectedCategory = categoryFilter ? categoryFilter.value : 'All';
+    const selectedStatus = statusFilter ? statusFilter.value : 'All';
+
+    const rows = tableBody.querySelectorAll('tr');
+    let visibleRowsCount = 0;
+
+    rows.forEach(row => {
+      const rowText = row.textContent.toLowerCase();
+      const categoryCell = row.children[3] ? row.children[3].textContent.trim() : '';
+      const statusCell = row.children[8] ? row.children[8].textContent.trim() : '';
+
+      const matchesSearch = searchTerm === '' || rowText.includes(searchTerm);
+      const matchesCategory = selectedCategory === 'All' || categoryCell === selectedCategory;
+      const matchesStatus = selectedStatus === 'All' || statusCell === selectedStatus;
+
+      if (matchesSearch && matchesCategory && matchesStatus) {
+        row.style.display = '';
+        visibleRowsCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    if (visibleCount) visibleCount.textContent = visibleRowsCount;
+  }
+
+  if (searchInput) searchInput.addEventListener('input', filterTable);
+  if (categoryFilter) categoryFilter.addEventListener('change', filterTable);
+  if (statusFilter) statusFilter.addEventListener('change', filterTable);
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (categoryFilter) categoryFilter.value = 'All';
+      if (statusFilter) statusFilter.value = 'All';
+      filterTable();
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 4. SCHOLARSHIP TABLE ACTIONS (VIEW, EDIT, DELETE)
+  // -------------------------------------------------------------
+  const viewModal = document.getElementById('viewScholarshipModal');
+  const viewModalContent = document.getElementById('viewModalContent');
+  const closeViewModalBtn = document.getElementById('closeViewModalBtn');
+  const closeViewModalBtn2 = document.getElementById('closeViewModalBtn2');
+
+  const editModal = document.getElementById('editScholarshipModal');
+  const editModalInput = document.getElementById('editModalInput');
+  const editScholarshipForm = document.getElementById('editScholarshipForm');
+  const closeEditModalBtn = document.getElementById('closeEditModalBtn');
+  const cancelEditModalBtn = document.getElementById('cancelEditModalBtn');
+
+  let activeRowForEdit = null;
+
+  const openModalHelper = (m) => m?.classList.remove('hidden');
+  const closeModalHelper = (m) => m?.classList.add('hidden');
+
+  [closeViewModalBtn, closeViewModalBtn2].forEach(btn => {
+    btn?.addEventListener('click', () => closeModalHelper(viewModal));
+  });
+
+  [closeEditModalBtn, cancelEditModalBtn].forEach(btn => {
+    btn?.addEventListener('click', () => closeModalHelper(editModal));
+  });
+
+  viewModal?.addEventListener('click', (e) => {
+    if (e.target === viewModal) closeModalHelper(viewModal);
+  });
+
+  editModal?.addEventListener('click', (e) => {
+    if (e.target === editModal) closeModalHelper(editModal);
+  });
+
+  editScholarshipForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (activeRowForEdit && editModalInput) {
+      const nameElement = activeRowForEdit.querySelector('td:nth-child(2) .font-bold');
+      if (nameElement) nameElement.textContent = editModalInput.value.trim();
+    }
+    closeModalHelper(editModal);
+  });
+
+  if (tableBody) {
+    tableBody.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.edit-btn');
+      const viewBtn = e.target.closest('.view-btn');
+      const deleteBtn = e.target.closest('.delete-btn');
+
+      const targetRow = e.target.closest('tr');
+      if (!targetRow) return;
+
+      const scholarshipName = targetRow.querySelector('td:nth-child(2) .font-bold')?.textContent || 'Scholarship';
+
+      if (deleteBtn) {
+        targetRow.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => {
+          targetRow.remove();
+          if (visibleCount) {
+            const currentCount = parseInt(visibleCount.textContent, 10) || 0;
+            visibleCount.textContent = Math.max(0, currentCount - 1);
+          }
+        }, 300);
+      }
+
+      if (viewBtn) {
+        const id = targetRow.querySelector('td:nth-child(2) .font-mono')?.textContent || 'N/A';
+        const org = targetRow.querySelector('td:nth-child(3)')?.textContent || 'N/A';
+        const category = targetRow.querySelector('td:nth-child(4)')?.textContent.trim() || 'N/A';
+        const amount = targetRow.querySelector('td:nth-child(5)')?.textContent || 'N/A';
+        const seats = targetRow.querySelector('td:nth-child(6)')?.textContent || 'N/A';
+        const deadline = targetRow.querySelector('td:nth-child(8) .font-bold')?.textContent || 'N/A';
+
+        if (viewModalContent) {
+          viewModalContent.innerHTML = `
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <p class="text-[10px] uppercase font-bold text-slate-400">ID: ${id}</p>
+              <h4 class="font-bold text-slate-900 text-sm mt-0.5">${scholarshipName}</h4>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                <span class="text-slate-400 font-medium block text-[11px]">Organization</span>
+                <span class="font-semibold text-slate-800">${org}</span>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                <span class="text-slate-400 font-medium block text-[11px]">Category</span>
+                <span class="font-semibold text-blue-600">${category}</span>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                <span class="text-slate-400 font-medium block text-[11px]">Amount</span>
+                <span class="font-bold text-slate-900">${amount}</span>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                <span class="text-slate-400 font-medium block text-[11px]">Seats / Deadline</span>
+                <span class="font-semibold text-slate-800">${seats} Seats • ${deadline}</span>
+              </div>
+            </div>
+          `;
+        }
+        openModalHelper(viewModal);
+      }
+
+      if (editBtn) {
+        activeRowForEdit = targetRow;
+        if (editModalInput) editModalInput.value = scholarshipName;
+        openModalHelper(editModal);
+      }
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 5. USER MANAGEMENT SYSTEM
+  // -------------------------------------------------------------
+  let usersData = [
+    { id: 'USR001', name: 'Aisha Sharma', email: 'aisha.sharma@email.com', role: 'Student', status: 'Active', joined: '2026-06-01', applications: 3 },
+    { id: 'USR002', name: 'Priya Nair', email: 'priya.nair@email.com', role: 'Verifier', status: 'Active', joined: '2026-05-15', applications: 0 },
+    { id: 'USR003', name: 'Dr. Raj Mehta', email: 'raj.mehta@edu.gov.in', role: 'Admin', status: 'Active', joined: '2026-01-10', applications: 0 },
+    { id: 'USR004', name: 'Rahul Kumar', email: 'rahul.k@email.com', role: 'Student', status: 'Active', joined: '2026-06-12', applications: 2 },
+    { id: 'USR005', name: 'Anjali Patel', email: 'anjali.patel@email.com', role: 'Student', status: 'Active', joined: '2026-06-20', applications: 1 },
+    { id: 'USR006', name: 'Kavita Singh', email: 'kavita.singh@verify.gov.in', role: 'Verifier', status: 'Active', joined: '2026-04-20', applications: 0 },
+    { id: 'USR007', name: 'Mohammed Arif', email: 'arif.m@email.com', role: 'Student', status: 'Inactive', joined: '2026-07-01', applications: 1 },
+    { id: 'USR008', name: 'Siddharth Rao', email: 'siddharth@email.com', role: 'Student', status: 'Suspended', joined: '2026-03-05', applications: 0 },
+    { id: 'USR009', name: 'Neha Gupta', email: 'neha.g@verify.gov.in', role: 'Verifier', status: 'Active', joined: '2026-05-30', applications: 4 },
+    { id: 'USR010', name: 'Vikas Sharma', email: 'vikas.s@email.com', role: 'Student', status: 'Active', joined: '2026-06-14', applications: 2 }
+  ];
+
+  let currentRoleFilter = 'All';
+  let targetUserId = null;
+
+  const userTableBody = document.getElementById('userTableBody');
+  const userStatusFilter = document.getElementById('statusFilter');
+  const sortSelect = document.getElementById('sortSelect');
+  const roleTabs = document.querySelectorAll('.role-tab');
+
+  const inviteModal = document.getElementById('inviteModal');
+  const openInviteBtn = document.getElementById('openInviteModalBtn');
+  const closeInviteBtn = document.getElementById('closeInviteModalBtn');
+  const cancelInviteBtn = document.getElementById('cancelInviteModalBtn');
+  const inviteForm = document.getElementById('inviteUserForm');
+
+  const userViewModal = document.getElementById('userViewModal');
+  const userEditModal = document.getElementById('userEditModal');
+  const suspendModal = document.getElementById('suspendUserModal');
+
+  function renderUserTable() {
+    if (!userTableBody) return;
+
+    let filtered = [...usersData];
+
+    if (currentRoleFilter !== 'All') {
+      filtered = filtered.filter(u => u.role === currentRoleFilter);
+    }
+    if (userStatusFilter && userStatusFilter.value !== 'All') {
+      filtered = filtered.filter(u => u.status === userStatusFilter.value);
+    }
+    if (searchInput && searchInput.value.trim() !== '') {
+      const q = searchInput.value.toLowerCase().trim();
+      filtered = filtered.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+    }
+
+    if (sortSelect) {
+      const sortValue = sortSelect.value;
+      filtered.sort((a, b) => {
+        if (sortValue === 'name-asc') return a.name.localeCompare(b.name);
+        if (sortValue === 'name-desc') return b.name.localeCompare(a.name);
+        if (sortValue === 'date-newest') return new Date(b.joined) - new Date(a.joined);
+        if (sortValue === 'date-oldest') return new Date(a.joined) - new Date(b.joined);
+        return 0;
+      });
+    }
+
+    userTableBody.innerHTML = '';
+
+    if (filtered.length === 0) {
+      userTableBody.innerHTML = `
+        <tr>
+          <td colspan="8" class="text-center py-8 text-slate-400 font-medium text-xs">
+            No users found matching the selected criteria.
+          </td>
+        </tr>`;
+      updateTabCounts();
+      return;
+    }
+
+    filtered.forEach(user => {
+      const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+      
+      const roleBadgeStyles = {
+        Student: 'bg-blue-50 text-blue-600',
+        Verifier: 'bg-emerald-50 text-emerald-600',
+        Admin: 'bg-purple-50 text-purple-600'
+      };
+
+      const isSuspendedOrInactive = user.status === 'Suspended' || user.status === 'Inactive';
+      const actionBtnClass = isSuspendedOrInactive
+        ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
+        : 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700';
+      const actionBtnText = isSuspendedOrInactive ? 'Activate' : 'Suspend';
+
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-50/60 transition-colors';
+      tr.innerHTML = `
+        <td class="py-3.5 px-4 text-center">
+          <input type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+        </td>
+        <td class="py-3.5 px-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">${initials}</div>
+            <div>
+              <p class="font-bold text-slate-900">${user.name}</p>
+              <p class="text-[10px] text-slate-400 font-mono">${user.id}</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3.5 px-4 font-medium text-slate-600">${user.email}</td>
+        <td class="py-3.5 px-4">
+          <span class="${roleBadgeStyles[user.role] || 'bg-slate-50 text-slate-600'} text-[11px] font-bold px-2.5 py-1 rounded-lg">${user.role}</span>
+        </td>
+        <td class="py-3.5 px-4">
+          <span class="inline-flex items-center gap-1.5 ${isSuspendedOrInactive ? 'text-rose-500' : 'text-emerald-600'} font-bold text-[11px]">
+            <span class="w-1.5 h-1.5 rounded-full ${isSuspendedOrInactive ? 'bg-rose-500' : 'bg-emerald-500'}"></span> ${user.status}
+          </span>
+        </td>
+        <td class="py-3.5 px-4 font-medium text-slate-500">${user.joined}</td>
+        <td class="py-3.5 px-4 font-bold text-slate-800">${user.applications || '—'}</td>
+        <td class="py-3.5 px-4">
+          <div class="flex items-center justify-center gap-1.5">
+            <button data-id="${user.id}" class="btn-view px-2.5 py-1 border border-slate-200 hover:bg-slate-100 rounded-lg text-slate-600 font-semibold transition-colors">View</button>
+            <button data-id="${user.id}" class="btn-edit px-2.5 py-1 border border-slate-200 hover:bg-slate-100 rounded-lg text-slate-600 font-semibold transition-colors">Edit</button>
+            <button data-id="${user.id}" class="btn-suspend px-2.5 py-1 border ${actionBtnClass} rounded-lg font-semibold transition-colors">${actionBtnText}</button>
+          </div>
+        </td>
+      `;
+      userTableBody.appendChild(tr);
+    });
+
+    updateTabCounts();
+  }
+
+  function updateTabCounts() {
+    const countAll = document.getElementById('count-all');
+    const countStudent = document.getElementById('count-student');
+    const countVerifier = document.getElementById('count-verifier');
+    const countAdmin = document.getElementById('count-admin');
+
+    if (countAll) countAll.textContent = usersData.length;
+    if (countStudent) countStudent.textContent = usersData.filter(u => u.role === 'Student').length;
+    if (countVerifier) countVerifier.textContent = usersData.filter(u => u.role === 'Verifier').length;
+    if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role === 'Admin').length;
+  }
+
+  roleTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      roleTabs.forEach(t => {
+        t.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600', 'font-bold');
+        t.classList.add('text-slate-400', 'font-semibold');
+        const badge = t.querySelector('span');
+        if (badge) {
+          badge.classList.remove('bg-blue-50', 'text-blue-600');
+          badge.classList.add('bg-slate-100', 'text-slate-500');
+        }
+      });
+
+      tab.classList.remove('text-slate-400', 'font-semibold');
+      tab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600', 'font-bold');
+      const activeBadge = tab.querySelector('span');
+      if (activeBadge) {
+        activeBadge.classList.remove('bg-slate-100', 'text-slate-500');
+        activeBadge.classList.add('bg-blue-50', 'text-blue-600');
+      }
+
+      currentRoleFilter = tab.getAttribute('data-role');
+      renderUserTable();
+    });
+  });
+
+  if (userTableBody) {
+    userTableBody.addEventListener('click', (e) => {
+      const viewBtn = e.target.closest('.btn-view');
+      const editBtn = e.target.closest('.btn-edit');
+      const suspendBtn = e.target.closest('.btn-suspend');
+
+      if (viewBtn) handleUserView(viewBtn.dataset.id);
+      if (editBtn) handleUserEdit(editBtn.dataset.id);
+      if (suspendBtn) handleUserSuspendModal(suspendBtn.dataset.id);
+    });
+  }
+
+  function handleUserView(id) {
+    const user = usersData.find(u => u.id === id);
+    if (!user) return;
+
+    const content = document.getElementById('userViewContent');
+    if (content) {
+      content.innerHTML = `
+        <div class="space-y-2 text-xs">
+          <p><strong class="text-slate-700">User ID:</strong> <span class="font-mono text-slate-500">${user.id}</span></p>
+          <p><strong class="text-slate-700">Full Name:</strong> ${user.name}</p>
+          <p><strong class="text-slate-700">Email:</strong> ${user.email}</p>
+          <p><strong class="text-slate-700">Role:</strong> ${user.role}</p>
+          <p><strong class="text-slate-700">Status:</strong> ${user.status}</p>
+          <p><strong class="text-slate-700">Joined Date:</strong> ${user.joined}</p>
+          <p><strong class="text-slate-700">Applications:</strong> ${user.applications}</p>
+        </div>
+      `;
+    }
+    userViewModal?.classList.remove('hidden');
+  }
+
+  function handleUserEdit(id) {
+    const user = usersData.find(u => u.id === id);
+    if (!user) return;
+
+    document.getElementById('editUserId').value = user.id;
+    document.getElementById('editUserName').value = user.name;
+    document.getElementById('editUserEmail').value = user.email;
+    document.getElementById('editUserRole').value = user.role;
+
+    userEditModal?.classList.remove('hidden');
+  }
+
+  document.getElementById('userEditForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editUserId').value;
+    const user = usersData.find(u => u.id === id);
+
+    if (user) {
+      user.name = document.getElementById('editUserName').value.trim();
+      user.email = document.getElementById('editUserEmail').value.trim();
+      user.role = document.getElementById('editUserRole').value;
+      renderUserTable();
+    }
+    userEditModal?.classList.add('hidden');
+  });
+
+  function handleUserSuspendModal(id) {
+    targetUserId = id;
+    const user = usersData.find(u => u.id === id);
+    if (!user) return;
+
+    const actionText = user.status === 'Active' ? 'suspend' : 'activate';
+    document.getElementById('suspendModalTitle').textContent = `${actionText.toUpperCase()} User`;
+    document.getElementById('suspendModalBody').textContent = `Are you sure you want to ${actionText} ${user.name}?`;
+    
+    suspendModal?.classList.remove('hidden');
+  }
+
+  document.getElementById('confirmSuspendBtn')?.addEventListener('click', () => {
+    const user = usersData.find(u => u.id === targetUserId);
+    if (user) {
+      user.status = user.status === 'Active' ? 'Suspended' : 'Active';
+      renderUserTable();
+    }
+    suspendModal?.classList.add('hidden');
+  });
+
+  // Invite Modal Actions
+  const openInviteModal = () => inviteModal?.classList.remove('hidden');
+  const closeInviteModal = () => {
+    if (inviteModal) inviteModal.classList.add('hidden');
+    if (inviteForm) inviteForm.reset();
+  };
+
+  if (openInviteBtn) openInviteBtn.addEventListener('click', openInviteModal);
+  if (closeInviteBtn) closeInviteBtn.addEventListener('click', closeInviteModal);
+  if (cancelInviteBtn) cancelInviteBtn.addEventListener('click', closeInviteModal);
+
+  if (inviteModal) {
+    inviteModal.addEventListener('click', (e) => {
+      if (e.target === inviteModal) closeInviteModal();
+    });
+  }
+
+  if (inviteForm) {
+    inviteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('inviteName').value.trim();
+      const email = document.getElementById('inviteEmail').value.trim();
+      const role = document.getElementById('inviteRole').value;
+
+      const newUser = {
+        id: `USR0${Math.floor(10 + Math.random() * 90)}`,
+        name: name,
+        email: email,
+        role: role,
+        status: 'Active',
+        joined: new Date().toISOString().split('T')[0],
+        applications: 0
+      };
+
+      usersData.unshift(newUser);
+      renderUserTable();
+      closeInviteModal();
+    });
+  }
+
+  ['closeUserViewModal', 'closeUserViewModalBtn'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', () => userViewModal?.classList.add('hidden'));
+  });
+  ['closeUserEditModal', 'cancelUserEditModal'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', () => userEditModal?.classList.add('hidden'));
+  });
+  document.getElementById('cancelSuspendModalBtn')?.addEventListener('click', () => suspendModal?.classList.add('hidden'));
+
+  if (userStatusFilter) userStatusFilter.addEventListener('change', renderUserTable);
+  if (sortSelect) sortSelect.addEventListener('change', renderUserTable);
+
+  renderUserTable();
+
+  // -------------------------------------------------------------
+  // 6. SECONDARY ANALYTICS & STATISTICAL CHARTS
+  // -------------------------------------------------------------
+  const getCtx = (id) => {
+    const el = document.getElementById(id);
+    return el ? el.getContext('2d') : null;
+  };
+
+  const monthlyCtx = getCtx('monthlyApplicationsChart');
+  if (monthlyCtx) {
+    const blueGradient = monthlyCtx.createLinearGradient(0, 0, 0, 240);
+    blueGradient.addColorStop(0, 'rgba(37, 99, 235, 0.15)');
+    blueGradient.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+    new Chart(monthlyCtx, {
+      type: 'line',
+      data: {
+        labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        datasets: [
+          {
+            label: 'applications',
+            data: [280, 420, 380, 560, 640, 720],
+            borderColor: '#2563eb',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            backgroundColor: blueGradient,
+            pointBackgroundColor: '#2563eb',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          },
+          {
+            label: 'approved',
+            data: [180, 250, 220, 340, 390, 430],
+            borderColor: '#10b981',
+            borderDash: [4, 4],
+            borderWidth: 2,
+            tension: 0.4,
+            fill: false,
+            pointBackgroundColor: '#10b981',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 1.5,
+            pointRadius: 3,
+            pointHoverRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: '#ffffff',
+            titleColor: '#334155',
+            titleFont: { size: 13, weight: '600' },
+            bodyFont: { size: 13, weight: '500' },
+            padding: 12,
+            cornerRadius: 12,
+            borderWidth: 1,
+            borderColor: '#f1f5f9',
+            callbacks: {
+              title: (items) => items[0].label,
+              label: (context) => `${context.dataset.label} : ${context.raw}`,
+              labelTextColor: (context) => context.dataset.label === 'applications' ? '#2563eb' : '#10b981'
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } },
+          y: { beginAtZero: true, max: 800, ticks: { stepSize: 200, color: '#94a3b8', font: { size: 11 } }, grid: { color: '#f8fafc' } }
+        }
+      },
+      plugins: [{
+        id: 'verticalGuideLine',
+        beforeDraw: (chart) => {
+          if (chart.tooltip?._active?.length) {
+            const activePoint = chart.tooltip._active[0];
+            const ctx = chart.ctx;
+            const x = activePoint.element.x;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x, chart.scales.y.top);
+            ctx.lineTo(x, chart.scales.y.bottom);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }]
+    });
+  }
+
+  const approvalCtx = getCtx('approvalRatioChart');
+  if (approvalCtx) {
+    new Chart(approvalCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        datasets: [
+          {
+            label: 'Approved',
+            data: [80, 85, 82, 88, 86, 91, 89],
+            backgroundColor: '#2563EB',
+            borderRadius: 4,
+            barPercentage: 0.4
+          },
+          {
+            label: 'Rejected',
+            data: [38, 35, 36, 32, 34, 28, 30],
+            backgroundColor: '#FCA5A5',
+            borderRadius: 4,
+            barPercentage: 0.4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (context) => `${context.dataset.label}: ${context.raw}%`
+            }
+          }
+        }
+      }
+    });
+  }
+
+  const weeklyCtx = getCtx('weeklyVerificationsChart');
+  if (weeklyCtx) {
+    new Chart(weeklyCtx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [
+          {
+            label: 'Completed',
+            data: [42, 56, 38, 68, 52, 35, 18],
+            borderColor: '#10B981',
+            borderWidth: 2,
+            tension: 0.4,
+            pointBackgroundColor: '#10B981'
+          },
+          {
+            label: 'Pending',
+            data: [15, 20, 28, 12, 22, 12, 8],
+            borderColor: '#F59E0B',
+            borderDash: [4, 4],
+            borderWidth: 2,
+            tension: 0.4,
+            pointBackgroundColor: '#F59E0B'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false }
+      }
+    });
+  }
+
+  const scholarshipCtx = getCtx('scholarshipDistributionChart');
+  if (scholarshipCtx) {
+    new Chart(scholarshipCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Merit', 'STEM', 'Need-Based', 'Women', 'Minority'],
+        datasets: [{
+          data: [35, 25, 20, 12, 8],
+          backgroundColor: ['#2563EB', '#0EA5E9', '#10B981', '#EC4899', '#F59E0B'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (context) => ` ${context.label}: ${context.raw}%`
+            }
+          }
+        }
+      }
+    });
+  }
+
+  const disbursementCtx = getCtx('disbursementChart');
+  if (disbursementCtx) {
+    const chartWidth = disbursementCtx.canvas.width || 400;
+    const gradient = disbursementCtx.createLinearGradient(0, 0, chartWidth, 0);
+    gradient.addColorStop(0, '#3B82F6');
+    gradient.addColorStop(0.5, '#3B82F6');
+    gradient.addColorStop(1, '#3B82F6');
+
+    new Chart(disbursementCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        datasets: [{
+          label: 'Disbursement',
+          data: [40, 62, 56, 82, 95, 112],
+          backgroundColor: gradient,
+          borderRadius: 8,
+          borderSkipped: false,
+          barThickness: 48
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (context) => ` ₹${context.raw} Lakhs`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#94A3B8', font: { size: 12, weight: '500' } }
+          },
+          y: {
+            beginAtZero: true,
+            max: 120,
+            ticks: {
+              stepSize: 30,
+              color: '#94A3B8',
+              font: { size: 12, weight: '500' }
+            },
+            grid: {
+              color: '#F1F5F9',
+              borderDash: [4, 4],
+              drawBorder: false
+            }
+          }
+        }
+      }
+    });
+  }
+
+});
+
+/* ScholarBridge - functionality for previously inert controls
+   (global search, export CSV/PDF, print, timeframe filters, logout). */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     Toast notifications
+  --------------------------------------------------------------- */
+  function toast(message, type) {
+    let host = document.getElementById('sbToastHost');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'sbToastHost';
+      host.className = 'sb-toast-host';
+      document.body.appendChild(host);
+    }
+    const el = document.createElement('div');
+    el.className = 'sb-toast ' + (type === 'error' ? 'sb-toast-error' : 'sb-toast-ok');
+    el.textContent = message;
+    host.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-6px)';
+      setTimeout(() => el.remove(), 250);
+    }, 2600);
+  }
+
+  window.sbToast = toast;
+  window.sbDownload = function (name, content, mime) {
+    return download(name, content, mime);
+  };
+
+
+
+  const txt = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+
+  /* ---------------------------------------------------------------
+     CSV export helpers
+  --------------------------------------------------------------- */
+  function csvCell(value) {
+    const v = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+
+  function fallbackWindow(filename, content) {
+    // Sandboxed preview iframes can silently block <a download>.
+    // Show the data inline so it can still be copied/saved.
+    const wrap = document.createElement('div');
+    wrap.className = 'sb-export-modal';
+    wrap.innerHTML =
+      '<div class="sb-export-card">' +
+      '<div class="sb-export-head"><strong>' +
+      filename +
+      '</strong><button type="button" class="sb-export-close">&times;</button></div>' +
+      '<textarea class="sb-export-text" readonly></textarea>' +
+      '<div class="sb-export-actions">' +
+      '<button type="button" class="sb-export-copy">Copy CSV</button>' +
+      '<button type="button" class="sb-export-open">Open in new tab</button>' +
+      '</div></div>';
+    const ta = wrap.querySelector('.sb-export-text');
+    ta.value = content;
+    document.body.appendChild(wrap);
+
+    const close = () => wrap.remove();
+    wrap.addEventListener('click', (e) => {
+      if (e.target === wrap) close();
+    });
+    wrap.querySelector('.sb-export-close').addEventListener('click', close);
+    wrap.querySelector('.sb-export-copy').addEventListener('click', async () => {
+      ta.select();
+      try {
+        await navigator.clipboard.writeText(content);
+      } catch (_) {
+        document.execCommand('copy');
+      }
+      toast('CSV copied to clipboard');
+    });
+    wrap.querySelector('.sb-export-open').addEventListener('click', () => {
+      const w = window.open('', '_blank');
+      if (w) {
+        w.document.write('<pre>' + content.replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;')) + '</pre>');
+        w.document.title = filename;
+        w.document.close();
+      } else {
+        toast('Pop-up blocked — use Copy CSV instead', 'error');
+      }
+    });
+    setTimeout(() => ta.select(), 50);
+  }
+
+  function download(filename, content, mime) {
+    try {
+      const blob = new Blob([content], { type: mime || 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener';
+      a.target = '_self';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) {
+      fallbackWindow(filename, content);
+      return false;
+    }
+
+    // If the page is inside a sandboxed iframe the click may be ignored with no
+    // error at all — offer the inline fallback so the data is never lost.
+    let sandboxed = false;
+    try {
+      sandboxed = window.top !== window.self;
+    } catch (_) {
+      sandboxed = true;
+    }
+    if (sandboxed) setTimeout(() => fallbackWindow(filename, content), 400);
+    return true;
+  }
+
+
+  function stamp() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  // Rows of the largest visible table on the page -> CSV
+  function tableToCsv() {
+    const tables = Array.from(document.querySelectorAll('table'));
+    if (!tables.length) return null;
+    const table = tables.sort(
+      (a, b) => b.querySelectorAll('tbody tr').length - a.querySelectorAll('tbody tr').length
+    )[0];
+
+    const head = Array.from(table.querySelectorAll('thead th'))
+      .map((th) => txt(th))
+      .filter((_, i, arr) => arr.length);
+
+    const lines = [];
+    if (head.length) lines.push(head.slice(1).map(csvCell).join(','));
+
+    Array.from(table.querySelectorAll('tbody tr')).forEach((tr) => {
+      if (tr.offsetParent === null && tr.style.display === 'none') return; // respect filters
+      const cells = Array.from(tr.querySelectorAll('td')).slice(1).map((td) => csvCell(txt(td)));
+      if (cells.join('').length) lines.push(cells.join(','));
+    });
+    return lines.length > 1 ? lines.join('\n') : null;
+  }
+
+  // Stat cards -> CSV (used on pages without a data table, e.g. dashboard/reports)
+  function statsToCsv() {
+    const cards = Array.from(document.querySelectorAll('.stat-card'));
+    if (!cards.length) return null;
+    const lines = ['Metric,Value'];
+    cards.forEach((card) => {
+      const value = card.querySelector('.stat-value') || card.querySelector('h3');
+      const label = card.querySelector('.stat-label') || card.querySelector('p');
+      if (value && label) lines.push(csvCell(txt(label)) + ',' + csvCell(txt(value)));
+    });
+    return lines.length > 1 ? lines.join('\n') : null;
+  }
+
+  function pageSlug() {
+    const name = (location.pathname.split('/').pop() || 'report').replace(/\.html?$/i, '');
+    return (name || 'report').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+  }
+
+  function exportCsv() {
+    const csv = tableToCsv() || statsToCsv();
+    if (!csv) {
+      toast('Nothing to export on this page', 'error');
+      return;
+    }
+    const period = window.__sbTimeframe ? '-' + window.__sbTimeframe.toLowerCase() : '';
+    download('scholarbridge-' + pageSlug() + period + '-' + stamp() + '.csv', csv);
+    toast('CSV exported');
+  }
+
+  function exportPdf() {
+    toast('Opening print dialog — choose "Save as PDF"');
+    setTimeout(() => window.print(), 350);
+  }
+
+  /* ---------------------------------------------------------------
+     Wire up export / print / PDF buttons by their label
+  --------------------------------------------------------------- */
+  function wireActionButtons() {
+    document.querySelectorAll('button, a').forEach((btn) => {
+      if (btn.dataset.sbWired) return;
+      const label = txt(btn).toLowerCase();
+      if (!label) return;
+
+      if (label.includes('print')) {
+        btn.dataset.sbWired = '1';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.print();
+        });
+      } else if (label.includes('pdf')) {
+        btn.dataset.sbWired = '1';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          exportPdf();
+        });
+      } else if (label.includes('export')) {
+        btn.dataset.sbWired = '1';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          exportCsv();
+        });
+      } else if (label.includes('log out') || label.includes('logout')) {
+        btn.dataset.sbWired = '1';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (window.confirm('Log out of ScholarBridge?')) {
+            toast('Logged out');
+            setTimeout(() => (window.location.href = 'dashboard.html'), 600);
+          }
+        });
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     Global header search: filters rows and cards on the current page
+  --------------------------------------------------------------- */
+  function wireGlobalSearch() {
+    const input = document.querySelector('header input[placeholder="Search..."]');
+    if (!input || input.dataset.sbWired) return;
+    input.dataset.sbWired = '1';
+    input.setAttribute('aria-label', 'Search this page');
+    input.placeholder = 'Search this page…';
+
+    const tables = Array.from(document.querySelectorAll('table tbody'));
+    const cards = Array.from(document.querySelectorAll('.stat-card'));
+
+    const run = () => {
+      const q = input.value.trim().toLowerCase();
+      let matches = 0;
+
+      tables.forEach((tbody) => {
+        Array.from(tbody.rows).forEach((row) => {
+          if (row.dataset.sbFilteredOut === '1') return; // leave page filters in charge
+          const hit = !q || txt(row).toLowerCase().includes(q);
+          row.style.display = hit ? '' : 'none';
+          if (hit && q) matches++;
+        });
+      });
+
+      cards.forEach((card) => {
+        const hit = !q || txt(card).toLowerCase().includes(q);
+        card.style.opacity = hit ? '' : '0.25';
+        if (hit && q) matches++;
+      });
+
+      const counter = document.getElementById('visibleCount');
+      if (counter && tables.length) {
+        const shown = tables.reduce(
+          (n, tb) => n + Array.from(tb.rows).filter((r) => r.style.display !== 'none').length,
+          0
+        );
+        counter.textContent = String(shown);
+      }
+      return matches;
+    };
+
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const n = run();
+        toast(n ? n + ' match' + (n === 1 ? '' : 'es') + ' on this page' : 'No matches on this page', n ? 'ok' : 'error');
+      }
+      if (e.key === 'Escape') {
+        input.value = '';
+        run();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== input && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     Timeframe controls (Monthly / Quarterly / Yearly + date selects)
+  --------------------------------------------------------------- */
+  const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function aggregate(values, groupSize) {
+    const out = [];
+    for (let i = 0; i < values.length; i += groupSize) {
+      out.push(values.slice(i, i + groupSize).reduce((a, b) => a + (Number(b) || 0), 0));
+    }
+    return out;
+  }
+
+  function applyTimeframeToCharts(mode) {
+    if (typeof window.Chart === 'undefined' || !window.Chart.getChart) return;
+    document.querySelectorAll('canvas').forEach((canvas) => {
+      const chart = window.Chart.getChart(canvas);
+      if (!chart || (chart.config.type !== 'line' && chart.config.type !== 'bar')) return;
+
+      if (!chart.$sbBase) {
+        chart.$sbBase = {
+          labels: chart.data.labels.slice(),
+          data: chart.data.datasets.map((d) => d.data.slice()),
+        };
+      }
+      const base = chart.$sbBase;
+
+      if (mode === 'Monthly') {
+        chart.data.labels = base.labels.slice();
+        chart.data.datasets.forEach((d, i) => (d.data = base.data[i].slice()));
+      } else if (mode === 'Quarterly') {
+        const size = Math.max(1, Math.ceil(base.labels.length / 4));
+        chart.data.labels = aggregate(base.labels.map(() => 1), size).map((_, i) => 'Q' + (i + 1));
+        chart.data.datasets.forEach((d, i) => (d.data = aggregate(base.data[i], size)));
+      } else {
+        // Yearly: single bucket per year window
+        chart.data.labels = ['FY 2026-27'];
+        chart.data.datasets.forEach((d, i) => (d.data = [aggregate(base.data[i], base.data[i].length)[0]]));
+      }
+
+      const ys = chart.options.scales && chart.options.scales.y;
+      if (ys) {
+        delete ys.max;
+        delete ys.min;
+      }
+      chart.update();
+    });
+  }
+
+  function wireTimeframe() {
+    const groups = Array.from(document.querySelectorAll('div')).filter((div) => {
+      const btns = Array.from(div.children).filter((c) => c.tagName === 'BUTTON');
+      if (btns.length < 2) return false;
+      const labels = btns.map((b) => txt(b));
+      return labels.includes('Monthly') && labels.includes('Yearly');
+    });
+
+    groups.forEach((group) => {
+      const btns = Array.from(group.querySelectorAll('button'));
+      btns.forEach((btn) => {
+        if (btn.dataset.sbWired) return;
+        btn.dataset.sbWired = '1';
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => {
+            b.classList.remove('bg-blue-50', 'text-blue-600', 'font-bold');
+            b.classList.add('text-slate-500', 'font-semibold');
+          });
+          btn.classList.remove('text-slate-500', 'font-semibold');
+          btn.classList.add('bg-blue-50', 'text-blue-600', 'font-bold');
+
+          const mode = txt(btn);
+          window.__sbTimeframe = mode;
+          applyTimeframeToCharts(mode);
+          toast(mode + ' view applied');
+        });
+      });
+    });
+
+    // Dashboard date-range select ("Last 30 Days" etc.)
+    document.querySelectorAll('select.custom-select').forEach((sel) => {
+      if (sel.dataset.sbWired) return;
+      sel.dataset.sbWired = '1';
+      sel.addEventListener('change', () => {
+        const label = sel.options[sel.selectedIndex].textContent.trim();
+        window.__sbTimeframe = label.replace(/\s+/g, '-');
+        const mode = /quarter/i.test(label) ? 'Quarterly' : 'Monthly';
+        applyTimeframeToCharts(mode);
+        toast('Showing data for: ' + label);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     Fix broken sidebar link to the reports page
+  --------------------------------------------------------------- */
+  function fixLinks() {
+    document.querySelectorAll('a[href*="Reports"]').forEach((a) => {
+      a.setAttribute('href', 'Reports_Analytics.html');
+    });
+  }
+
+  /* Add the Settings entry to the sidebar of every page. */
+  function addSettingsNav() {
+    if (document.querySelector('a[data-sb-nav="settings"]')) return;
+    const reports = document.querySelector('aside nav a[href="Reports_Analytics.html"]');
+    if (!reports) return;
+    const link = reports.cloneNode(true);
+    link.setAttribute('href', 'Settings.html');
+    link.setAttribute('data-sb-nav', 'settings');
+    link.className =
+      'flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all';
+    const icon = link.querySelector('i');
+    if (icon) icon.className = 'fa-solid fa-gear';
+    const label = link.querySelector('span');
+    if (label) {
+      label.textContent = 'Settings';
+      label.className = 'text-slate-600';
+    }
+    reports.parentNode.appendChild(link);
+  }
+
+  function init() {
+    fixLinks();
+    addSettingsNav();
+    wireActionButtons();
+
+    wireGlobalSearch();
+    // charts are created in script.js on DOMContentLoaded; wire after that tick
+    setTimeout(wireTimeframe, 0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+ (function () {
+      var form = document.getElementById('settingsForm');
+      var status = document.getElementById('settingsStatus');
+      var KEY = 'sb-settings';
+
+      function apply(data) {
+        Object.keys(data || {}).forEach(function (name) {
+          var el = form.elements[name];
+          if (!el) return;
+          if (el.type === 'checkbox') el.checked = !!data[name];
+          else el.value = data[name];
+        });
+      }
+
+      function collect() {
+        var out = {};
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (!el.name) return;
+          out[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+        });
+        return out;
+      }
+
+      var defaults = collect();
+      try { apply(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        localStorage.setItem(KEY, JSON.stringify(collect()));
+        status.textContent = 'Saved just now';
+        if (window.sbToast) window.sbToast('Settings saved');
+      });
+
+      document.getElementById('resetSettings').addEventListener('click', function () {
+        localStorage.removeItem(KEY);
+        apply(defaults);
+        status.textContent = 'Restored defaults';
+        if (window.sbToast) window.sbToast('Settings reset to defaults');
+      });
+
+      /* Data & Backup actions */
+      document.getElementById('downloadBackup').addEventListener('click', function () {
+        var data = collect();
+        var rows = ['Setting,Value'];
+        Object.keys(data).forEach(function (k) {
+          rows.push('"' + k + '","' + String(data[k]).replace(/"/g, '""') + '"');
+        });
+        var name = 'scholarbridge-settings-backup.csv';
+        if (window.sbDownload) window.sbDownload(name, rows.join('\n'));
+        if (window.sbToast) window.sbToast('Backup downloaded');
+      });
+
+      document.getElementById('clearCache').addEventListener('click', function () {
+        if (!window.confirm('Clear all saved settings from this browser?')) return;
+        localStorage.removeItem(KEY);
+        apply(defaults);
+        status.textContent = 'Saved data cleared';
+        if (window.sbToast) window.sbToast('Saved data cleared');
+      });
+
+      /* Page search: filter settings cards and fields */
+      var search = document.querySelector('header input[placeholder="Search..."]');
+      if (search) {
+        search.dataset.sbWired = '1';
+        search.placeholder = 'Search settings…';
+        search.setAttribute('aria-label', 'Search settings');
+        var sections = Array.prototype.slice.call(form.querySelectorAll('section'));
+
+        search.addEventListener('input', function () {
+          var q = search.value.trim().toLowerCase();
+          var hits = 0;
+          sections.forEach(function (sec) {
+            var fields = Array.prototype.slice.call(sec.querySelectorAll('label'));
+            var secHit = !q || (sec.textContent || '').toLowerCase().indexOf(q) !== -1;
+            sec.style.display = secHit ? '' : 'none';
+            fields.forEach(function (f) {
+              var fieldHit = !q || (f.textContent || '').toLowerCase().indexOf(q) !== -1;
+              f.style.background = fieldHit && q ? '#eff6ff' : '';
+              f.style.borderRadius = '8px';
+              if (fieldHit && q) hits++;
+            });
+          });
+          status.textContent = q ? hits + ' matching setting' + (hits === 1 ? '' : 's') : '';
+        });
+
+        search.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            search.value = '';
+            search.dispatchEvent(new Event('input'));
+          }
+        });
+      }
+    })();
+
