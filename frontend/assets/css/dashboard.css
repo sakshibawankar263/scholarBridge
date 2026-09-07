@@ -290,32 +290,83 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.sidebar-logout {
-  width: 100%;
-  text-align: left;
+.profile-sidebar-footer {
+    margin-top: auto;
+
+    padding: 18px 16px;
+
+    border-top: 1px solid #E2E8F0;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
 }
 
-.sidebar-footer-note {
-  margin-top: auto;
 
-  padding: var(--space-4);
+.profile-logout-btn {
+    width: 100%;
+    min-height: 48px;
 
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 
-  gap: 8px;
+    gap: 14px;
 
-  color: var(--color-text-secondary);
+    padding: 0 14px;
 
-  font-size: var(--font-size-xs);
+    border: none;
+    border-radius: 10px;
 
-  border-top: 1px solid var(--color-border);
+    background: transparent;
+
+    color: #DC2626;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease;
 }
 
-.sidebar-footer-note i {
-  color: var(--color-success);
+
+.profile-logout-btn i {
+    width: 22px;
+
+    flex-shrink: 0;
+
+    text-align: center;
+
+    color: inherit;
+
+    font-size: 16px;
 }
 
+
+.profile-logout-btn:hover {
+    background: #FEF2F2;
+
+    color: #DC2626;
+}
+
+
+.profile-logout-btn:focus-visible {
+    outline: 2px solid rgba(220, 38, 38, 0.25);
+
+    outline-offset: 2px;
+
+    border-radius: 10px;
+}
 
 /* =====================================================================
    5. MAIN
