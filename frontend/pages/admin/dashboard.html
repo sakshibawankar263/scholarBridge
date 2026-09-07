@@ -11,7 +11,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- FontAwesome: Icon library for UI icons (e.g., search, user groups, graduation cap) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Inter Font: Clean Google Font for web dashboard interfaces -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,7 +46,6 @@
           </div>
           <div>
             <h1 class="font-extrabold text-slate-900 leading-tight tracking-tight">ScholarBridge</h1>
-            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Portal v2.0</span>
           </div>
         </div>
 
@@ -117,408 +116,401 @@
     <!-- ========================================== -->
     <!-- 2. MAIN DASHBOARD CONTENT AREA             -->
     <!-- ========================================== -->
-    <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+    <div class="flex-1 flex flex-col">
 
-      <!-- Top Navigation / Search Header -->
-      <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-        <div>
-          <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Admin Overview</h2>
-          <p class="text-xs text-slate-400 font-medium mt-0.5">ScholarBridge Management Portal</p>
-        </div>
+      <main class="flex-1 overflow-y-auto p-6 lg:p-8">
 
-        <!-- Right Header Items: Global Search Bar & Admin Avatar -->
-        <div class="flex items-center gap-3 w-full md:w-auto">
-          <div class="relative flex-1 md:w-64">
-            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-2.5"></i>
-            <input type="text" placeholder="Search..."
-              class="search-input w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500">
-          </div>
-          <div
-            class="w-9 h-9 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center shadow-md shadow-blue-500/20 ring-2 ring-white">
-            RM</div>
-        </div>
-      </header>
-
-      <!-- Action Toolbar: Time Filter Dropdown & Export Action Button -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div class="flex items-center gap-3">
-
-          <!-- Dropdown Filter -->
-          <div class="relative">
-            <select
-              class="custom-select appearance-none bg-white border border-slate-300 text-slate-700 text-xs font-bold py-2.5 pl-4 pr-10 rounded-xl focus:outline-none focus:border-blue-500 cursor-pointer shadow-sm">
-              <option value="30">Last 30 Days</option>
-              <option value="7">Last 7 Days</option>
-              <option value="quarter">This Quarter</option>
-            </select>
-            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 text-xs">
-              <i class="fa-solid fa-chevron-down"></i>
-            </div>
-          </div>
-
-          <!-- Export Report Button -->
-          <button
-            class="export-btn flex items-center gap-2 bg-white border border-slate-300 px-4 py-2.5 rounded-xl text-xs font-bold text-white hover:bg-slate-50 transition-colors shadow-sm">
-            <i class="fa-solid fa-file-export text-white"></i> Export Report
-          </button>
-        </div>
-      </div>
-
-      <!-- ========================================== -->
-      <!-- 3. KEY METRICS STATS GRID                  -->
-      <!-- ========================================== -->
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-
-        <!-- Metric 1: Total Students -->
-        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-3">
-            <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i class="fa-solid fa-users"></i>
-            </div>
-            <span
-              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑12.4%</span>
-          </div>
-          <h3 class="stat-value text-xl font-extrabold text-slate-900">48,291</h3>
-          <p class="stat-label text-xs font-medium text-slate-400">Total Students</p>
-        </div>
-
-        <!-- Metric 2: Active Scholarships -->
-        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-3">
-            <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
-                class="fa-solid fa-graduation-cap"></i></div>
-            <span
-              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑8.1%</span>
-          </div>
-          <h3 class="stat-value text-xl font-extrabold text-slate-900">1,847</h3>
-          <p class="stat-label text-xs font-medium text-slate-400">Active Scholarships</p>
-        </div>
-
-        <!-- Metric 3: Funds Disbursed -->
-        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-3">
-            <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
-                class="fa-solid fa-sack-dollar"></i></div>
-            <span
-              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑18.3%</span>
-          </div>
-          <h3 class="stat-value text-xl font-extrabold text-slate-900">₹4.2Cr</h3>
-          <p class="stat-label text-xs font-medium text-slate-400">Disbursed (Jul)</p>
-        </div>
-
-        <!-- Metric 4: Pending Reviews -->
-        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-3">
-            <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
-                class="fa-solid fa-hourglass-half"></i></div>
-            <span class="badge-red text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">↓5.2%</span>
-          </div>
-          <h3 class="stat-value text-xl font-extrabold text-slate-900">342</h3>
-          <p class="stat-label text-xs font-medium text-slate-400">Pending Reviews</p>
-        </div>
-
-        <!-- Metric 5: Approval Rate -->
-        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-3">
-            <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
-                class="fa-solid fa-circle-check"></i></div>
-            <span
-              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑2.1%</span>
-          </div>
-          <h3 class="stat-value text-xl font-extrabold text-slate-900">68%</h3>
-          <p class="stat-label text-xs font-medium text-slate-400">Approval Rate</p>
-        </div>
-
-        <!-- Metric 6: Processing Time -->
-        <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-3">
-            <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i class="fa-solid fa-bolt"></i></div>
-            <span
-              class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑1.2d</span>
-          </div>
-          <h3 class="stat-value text-xl font-extrabold text-slate-900">8.4d</h3>
-          <p class="stat-label text-xs font-medium text-slate-400">Avg. Process Time</p>
-        </div>
-      </div>
-
-      <!-- ========================================== -->
-      <!-- 4. DATA CHARTS SECTION                     -->
-      <!-- ========================================== -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-
-        <!-- Applications vs Approvals Trend Line Chart -->
-        <div class="lg:col-span-2 chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
-          <div class="flex justify-between items-center mb-6">
-            <div>
-              <h3 class="font-bold text-slate-900 text-sm">Applications vs Approvals</h3>
-              <p class="text-xs text-slate-400">Monthly trend — FY 2026–27</p>
-            </div>
-            <!-- Custom Chart Legend -->
-            <div class="flex items-center gap-4 text-xs font-semibold">
-              <span class="flex items-center gap-2"><span
-                  class="w-2.5 h-2.5 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>Applications</span>
-              <span class="flex items-center gap-2"><span
-                  class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>Approved</span>
-            </div>
-          </div>
-          <div class="h-64 relative">
-            <canvas id="applicationsChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Category Distribution Doughnut Chart -->
-        <div
-          class="chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+        <!-- Top Navigation / Search Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h3 class="font-bold text-slate-900 text-sm mb-0.5">Category Distribution</h3>
-            <p class="text-xs text-slate-400 mb-6">Applications by scholarship type</p>
-            <div class="flex items-center justify-between gap-4">
-              <div class="w-36 h-36 relative">
-                <canvas id="categoryChart"></canvas>
-              </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Admin Overview</h2>
+            <p class="text-xs text-slate-400 font-medium mt-0.5">ScholarBridge Management Portal</p>
+          </div>
 
-              <!-- Category Percentage Labels -->
-              <div class="space-y-2 text-xs font-bold w-36">
-                <div class="flex justify-between items-center">
-                  <span class="flex items-center gap-1.5"><span
-                      class="w-2 h-2 rounded-full bg-blue-600"></span>Merit</span>
-                  <span class="text-slate-500 font-semibold">35%</span>
+          <!-- Right Header Items: Global Search Bar & Admin Avatar -->
+          <div class="flex items-center gap-3 w-full md:w-auto">
+            <div class="relative flex-1 md:w-64">
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-2.5"></i>
+              <input type="text" placeholder="Search..."
+                class="search-input w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500">
+            </div>
+            <div
+              class="w-9 h-9 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center shadow-md shadow-blue-500/20 ring-2 ring-white">
+              RM</div>
+          </div>
+        </header>
+
+        <!-- Action Toolbar: Time Filter Dropdown & Export Action Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div class="flex items-center gap-3">
+
+            <!-- Dropdown Filter -->
+            <div class="relative">
+              <select
+                class="custom-select appearance-none bg-white border border-slate-300 text-slate-700 text-xs font-bold py-2.5 pl-4 pr-10 rounded-xl focus:outline-none focus:border-blue-500 cursor-pointer shadow-sm">
+                <option value="30">Last 30 Days</option>
+                <option value="7">Last 7 Days</option>
+                <option value="quarter">This Quarter</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 text-xs">
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+            </div>
+
+            <!-- Export Report Button -->
+            <button
+              class="export-btn flex items-center gap-2 bg-white border border-slate-300 px-4 py-2.5 rounded-xl text-xs font-bold text-white hover:bg-slate-50 transition-colors shadow-sm">
+              <i class="fa-solid fa-file-export text-white"></i> Export Report
+            </button>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. KEY METRICS STATS GRID                  -->
+        <!-- ========================================== -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+
+          <!-- Metric 1: Total Students -->
+          <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i class="fa-solid fa-users"></i>
+              </div>
+              <span
+                class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑12.4%</span>
+            </div>
+            <h3 class="stat-value text-xl font-extrabold text-slate-900">48,291</h3>
+            <p class="stat-label text-xs font-medium text-slate-400">Total Students</p>
+          </div>
+
+          <!-- Metric 2: Active Scholarships -->
+          <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
+                  class="fa-solid fa-graduation-cap"></i></div>
+              <span
+                class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑8.1%</span>
+            </div>
+            <h3 class="stat-value text-xl font-extrabold text-slate-900">1,847</h3>
+            <p class="stat-label text-xs font-medium text-slate-400">Active Scholarships</p>
+          </div>
+
+          <!-- Metric 3: Funds Disbursed -->
+          <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
+                  class="fa-solid fa-sack-dollar"></i></div>
+              <span
+                class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑18.3%</span>
+            </div>
+            <h3 class="stat-value text-xl font-extrabold text-slate-900">₹4.2Cr</h3>
+            <p class="stat-label text-xs font-medium text-slate-400">Disbursed (Jul)</p>
+          </div>
+
+          <!-- Metric 4: Pending Reviews -->
+          <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
+                  class="fa-solid fa-hourglass-half"></i></div>
+              <span class="badge-red text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">↓5.2%</span>
+            </div>
+            <h3 class="stat-value text-xl font-extrabold text-slate-900">342</h3>
+            <p class="stat-label text-xs font-medium text-slate-400">Pending Reviews</p>
+          </div>
+
+          <!-- Metric 5: Approval Rate -->
+          <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i
+                  class="fa-solid fa-circle-check"></i></div>
+              <span
+                class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑2.1%</span>
+            </div>
+            <h3 class="stat-value text-xl font-extrabold text-slate-900">68%</h3>
+            <p class="stat-label text-xs font-medium text-slate-400">Approval Rate</p>
+          </div>
+
+          <!-- Metric 6: Processing Time -->
+          <div class="stat-card bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <div class="icon-box bg-blue-50 text-blue-600 p-2 rounded-xl text-xs"><i class="fa-solid fa-bolt"></i>
+              </div>
+              <span
+                class="badge-green text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">↑1.2d</span>
+            </div>
+            <h3 class="stat-value text-xl font-extrabold text-slate-900">8.4d</h3>
+            <p class="stat-label text-xs font-medium text-slate-400">Avg. Process Time</p>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 4. DATA CHARTS SECTION                     -->
+        <!-- ========================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+
+          <!-- Applications vs Approvals Trend Line Chart -->
+          <div class="lg:col-span-2 chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Applications vs Approvals</h3>
+                <p class="text-xs text-slate-400">Monthly trend — FY 2026–27</p>
+              </div>
+              <!-- Custom Chart Legend -->
+              <div class="flex items-center gap-4 text-xs font-semibold">
+                <span class="flex items-center gap-2"><span
+                    class="w-2.5 h-2.5 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>Applications</span>
+                <span class="flex items-center gap-2"><span
+                    class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>Approved</span>
+              </div>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="applicationsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Category Distribution Doughnut Chart -->
+          <div
+            class="chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm mb-0.5">Category Distribution</h3>
+              <p class="text-xs text-slate-400 mb-6">Applications by scholarship type</p>
+              <div class="flex items-center justify-between gap-4">
+                <div class="w-36 h-36 relative">
+                  <canvas id="categoryChart"></canvas>
                 </div>
-                <div class="flex justify-between items-center">
-                  <span class="flex items-center gap-1.5"><span
-                      class="w-2 h-2 rounded-full bg-purple-500"></span>STEM</span>
-                  <span class="text-slate-500 font-semibold">25%</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="flex items-center gap-1.5"><span
-                      class="w-2 h-2 rounded-full bg-emerald-500"></span>Need-Based</span>
-                  <span class="text-slate-500 font-semibold">20%</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="flex items-center gap-1.5"><span
-                      class="w-2 h-2 rounded-full bg-pink-500"></span>Women</span>
-                  <span class="text-slate-500 font-semibold">12%</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="flex items-center gap-1.5"><span
-                      class="w-2 h-2 rounded-full bg-amber-500"></span>Minority</span>
-                  <span class="text-slate-500 font-semibold">8%</span>
+
+                <!-- Category Percentage Labels -->
+                <div class="space-y-2 text-xs font-bold w-36">
+                  <div class="flex justify-between items-center">
+                    <span class="flex items-center gap-1.5"><span
+                        class="w-2 h-2 rounded-full bg-blue-600"></span>Merit</span>
+                    <span class="text-slate-500 font-semibold">35%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="flex items-center gap-1.5"><span
+                        class="w-2 h-2 rounded-full bg-purple-500"></span>STEM</span>
+                    <span class="text-slate-500 font-semibold">25%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="flex items-center gap-1.5"><span
+                        class="w-2 h-2 rounded-full bg-emerald-500"></span>Need-Based</span>
+                    <span class="text-slate-500 font-semibold">20%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="flex items-center gap-1.5"><span
+                        class="w-2 h-2 rounded-full bg-pink-500"></span>Women</span>
+                    <span class="text-slate-500 font-semibold">12%</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="flex items-center gap-1.5"><span
+                        class="w-2 h-2 rounded-full bg-amber-500"></span>Minority</span>
+                    <span class="text-slate-500 font-semibold">8%</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- ========================================== -->
-      <!-- 5. TABLE AND GEOGRAPHIC DISTRIBUTION       -->
-      <!-- ========================================== -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- ========================================== -->
+        <!-- 5. TABLE AND GEOGRAPHIC DISTRIBUTION       -->
+        <!-- ========================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <!-- Live Applications Data Table -->
-        <div
-          class="lg:col-span-2 chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
-          <div class="flex justify-between items-center mb-5">
-            <div>
-              <h3 class="font-bold text-slate-900 text-sm">Recent Applications</h3>
-              <p class="text-xs text-slate-400">Live submissions across regions</p>
+          <!-- Live Applications Data Table -->
+          <div
+            class="lg:col-span-2 chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+            <div class="flex justify-between items-center mb-5">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Recent Applications</h3>
+                <p class="text-xs text-slate-400">Live submissions across regions</p>
+              </div>
+              <a href="Scholarships.html"
+                class="text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors flex items-center gap-1">
+                View All <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
             </div>
-            <a href="Scholarships.html"
-              class="text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors flex items-center gap-1">
-              View All <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </a>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr
+                    class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50">
+                    <th class="py-3 px-3 rounded-l-lg">APP ID</th>
+                    <th class="py-3 px-3">STUDENT</th>
+                    <th class="py-3 px-3">SCHOLARSHIP</th>
+                    <th class="py-3 px-3">AMOUNT</th>
+                    <th class="py-3 px-3">STATUS</th>
+                    <th class="py-3 px-3 rounded-r-lg">TIME</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100/60 font-medium">
+
+                  <!-- Row 1 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+                    <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2847</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-800">Priya Sharma</td>
+                    <td class="py-3.5 px-3 text-slate-500">National Merit Award</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-900">₹120K</td>
+                    <td class="py-3.5 px-3"><span
+                        class="px-2 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-600">Pending</span>
+                    </td>
+                    <td class="py-3.5 px-3 text-slate-400">2h ago</td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+                    <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2846</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-800">Arjun Nair</td>
+                    <td class="py-3.5 px-3 text-slate-500">PM Vidya Scheme</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-900">₹200K</td>
+                    <td class="py-3.5 px-3"><span
+                        class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600">Approved</span>
+                    </td>
+                    <td class="py-3.5 px-3 text-slate-400">4h ago</td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+                    <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2845</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-800">Sneha Reddy</td>
+                    <td class="py-3.5 px-3 text-slate-500">Women in Science</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-900">₹150K</td>
+                    <td class="py-3.5 px-3"><span
+                        class="px-2 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600">Under
+                        Review</span>
+                    </td>
+                    <td class="py-3.5 px-3 text-slate-400">6h ago</td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+                    <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2844</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-800">Mohammed Arif</td>
+                    <td class="py-3.5 px-3 text-slate-500">Minority Community Grant</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-900">₹50K</td>
+                    <td class="py-3.5 px-3"><span
+                        class="px-2 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600">Rejected</span>
+                    </td>
+                    <td class="py-3.5 px-3 text-slate-400">8h ago</td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+                    <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2843</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-800">Anjali Patel</td>
+                    <td class="py-3.5 px-3 text-slate-500">Rural Talent Fund</td>
+                    <td class="py-3.5 px-3 font-bold text-slate-900">₹60K</td>
+                    <td class="py-3.5 px-3"><span
+                        class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600">Approved</span>
+                    </td>
+                    <td class="py-3.5 px-3 text-slate-400">1d ago</td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr
-                  class="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50">
-                  <th class="py-3 px-3 rounded-l-lg">APP ID</th>
-                  <th class="py-3 px-3">STUDENT</th>
-                  <th class="py-3 px-3">SCHOLARSHIP</th>
-                  <th class="py-3 px-3">AMOUNT</th>
-                  <th class="py-3 px-3">STATUS</th>
-                  <th class="py-3 px-3 rounded-r-lg">TIME</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100/60 font-medium">
+          <!-- Top States by Enrollment (Progress Bars) -->
+          <div class="chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Top States by Enrollment</h3>
+            <p class="text-xs text-slate-400 mb-5">Geographic distribution ratio</p>
 
-                <!-- Row 1 -->
-                <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
-                  <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2847</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-800">Priya Sharma</td>
-                  <td class="py-3.5 px-3 text-slate-500">National Merit Award</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-900">₹120K</td>
-                  <td class="py-3.5 px-3"><span
-                      class="px-2 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-600">Pending</span>
-                  </td>
-                  <td class="py-3.5 px-3 text-slate-400">2h ago</td>
-                </tr>
+            <div class="space-y-4 text-xs font-bold">
 
-                <!-- Row 2 -->
-                <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
-                  <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2846</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-800">Arjun Nair</td>
-                  <td class="py-3.5 px-3 text-slate-500">PM Vidya Scheme</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-900">₹200K</td>
-                  <td class="py-3.5 px-3"><span
-                      class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600">Approved</span>
-                  </td>
-                  <td class="py-3.5 px-3 text-slate-400">4h ago</td>
-                </tr>
+              <!-- State 1: Maharashtra -->
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-700">1 Maharashtra</span>
+                  <span class="text-blue-600 font-extrabold">8,420 <span
+                      class="text-slate-400 font-normal ml-1">75%</span></span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
 
-                <!-- Row 3 -->
-                <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
-                  <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2845</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-800">Sneha Reddy</td>
-                  <td class="py-3.5 px-3 text-slate-500">Women in Science</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-900">₹150K</td>
-                  <td class="py-3.5 px-3"><span
-                      class="px-2 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600">Under Review</span>
-                  </td>
-                  <td class="py-3.5 px-3 text-slate-400">6h ago</td>
-                </tr>
+              <!-- State 2: Uttar Pradesh -->
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-700">2 Uttar Pradesh</span>
+                  <span class="text-blue-600 font-extrabold">7,840 <span
+                      class="text-slate-400 font-normal ml-1">70%</span></span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 70%"></div>
+                </div>
+              </div>
 
-                <!-- Row 4 -->
-                <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
-                  <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2844</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-800">Mohammed Arif</td>
-                  <td class="py-3.5 px-3 text-slate-500">Minority Community Grant</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-900">₹50K</td>
-                  <td class="py-3.5 px-3"><span
-                      class="px-2 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600">Rejected</span></td>
-                  <td class="py-3.5 px-3 text-slate-400">8h ago</td>
-                </tr>
+              <!-- State 3: Tamil Nadu -->
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-700">3 Tamil Nadu</span>
+                  <span class="text-blue-600 font-extrabold">6,230 <span
+                      class="text-slate-400 font-normal ml-1">80%</span></span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
 
-                <!-- Row 5 -->
-                <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer">
-                  <td class="py-3.5 px-3 text-blue-600 font-bold">APP-2843</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-800">Anjali Patel</td>
-                  <td class="py-3.5 px-3 text-slate-500">Rural Talent Fund</td>
-                  <td class="py-3.5 px-3 font-bold text-slate-900">₹60K</td>
-                  <td class="py-3.5 px-3"><span
-                      class="px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600">Approved</span>
-                  </td>
-                  <td class="py-3.5 px-3 text-slate-400">1d ago</td>
-                </tr>
+              <!-- State 4: West Bengal -->
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-700">4 West Bengal</span>
+                  <span class="text-blue-600 font-extrabold">5,890 <span
+                      class="text-slate-400 font-normal ml-1">65%</span></span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
 
-              </tbody>
-            </table>
+              <!-- State 5: Karnataka -->
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-700">5 Karnataka</span>
+                  <span class="text-blue-600 font-extrabold">4,720 <span
+                      class="text-slate-400 font-normal ml-1">80%</span></span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <span class="text-slate-700">6 Rajasthan</span>
+                  <span class="text-blue-600 font-extrabold">3,680 <span
+                      class="text-slate-400 font-normal ml-1">70%</span></span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 70%"></div>
+                </div>
+              </div>
+
+            </div>
           </div>
+
         </div>
+        <div id="footer"></div>
+      </main>
 
-        <!-- Top States by Enrollment (Progress Bars) -->
-        <div class="chart-card bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
-          <h3 class="font-bold text-slate-900 text-sm mb-1">Top States by Enrollment</h3>
-          <p class="text-xs text-slate-400 mb-5">Geographic distribution ratio</p>
+    </div>
 
-          <div class="space-y-4 text-xs font-bold">
+    <!-- Footer -->
 
-            <!-- State 1: Maharashtra -->
-            <div>
-              <div class="flex justify-between mb-1.5">
-                <span class="text-slate-700">1 Maharashtra</span>
-                <span class="text-blue-600 font-extrabold">8,420 <span
-                    class="text-slate-400 font-normal ml-1">75%</span></span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 75%"></div>
-              </div>
-            </div>
 
-            <!-- State 2: Uttar Pradesh -->
-            <div>
-              <div class="flex justify-between mb-1.5">
-                <span class="text-slate-700">2 Uttar Pradesh</span>
-                <span class="text-blue-600 font-extrabold">7,840 <span
-                    class="text-slate-400 font-normal ml-1">70%</span></span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 70%"></div>
-              </div>
-            </div>
-
-            <!-- State 3: Tamil Nadu -->
-            <div>
-              <div class="flex justify-between mb-1.5">
-                <span class="text-slate-700">3 Tamil Nadu</span>
-                <span class="text-blue-600 font-extrabold">6,230 <span
-                    class="text-slate-400 font-normal ml-1">80%</span></span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
-              </div>
-            </div>
-
-            <!-- State 4: West Bengal -->
-            <div>
-              <div class="flex justify-between mb-1.5">
-                <span class="text-slate-700">4 West Bengal</span>
-                <span class="text-blue-600 font-extrabold">5,890 <span
-                    class="text-slate-400 font-normal ml-1">65%</span></span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 65%"></div>
-              </div>
-            </div>
-
-            <!-- State 5: Karnataka -->
-            <div>
-              <div class="flex justify-between mb-1.5">
-                <span class="text-slate-700">5 Karnataka</span>
-                <span class="text-blue-600 font-extrabold">4,720 <span
-                    class="text-slate-400 font-normal ml-1">80%</span></span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between mb-1.5">
-                <span class="text-slate-700">6 Rajasthan</span>
-                <span class="text-blue-600 font-extrabold">3,680 <span
-                    class="text-slate-400 font-normal ml-1">70%</span></span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="bg-gradient-to-r from-blue-500 to-blue-500 h-2 rounded-full" style="width: 70%"></div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </main>
-
-  </div>
-
-  <!-- Footer -->
-  <div id="footer"></div>
-
-  <script>
-    fetch('../../components/footer.html')
-      .then(response => {
-        console.log("Response:", response.status);
-
-        if (!response.ok) {
-          throw new Error("Footer not found: " + response.status);
-        }
-
-        return response.text();
-      })
-      .then(data => {
-        console.log("Footer loaded!");
-        document.getElementById('footer').innerHTML = data;
-      })
-      .catch(error => {
-        console.error("Footer error:", error);
-      });
-  </script>
-
-  <script src="../../assets/js/admin.js"></script>
-  <script src="../../assets/js/common.js"></script>
+    <script>
+      fetch("../../components/footer.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("footer").innerHTML = data;
+        })
+        .catch(error => console.error("Footer load nahi hua:", error));
+    </script>
+    <script src="../../assets/js/admin.js"></script>
+    <script src="../../assets/js/common.js"></script>
 
 </body>
 

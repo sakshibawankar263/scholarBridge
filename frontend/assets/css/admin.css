@@ -307,6 +307,10 @@ input:focus, select:focus {
     background: #ffffff !important;
   }
 
+  body, main {
+  overflow: hidden !important;
+}
+
   .flex.h-screen.overflow-hidden,
   main {
     height: auto !important;
@@ -398,4 +402,3 @@ input:focus, select:focus {
     display: none !important;
   }
 }
-
