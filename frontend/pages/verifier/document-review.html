@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarBridge | Document Review</title>
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Project CSS -->
+    <link rel="stylesheet"
+          href="../../assets/css/global.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/verifier.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                ScholarBridge
+            </h1>
+
+            <small>
+                Verifier Portal
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav-menu">
+
+        <span class="nav-label">
+            Menu
+        </span>
+
+
+        <!-- Dashboard -->
+        <a class="nav-link"
+           href="dashboard.html">
+
+            <span>
+
+                <i class="fa-solid fa-house nav-icon"></i>
+
+                Dashboard
+
+            </span>
+
+        </a>
+
+
+        <!-- Verification Queue -->
+        <a class="nav-link"
+           href="verification-queue.html">
+
+            <span>
+
+                <i class="fa-solid fa-clipboard-check nav-icon"></i>
+
+                Verification Queue
+
+            </span>
+
+
+            <span class="nav-badge"
+                  data-pending-badge>
+
+                0
+
+            </span>
+
+        </a>
+
+
+        <!-- Document Review -->
+        <a class="nav-link active"
+           href="document-review.html">
+
+            <span>
+
+                <i class="fa-solid fa-file-circle-check nav-icon"></i>
+
+                Document Review
+
+            </span>
+
+        </a>
+
+
+        <!-- Completed -->
+        <a class="nav-link"
+           href="completed.html">
+
+            <span>
+
+                <i class="fa-solid fa-circle-check nav-icon"></i>
+
+                Completed
+
+            </span>
+
+        </a>
+
+
+        <!-- Reports -->
+        <a class="nav-link"
+           href="reports.html">
+
+            <span>
+
+                <i class="fa-solid fa-chart-column nav-icon"></i>
+
+                Reports
+
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+
+        <button class="nav-link logout"
+                id="logoutBtn">
+
+            <span>
+
+                <i class="fa-solid fa-right-from-bracket nav-icon"></i>
+
+                Logout
+
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div>
+
+            <h2 id="topbarTitle">
+                Document Review
+            </h2>
+
+            <p id="topbarSubtitle">
+                Inspect submitted documents before making a decision.
+            </p>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="avatar">
+                C.B
+            </div>
+
+            <div>
+
+                <h3>
+                    Verifier
+                </h3>
+
+                <span>
+                    Senior Verifier
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         DOCUMENT REVIEW
+    ================================================== -->
+
+    <section class="page-section active"
+             id="document-review">
+
+        <div class="content">
+
+
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+
+                        <i class="fa-solid fa-file-circle-check title-icon"></i>
+
+                        Document Review
+
+                    </h1>
+
+                    <p>
+                        Inspect submitted documents before making a decision.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+
+
+                <!-- SEARCH -->
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input
+                        type="search"
+                        id="documentSearch"
+                        placeholder="Search documents or applicants..."
+                    >
+
+                </div>
+
+
+                <!-- BADGE -->
+                <div>
+
+                    <span class="badge-soft"
+                          style="background:var(--primary-light);
+                                 color:var(--primary);
+                                 padding:7px 12px;
+                                 border-radius:20px;
+                                 font-size:10px;">
+
+                        Document Verification
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- DOCUMENT LIST -->
+            <div id="documentReviewList">
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- TOAST -->
+    <div class="toast"
+         id="toast">
+
+        <span id="toastIcon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </span>
+
+        <span id="toastMessage">
+            Done
+        </span>
+
+    </div>
+
+    <div id="footer"></div>
+
+
+</main>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+
+    fetch("../../components/footer.html")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Footer file not found");
+            }
+
+            return response.text();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("footer").innerHTML = data;
+
+        })
+
+        .catch(error => {
+
+            console.error("Error loading footer:", error);
+
+        });
+
+</script>
+
+<script src="../../assets/js/verifier.js"></script>
+
+</body>
+
+</html>

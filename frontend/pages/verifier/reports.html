@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarBridge | Reports</title>
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Project CSS -->
+    <link rel="stylesheet"
+          href="../../assets/css/global.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/verifier.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h1>
+                ScholarBridge
+            </h1>
+
+            <small>
+                Verifier Portal
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav-menu">
+
+        <span class="nav-label">
+            Menu
+        </span>
+
+
+        <!-- Dashboard -->
+        <a class="nav-link"
+           href="dashboard.html">
+
+            <span>
+
+                <i class="fa-solid fa-house nav-icon"></i>
+
+                Dashboard
+
+            </span>
+
+        </a>
+
+
+        <!-- Verification Queue -->
+        <a class="nav-link"
+           href="verification-queue.html">
+
+            <span>
+
+                <i class="fa-solid fa-clipboard-check nav-icon"></i>
+
+                Verification Queue
+
+            </span>
+
+
+            <span class="nav-badge"
+                  data-pending-badge>
+
+                0
+
+            </span>
+
+        </a>
+
+
+        <!-- Document Review -->
+        <a class="nav-link"
+           href="document-review.html">
+
+            <span>
+
+                <i class="fa-solid fa-file-circle-check nav-icon"></i>
+
+                Document Review
+
+            </span>
+
+        </a>
+
+
+        <!-- Completed -->
+        <a class="nav-link"
+           href="completed.html">
+
+            <span>
+
+                <i class="fa-solid fa-circle-check nav-icon"></i>
+
+                Completed
+
+            </span>
+
+        </a>
+
+
+        <!-- Reports -->
+        <a class="nav-link active"
+           href="reports.html">
+
+            <span>
+
+                <i class="fa-solid fa-chart-column nav-icon"></i>
+
+                Reports
+
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+
+        <button class="nav-link logout"
+                id="logoutBtn">
+
+            <span>
+
+                <i class="fa-solid fa-right-from-bracket nav-icon"></i>
+
+                Logout
+
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div>
+
+            <h2 id="topbarTitle">
+                Reports
+            </h2>
+
+            <p id="topbarSubtitle">
+                A snapshot of verification activity across all applications.
+            </p>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="avatar">
+                C.B
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Verifier
+                </h3>
+
+                <span>
+                    Senior Verifier
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         REPORTS
+    ================================================== -->
+
+    <section class="page-section active"
+             id="reports">
+
+        <div class="content">
+
+
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+
+                        <i class="fa-solid fa-chart-column title-icon"></i>
+
+                        Reports
+
+                    </h1>
+
+                    <p>
+                        A snapshot of verification activity across all applications.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- REPORT STATS -->
+            <div class="stats-grid"
+                 id="reportStats">
+            </div>
+
+
+            <!-- CHARTS -->
+            <div class="panel-grid-2">
+
+
+                <!-- Document Type -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Applications by Document Type
+                            </h3>
+
+                            <p>
+                                Which certificate type is most common
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="typeChart">
+                    </div>
+
+                </div>
+
+
+                <!-- Decision Breakdown -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Decision Breakdown
+                            </h3>
+
+                            <p>
+                                Share of pending, approved and rejected
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="donut-wrap">
+
+
+                        <div class="donut"
+                             id="donut">
+
+
+                            <div class="donut-center">
+
+                                <strong id="donutTotal">
+                                    0
+                                </strong>
+
+                                <span>
+                                    Total
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="donut-legend"
+                             id="donutLegend">
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Scholarship Chart -->
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>
+                            Applications by Scholarship
+                        </h3>
+
+                        <p>
+                            Distribution across scholarship programs
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="scholarshipChart">
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- TOAST -->
+    <div class="toast"
+         id="toast">
+
+        <span id="toastIcon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </span>
+
+        <span id="toastMessage">
+            Done
+        </span>
+
+    </div>
+
+    <div id="footer"></div>
+
+</main>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+
+    fetch("../../components/footer.html")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Footer file not found");
+            }
+
+            return response.text();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("footer").innerHTML = data;
+
+        })
+
+        .catch(error => {
+
+            console.error("Error loading footer:", error);
+
+        });
+
+</script>
+
+<script src="../../assets/js/verifier.js"></script>
+
+</body>
+
+</html>

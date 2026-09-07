@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarBridge | Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet"
+          href="../../assets/css/global.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/verifier.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div class="brand-text">
+
+            <h1>ScholarBridge</h1>
+
+            <small>Verifier Portal</small>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav-menu">
+
+        <span class="nav-label">
+            Menu
+        </span>
+
+
+        <!-- Dashboard -->
+        <a class="nav-link active"
+           href="dashboard.html">
+
+            <span>
+                <i class="fa-solid fa-house nav-icon"></i>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <!-- Verification Queue -->
+        <a class="nav-link"
+           href="verification-queue.html">
+
+            <span>
+                <i class="fa-solid fa-clipboard-check nav-icon"></i>
+                Verification Queue
+            </span>
+
+            <span class="nav-badge"
+                  data-pending-badge>
+                0
+            </span>
+
+        </a>
+
+
+        <!-- Document Review -->
+        <a class="nav-link"
+           href="document-review.html">
+
+            <span>
+                <i class="fa-solid fa-file-circle-check nav-icon"></i>
+                Document Review
+            </span>
+
+        </a>
+
+
+        <!-- Completed -->
+        <a class="nav-link"
+           href="completed.html">
+
+            <span>
+                <i class="fa-solid fa-circle-check nav-icon"></i>
+                Completed
+            </span>
+
+        </a>
+
+
+        <!-- Reports -->
+        <a class="nav-link"
+           href="reports.html">
+
+            <span>
+                <i class="fa-solid fa-chart-column nav-icon"></i>
+                Reports
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+
+        <!-- <button class="nav-link logout"
+                id="logoutBtn">
+
+            <span>
+                <i class="fa-solid fa-right-from-bracket nav-icon"></i>
+                Logout
+            </span> -->
+
+            <!-- Lower Section: Logout Action Button -->
+      <button class="logout-btn" onclick="window.location.href='../login.html'">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+      </button>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div>
+
+            <h2 id="topbarTitle">
+                Dashboard
+            </h2>
+
+            <p id="topbarSubtitle">
+                Verification activity at a glance
+            </p>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="avatar">
+                C.B
+            </div>
+
+            <div>
+
+                <h3>
+                    Verifier
+                </h3>
+
+                <span>
+                    Senior Verifier
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         DASHBOARD
+    ================================================== -->
+
+    <section class="page-section active"
+             id="dashboard">
+
+        <div class="content">
+
+
+            <!-- Welcome -->
+            <div class="welcome-card">
+
+                <div>
+
+                    <h2>
+                        Welcome back, Verifier
+                        <i class="fa-solid fa-hand-wave"></i>
+                    </h2>
+
+                    <p>
+                        Review scholarship applications and verify submitted documents.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- Header -->
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+
+                        <i class="fa-solid fa-chart-pie title-icon"></i>
+
+                        Dashboard
+
+                    </h1>
+
+                    <p>
+                        Overview of scholarship verification activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid"
+                 id="dashboardStats">
+            </div>
+
+
+            <!-- Panels -->
+            <div class="panel-grid-2">
+
+
+                <!-- Pending Applications -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Pending Applications
+                            </h3>
+
+                            <p>
+                                Applications waiting for verification
+                            </p>
+
+                        </div>
+
+
+                        <a href="verification-queue.html"
+                           class="view-btn">
+
+                            View Queue
+
+                        </a>
+
+                    </div>
+
+
+                    <div id="dashboardPending">
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Decisions -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Recent Decisions
+                            </h3>
+
+                            <p>
+                                Latest completed reviews
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="recentDecisions">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div class="toast"
+     id="toast">
+
+    <span id="toastIcon">
+
+        <i class="fa-solid fa-check"></i>
+
+    </span>
+
+    <span id="toastMessage">
+        Done
+    </span>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="../../assets/js/verifier.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarBridge | Verification Queue</title>
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Project CSS -->
+    <link rel="stylesheet"
+          href="../../assets/css/global.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/responsive.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/verifier.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div class="brand-text">
+
+            <h1>ScholarBridge</h1>
+
+            <small>Verifier Portal</small>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav-menu">
+
+        <span class="nav-label">
+            Menu
+        </span>
+
+
+        <a class="nav-link"
+           href="dashboard.html">
+
+            <span>
+                <i class="fa-solid fa-house nav-icon"></i>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a class="nav-link active"
+           href="verification-queue.html">
+
+            <span>
+                <i class="fa-solid fa-clipboard-check nav-icon"></i>
+                Verification Queue
+            </span>
+
+            <span class="nav-badge"
+                  data-pending-badge>
+                0
+            </span>
+
+        </a>
+
+
+        <a class="nav-link"
+           href="document-review.html">
+
+            <span>
+                <i class="fa-solid fa-file-circle-check nav-icon"></i>
+                Document Review
+            </span>
+
+        </a>
+
+
+        <a class="nav-link"
+           href="completed.html">
+
+            <span>
+                <i class="fa-solid fa-circle-check nav-icon"></i>
+                Completed
+            </span>
+
+        </a>
+
+
+        <a class="nav-link"
+           href="reports.html">
+
+            <span>
+                <i class="fa-solid fa-chart-column nav-icon"></i>
+                Reports
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-footer">
+
+        <button class="nav-link logout"
+                id="logoutBtn">
+
+            <span>
+
+                <i class="fa-solid fa-right-from-bracket nav-icon"></i>
+
+                Logout
+
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div>
+
+            <h2 id="topbarTitle">
+                Verification Queue
+            </h2>
+
+            <p id="topbarSubtitle">
+                Review and verify pending scholarship applications.
+            </p>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="avatar">
+                C.B
+            </div>
+
+            <div>
+
+                <h3>
+                    Verifier
+                </h3>
+
+                <span>
+                    Senior Verifier
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         VERIFICATION QUEUE
+    ================================================== -->
+
+    <section class="page-section active"
+             id="verification">
+
+        <div class="content">
+
+
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+
+                        <i class="fa-solid fa-clipboard-check title-icon"></i>
+
+                        Verification Queue
+
+                    </h1>
+
+                    <p>
+                        Review and verify pending scholarship applications.
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card"
+                     style="padding:12px 20px;min-width:130px;align-items:center;">
+
+                    <div class="stat-value"
+                         id="queueCount">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-label">
+                        Pending Reviews
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input
+                        type="search"
+                        id="verificationSearch"
+                        placeholder="Search applicant, ID or scholarship..."
+                    >
+
+                </div>
+
+
+                <div class="filters">
+
+                    <button class="filter active"
+                            data-filter="all">
+
+                        All
+
+                    </button>
+
+
+                    <button class="filter"
+                            data-filter="income">
+
+                        Income
+
+                    </button>
+
+
+                    <button class="filter"
+                            data-filter="marks">
+
+                        Marks
+
+                    </button>
+
+
+                    <button class="filter"
+                            data-filter="caste">
+
+                        Caste
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATION LIST -->
+            <div id="verificationList">
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         REVIEW MODAL
+    ================================================== -->
+
+    <div class="modal-overlay"
+         id="reviewModal">
+
+        <div class="modal">
+
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalTitle">
+                        Application Review
+                    </h2>
+
+                    <p id="modalSubtitle"></p>
+
+                </div>
+
+
+                <button class="close-btn"
+                        onclick="closeModal()"
+                        aria-label="Close">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Modal Content -->
+            <div class="modal-content">
+
+
+                <!-- Applicant Details -->
+                <div class="verification-section">
+
+                    <h3>
+                        Applicant Details
+                    </h3>
+
+                    <div class="details-grid"
+                         id="modalDetails">
+                    </div>
+
+                </div>
+
+
+                <!-- Documents -->
+                <div class="verification-section">
+
+                    <h3>
+                        Submitted Documents
+                    </h3>
+
+                    <div id="modalDocuments">
+                    </div>
+
+                </div>
+
+
+                <!-- Checklist -->
+                <div class="verification-section">
+
+                    <h3>
+                        Verification Checklist
+                    </h3>
+
+
+                    <label class="check-item">
+
+                        <input type="checkbox"
+                               class="verification-check">
+
+                        Applicant information matches documents
+
+                    </label>
+
+
+                    <label class="check-item">
+
+                        <input type="checkbox"
+                               class="verification-check">
+
+                        Documents are valid and readable
+
+                    </label>
+
+
+                    <label class="check-item">
+
+                        <input type="checkbox"
+                               class="verification-check">
+
+                        Scholarship eligibility requirements are satisfied
+
+                    </label>
+
+
+                    <label class="check-item">
+
+                        <input type="checkbox"
+                               class="verification-check">
+
+                        No major discrepancy found
+
+                    </label>
+
+
+                    <p style="font-size:9px;
+                              color:var(--muted);
+                              margin-top:6px;">
+
+                        Complete the checklist before approving an application.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Remark -->
+                <div class="verification-section">
+
+                    <h3>
+                        Verifier Remark
+                    </h3>
+
+                    <textarea
+                        id="reviewRemark"
+                        placeholder="Enter your verification remark..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+
+
+                <button class="verify-btn secondary"
+                        onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button class="verify-btn warning"
+                        onclick="processApplication('correction')">
+
+                    Request Correction
+
+                </button>
+
+
+                <button class="verify-btn danger"
+                        onclick="processApplication('rejected')">
+
+                    Reject
+
+                </button>
+
+
+                <button class="verify-btn success"
+                        onclick="processApplication('approved')">
+
+                    Approve
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div id="footer"></div>
+
+</main>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div class="toast"
+     id="toast">
+
+    <span id="toastIcon">
+
+        <i class="fa-solid fa-check"></i>
+
+    </span>
+
+    <span id="toastMessage">
+        Done
+    </span>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+
+    fetch("../../components/footer.html")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Footer file not found");
+            }
+
+            return response.text();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("footer").innerHTML = data;
+
+        })
+
+        .catch(error => {
+
+            console.error("Error loading footer:", error);
+
+        });
+
+</script>
+
+<script src="../../assets/js/verifier.js"></script>
+
+</body>
+
+</html>
