@@ -28,6 +28,10 @@ const APPLICATIONS = [
                 size: "1.2 MB"
             },
             {
+                name: "Caste Certificate.pdf",
+                size: "1.1 MB"
+            },
+            {
                 name: "Marksheet.pdf",
                 size: "850 KB"
             },
@@ -53,8 +57,16 @@ const APPLICATIONS = [
 
         documents: [
             {
+                name: "Income Certificate.pdf",
+                size: "1.2 MB"
+            },
+            {
+                name: "Caste Certificate.pdf",
+                size: "1.1 MB"
+            },
+            {
                 name: "Marksheet.pdf",
-                size: "920 KB"
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -78,8 +90,16 @@ const APPLICATIONS = [
 
         documents: [
             {
+                name: "Income Certificate.pdf",
+                size: "1.2 MB"
+            },
+            {
                 name: "Caste Certificate.pdf",
                 size: "1.1 MB"
+            },
+            {
+                name: "Marksheet.pdf",
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -104,7 +124,15 @@ const APPLICATIONS = [
         documents: [
             {
                 name: "Income Certificate.pdf",
-                size: "1.3 MB"
+                size: "1.2 MB"
+            },
+            {
+                name: "Caste Certificate.pdf",
+                size: "1.1 MB"
+            },
+            {
+                name: "Marksheet.pdf",
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -128,8 +156,16 @@ const APPLICATIONS = [
 
         documents: [
             {
+                name: "Income Certificate.pdf",
+                size: "1.2 MB"
+            },
+            {
+                name: "Caste Certificate.pdf",
+                size: "1.1 MB"
+            },
+            {
                 name: "Marksheet.pdf",
-                size: "950 KB"
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -159,7 +195,15 @@ const APPLICATIONS = [
         documents: [
             {
                 name: "Income Certificate.pdf",
-                size: "1.0 MB"
+                size: "1.2 MB"
+            },
+            {
+                name: "Caste Certificate.pdf",
+                size: "1.1 MB"
+            },
+            {
+                name: "Marksheet.pdf",
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -188,8 +232,16 @@ const APPLICATIONS = [
 
         documents: [
             {
+                name: "Income Certificate.pdf",
+                size: "1.2 MB"
+            },
+            {
+                name: "Caste Certificate.pdf",
+                size: "1.1 MB"
+            },
+            {
                 name: "Marksheet.pdf",
-                size: "780 KB"
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -218,8 +270,16 @@ const APPLICATIONS = [
 
         documents: [
             {
+                name: "Income Certificate.pdf",
+                size: "1.2 MB"
+            },
+            {
                 name: "Caste Certificate.pdf",
-                size: "1.4 MB"
+                size: "1.1 MB"
+            },
+            {
+                name: "Marksheet.pdf",
+                size: "850 KB"
             },
             {
                 name: "Aadhaar Card.pdf",
@@ -2760,45 +2820,101 @@ function setupFilters() {
    LOGOUT
 ============================================================ */
 
+// function setupLogout() {
+
+//     const logoutBtn =
+//         document.getElementById(
+//             "logoutBtn"
+//         );
+
+
+//     if (!logoutBtn) {
+//         return;
+//     }
+
+
+//     logoutBtn.addEventListener(
+//         "click",
+//         event => {
+
+//             event.preventDefault();
+
+
+//             const confirmed =
+//                 window.confirm(
+//                     "Are you sure you want to logout?"
+//                 );
+
+
+//             if (confirmed) {
+
+//                 showToast(
+//                     "Logout action triggered.",
+//                     "success"
+//                 );
+
+//             }
+
+//         }
+//     );
+
+// }
+
+
 function setupLogout() {
 
-    const logoutBtn =
-        document.getElementById(
-            "logoutBtn"
-        );
-
+    const logoutBtn = document.getElementById("logoutBtn");
 
     if (!logoutBtn) {
         return;
     }
 
+    // Prevent adding the event listener more than once
+    if (logoutBtn.dataset.logoutInitialized === "true") {
+        return;
+    }
 
-    logoutBtn.addEventListener(
-        "click",
-        event => {
+    logoutBtn.dataset.logoutInitialized = "true";
 
-            event.preventDefault();
+    logoutBtn.addEventListener("click", function (event) {
 
+        event.preventDefault();
+        event.stopPropagation();
 
-            const confirmed =
-                window.confirm(
-                    "Are you sure you want to logout?"
-                );
+        const confirmed = window.confirm(
+            "Are you sure you want to logout?"
+        );
 
+        if (confirmed) {
 
-            if (confirmed) {
+            // Clear login/session data
+            localStorage.removeItem("user");
+            sessionStorage.clear();
 
-                showToast(
-                    "Logout action triggered.",
-                    "success"
-                );
+            // Show success message
+            showToast(
+                "Logged out successfully.",
+                "success"
+            );
 
-            }
-
+            // Redirect to login page
+            setTimeout(function () {
+                window.location.href = "../login.html";
+            }, 500);
         }
-    );
-
+    });
 }
+
+
+// Initialize logout only once
+document.addEventListener("DOMContentLoaded", function () {
+    setupLogout();
+});
+
+// Initialize logout functionality
+document.addEventListener("DOMContentLoaded", function () {
+    setupLogout();
+});
 
 
 /* ============================================================
