@@ -340,6 +340,7 @@
 
     </section>
 
+    <div id="footer"></div>
 
 </main>
 
@@ -367,6 +368,39 @@
 <!-- =====================================================
      JAVASCRIPT
 ===================================================== -->
+
+<!-- =====================================================
+     FOOTER JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    fetch("../../components/footer.html")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Footer file not found");
+            }
+
+            return response.text();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("footer").innerHTML = data;
+
+        })
+
+        .catch(error => {
+
+            console.error("Error loading footer:", error);
+
+        });
+
+</script>
+
 
 <script src="../../assets/js/verifier.js"></script>
 
