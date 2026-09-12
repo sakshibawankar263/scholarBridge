@@ -258,84 +258,66 @@
 
                     <div class="field-grid">
 
-                        <div class="field-group">
-
-                            <label for="firstName">
-                                First Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="firstName"
-                                name="firstName"
-                                value="Sakshi"
-                            >
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="middleName">
-                                Middle Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="middleName"
-                                name="middleName"
-                                placeholder="Enter middle name"
-                            >
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="lastName">
-                                Last Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="lastName"
-                                name="lastName"
-                                placeholder="Enter last name"
-                            >
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="dateOfBirth">
-                                Date of Birth
-                            </label>
-
-                            <input
-                                type="date"
-                                id="dateOfBirth"
-                                name="dateOfBirth"
-                            >
-
-                        </div>
-
-
                         <div class="field-group field-group--full">
+    <label for="full_name">Full Name</label>
 
-                            <label for="email">
-                                Email Address
-                            </label>
+    <input
+        type="text"
+        id="full_name"
+        name="full_name"
+        readonly
+    >
+</div>
 
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                value="sakshi@email.com"
-                            >
+<div class="field-group field-group--full">
+    <label for="email">Email Address</label>
 
-                        </div>
+    <input
+        type="email"
+        id="email"
+        name="email"
+        readonly
+    >
+</div>
 
+<div class="field-group">
+    <label for="phone_number">Phone Number</label>
+
+    <input
+        type="tel"
+        id="phone_number"
+        name="phone_number"
+        placeholder="Enter phone number"
+        readonly
+    >
+</div>
+
+<div class="field-group">
+    <label for="date_of_birth">Date of Birth</label>
+
+    <input
+        type="date"
+        id="date_of_birth"
+        name="date_of_birth"
+        readonly
+    >
+</div>
+
+<div class="field-group">
+    <label for="gender">Gender</label>
+
+    <select id="gender" name="gender" disabled>
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+
+
+
+
+   
                     </div>
 
                 </article>
@@ -418,91 +400,84 @@
 
                     <div class="field-grid">
 
-                        <div class="field-group field-group--full">
+                       <div class="field-group field-group--full">
+    <label for="college_name">
+        College / University
+    </label>
 
-                            <label for="college">
-                                College / University
-                            </label>
-
-                            <input
-                                type="text"
-                                id="college"
-                                name="college"
-                                value="ABC Engineering College"
-                            >
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="degree">
-                                Degree
-                            </label>
-
-                            <select
-                                id="degree"
-                                name="degree"
-                            >
-                                <option>B.Tech</option>
-                                <option>B.E.</option>
-                                <option>M.Tech</option>
-                                <option>M.E.</option>
-                            </select>
-
-                        </div>
+    <input
+        type="text"
+        id="college_name"
+        name="college_name"
+        placeholder="Enter college or university name"
+        readonly
+    >
+</div>
 
 
-                        <div class="field-group">
+<div class="field-group">
+    <label for="course">
+        Course
+    </label>
 
-                            <label for="branch">
-                                Branch
-                            </label>
-
-                            <input
-                                type="text"
-                                id="branch"
-                                name="branch"
-                                value="Computer Engineering"
-                            >
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="currentYear">
-                                Current Year
-                            </label>
-
-                            <select
-                                id="currentYear"
-                                name="currentYear"
-                            >
-                                <option>1st Year</option>
-                                <option>2nd Year</option>
-                                <option selected>3rd Year</option>
-                                <option>4th Year</option>
-                            </select>
-
-                        </div>
+    <input
+        type="text"
+        id="course"
+        name="course"
+        placeholder="Enter course"
+        readonly
+    >
+</div>
 
 
-                        <div class="field-group">
+<div class="field-group">
+    <label for="branch">
+        Branch
+    </label>
 
-                            <label for="graduationYear">
-                                Graduation Year
-                            </label>
+    <input
+        type="text"
+        id="branch"
+        name="branch"
+        placeholder="Enter branch"
+        readonly
+    >
+</div>
 
-                            <input
-                                type="text"
-                                id="graduationYear"
-                                name="graduationYear"
-                                value="2027"
-                            >
 
-                        </div>
+<div class="field-group">
+    <label for="year_of_study">
+        Year of Study
+    </label>
 
+    <input
+        type="number"
+        id="year_of_study"
+        name="year_of_study"
+        placeholder="Enter current year"
+        min="1"
+        max="10"
+        readonly
+    >
+</div>
+
+
+<div class="field-group">
+    <label for="academic_percentage">
+        Academic Percentage
+    </label>
+
+    <input
+        type="number"
+        id="academic_percentage"
+        name="academic_percentage"
+        placeholder="Enter academic percentage"
+        min="0"
+        max="100"
+        step="0.01"
+        readonly
+    >
+</div>
                     </div>
 
                 </article>
@@ -512,273 +487,128 @@
 
             <!-- =================================================
                  ROW 3
-                 SCHOLARSHIP PREFERENCES
+                 Address Information
                  ================================================= -->
-            <section class="profile-row">
-
-                <!-- Information -->
-                <article class="info-panel">
-
-                    <h3 class="info-panel-heading">
-                        Scholarship Preferences
-                    </h3>
-
-                    <div class="field-grid">
-
-                        <div class="field-group field-group--full">
-
-                            <label>
-                                Preferred Fields
-                            </label>
-
-                            <div class="tag-group">
-
-                                <button
-                                    type="button"
-                                    class="tag is-selected"
-                                >
-                                    Technology
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="tag is-selected"
-                                >
-                                    Engineering
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="tag"
-                                >
-                                    Research
-                                </button>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="location">
-                                Preferred Location
-                            </label>
-
-                            <select
-                                id="location"
-                                name="location"
-                            >
-                                <option>India</option>
-                                <option>Maharashtra</option>
-                                <option>Any Location</option>
-                            </select>
-
-                        </div>
-
-
-                        <div class="field-group">
-
-                            <label for="financialAssistance">
-                                Financial Assistance
-                            </label>
-
-                            <select
-                                id="financialAssistance"
-                                name="financialAssistance"
-                            >
-                                <option>Required</option>
-                                <option>Not Required</option>
-                            </select>
-
-                        </div>
-
-
-                        <div class="field-group field-group--full">
-
-                            <label for="scholarshipType">
-                                Scholarship Type
-                            </label>
-
-                            <select
-                                id="scholarshipType"
-                                name="scholarshipType"
-                            >
-                                <option>Merit Based</option>
-                                <option>Need Based</option>
-                                <option>Merit + Need Based</option>
-                                <option>Research Based</option>
-                            </select>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Visual -->
-                <aside class="title-panel">
-
-                    <div class="title-content">
-
-                        <span class="eyebrow">
-                             WHAT FITS YOU
-                        </span>
-
-                        <h2>
-                            Scholarship Preferences
-                        </h2>
-
-                        <p>
-                            These preferences help ScholarBridge find
-                            opportunities that actually make sense for you.
-                        </p>
-
-                    </div>
-
-                    <div class="doodle-image">
-                        <img
-                            src="../../assets/images/profile/profile3.jpg"
-                            alt="Student scholarship preferences illustration"
-                        >
-                    </div>
-
-                </aside>
-
-            </section>
-
-
             <!-- =================================================
-                 ROW 4
-                 ACHIEVEMENTS
-                 ================================================= -->
-            <section class="profile-row profile-row--reverse">
+     ROW 3
+     ADDRESS INFORMATION
+     ================================================= -->
+<section class="profile-row">
 
-                <!-- Visual -->
-                <aside class="title-panel">
+    <!-- Information -->
+    <article class="info-panel">
 
-                    <div class="title-content">
+        <h3 class="info-panel-heading">
+            Address Information
+        </h3>
 
-                        <span class="eyebrow">
-                            YOUR GROWTH
-                        </span>
+        <div class="field-grid">
 
-                        <h2>
-                            Achievements &amp; Activities
-                        </h2>
+            <div class="field-group field-group--full">
 
-                        <p>
-                            Showcase your accomplishments, technical
-                            skills and student activities.
-                        </p>
+                <label for="address">
+                    Address
+                </label>
 
-                    </div>
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="Enter your complete address"
+                    readonly
+                ></textarea>
 
-                    <div class="doodle-image">
-                        <img
-                            src="../../assets/images/profile/profile4.jpg"
-                            alt="Student achievements and activities illustration"
-                        >
-                    </div>
-
-                </aside>
+            </div>
 
 
-                <!-- Information -->
-                <article class="info-panel">
+            <div class="field-group">
 
-                    <h3 class="info-panel-heading">
-                        Your Achievements
-                    </h3>
+                <label for="city">
+                    City
+                </label>
 
-                    <div class="field-grid">
+                <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    placeholder="Enter city"
+                    readonly
+                >
 
-                        <div class="field-group">
-
-                            <label for="academicAchievement">
-                                Academic Achievements
-                            </label>
-
-                            <input
-                                type="text"
-                                id="academicAchievement"
-                                name="academicAchievement"
-                                placeholder="e.g. Dean's List"
-                            >
-
-                        </div>
+            </div>
 
 
-                        <div class="field-group">
+            <div class="field-group">
 
-                            <label for="certifications">
-                                Certifications
-                            </label>
+                <label for="state">
+                    State
+                </label>
 
-                            <input
-                                type="text"
-                                id="certifications"
-                                name="certifications"
-                                placeholder="e.g. Python, AWS"
-                            >
+                <input
+                    type="text"
+                    id="state"
+                    name="state"
+                    placeholder="Enter state"
+                    readonly
+                >
 
-                        </div>
-
-
-                        <div class="field-group field-group--full">
-
-                            <label for="technicalSkills">
-                                Technical Skills
-                            </label>
-
-                            <input
-                                type="text"
-                                id="technicalSkills"
-                                name="technicalSkills"
-                                placeholder="e.g. Java, Python, SQL"
-                            >
-
-                        </div>
+            </div>
 
 
-                        <div class="field-group">
+            <div class="field-group">
 
-                            <label for="activities">
-                                Activities
-                            </label>
+                <label for="pincode">
+                    Pincode
+                </label>
 
-                            <input
-                                type="text"
-                                id="activities"
-                                name="activities"
-                                placeholder="e.g. Coding Club"
-                            >
+                <input
+                    type="text"
+                    id="pincode"
+                    name="pincode"
+                    placeholder="Enter pincode"
+                    maxlength="6"
+                    readonly
+                >
 
-                        </div>
+            </div>
+
+        </div>
+
+    </article>
 
 
-                        <div class="field-group">
+    <!-- Visual -->
+    <aside class="title-panel">
 
-                            <label for="competitions">
-                                Competitions
-                            </label>
+        <div class="title-content">
 
-                            <input
-                                type="text"
-                                id="competitions"
-                                name="competitions"
-                                placeholder="e.g. Hackathon"
-                            >
+            <span class="eyebrow">
+                WHERE YOU LIVE
+            </span>
 
-                        </div>
+            <h2>
+                Address Details
+            </h2>
 
-                    </div>
+            <p>
+                Keep your residential address updated so your
+                ScholarBridge profile stays accurate.
+            </p>
 
-                </article>
+        </div>
 
-            </section>
+        <div class="doodle-image">
 
+            <img
+                src="../../assets/images/profile/profile3.jpg"
+                alt="Student address information illustration"
+            >
+
+        </div>
+
+    </aside>
+
+</section>
+            
         </main>
 
 <div id="footer-placeholder"></div>        
