@@ -4,6 +4,9 @@ const cors = require("cors");
 require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
+const studentRoutes = require("./routes/studentRouts");
+const verifierRoutes = require("./routes/verifierRouts");
+const adminRoutes = require("./routes/adminRouts");
 
 const app = express();
 
@@ -54,6 +57,10 @@ app.get("/api/health", (req, res) => {
  * POST /api/auth/logout
  */
 app.use("/api/auth", authRoutes);
+app.use("/api/student", studentRoutes);
+app.use("/api/verifier", verifierRoutes);
+app.use("/api/admin", adminRoutes);
+
 
 
 /*
