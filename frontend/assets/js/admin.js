@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
           y: { min: 0, max: 800, ticks: { stepSize: 200, font: { family: 'Inter', size: 11 }, color: '#94a3b8' }, grid: { color: '#f1f5f9' } }
         }
       }
+
     });
   }
 
@@ -96,6 +97,106 @@ document.addEventListener('DOMContentLoaded', () => {
   const tableBody = document.getElementById('tableBody');
   const visibleCount = document.getElementById('visibleCount');
 
+  async function loadScholarships() {
+    try {
+      const response = await fetch("http://localhost:5000/api/admin/scholarships");
+
+      if (!response.ok) {
+        throw new Error("Failed to load scholarships");
+      }
+
+      const scholarships = await response.json();
+
+      if (!tableBody) return;
+
+      tableBody.innerHTML = "";
+
+      scholarships.forEach((scholarship) => {
+        const amount = Number(scholarship.amount || 0).toLocaleString("en-IN");
+
+        const row = `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-4">
+            <input type="checkbox" class="row-check">
+          </td>
+
+          <td class="px-4 py-4">
+            <div class="font-semibold text-slate-800">
+              ${scholarship.scholarship_name || "-"}
+            </div>
+            <div class="font-mono text-xs text-slate-400">
+              SCH-${scholarship.scholarship_id}
+            </div>
+          </td>
+
+          <td class="px-4 py-4">
+            ${scholarship.provider_name || "-"}
+          </td>
+
+          <td class="px-4 py-4">
+            ${scholarship.category_name || "-"}
+          </td>
+
+          <td class="px-4 py-4 font-semibold">
+            ₹${amount}
+          </td>
+
+          <td class="px-4 py-4">-</td>
+
+          <td class="px-4 py-4">-</td>
+
+          <td class="px-4 py-4">
+            <span class="font-bold">
+              ${scholarship.application_end_date
+            ? new Date(scholarship.application_end_date).toLocaleDateString("en-IN")
+            : "-"
+          }
+            </span>
+          </td>
+
+          <td class="px-4 py-4">
+            ${scholarship.status || "-"}
+          </td>
+
+          <td class="px-4 py-4">
+            <div class="flex gap-2">
+              <button
+                type="button"
+                class="view-btn px-2 py-1 rounded border"
+                data-id="${scholarship.scholarship_id}">
+                View
+              </button>
+
+              <button
+                type="button"
+                class="edit-btn px-2 py-1 rounded border"
+                data-id="${scholarship.scholarship_id}">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn px-2 py-1 rounded border"
+                data-id="${scholarship.scholarship_id}">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+
+        tableBody.insertAdjacentHTML("beforeend", row);
+      });
+
+      if (visibleCount) {
+        visibleCount.textContent = scholarships.length;
+      }
+
+    } catch (error) {
+      console.error("Error loading scholarships:", error);
+    }
+  }
+
   if (modalOverlay) {
     modalOverlay.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 hidden';
   }
@@ -120,64 +221,78 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (addScholarshipForm) {
-    addScholarshipForm.addEventListener('submit', (e) => {
+    addScholarshipForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const name = document.getElementById('modalName')?.value || '';
-      const org = document.getElementById('modalOrg')?.value || '';
+      const name = document.getElementById('modalName')?.value.trim() || '';
+      const org = document.getElementById('modalOrg')?.value.trim() || '';
       const category = document.getElementById('modalCategory')?.value || '';
-      const amountRaw = parseFloat(document.getElementById('modalAmount')?.value) || 0;
-      const seats = document.getElementById('modalSeats')?.value || '0';
-      const deadlineVal = document.getElementById('modalDeadline')?.value || '';
+      const amount = parseFloat(document.getElementById('modalAmount')?.value) || 0;
+      const deadline = document.getElementById('modalDeadline')?.value || '';
+      const description = document.getElementById('modalDesc')?.value.trim() || '';
 
-      const formattedAmount = amountRaw >= 1000 ? `₹${(amountRaw / 1000).toFixed(0)}K` : `₹${amountRaw}`;
-      const deadlineDate = deadlineVal ? new Date(deadlineVal) : new Date();
-      const formattedDeadline = deadlineDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-      const randomID = `SCH00${Math.floor(Math.random() * 90) + 10}`;
+      try {
+        // Category name se category_id find karna
+        const categoryResponse = await fetch(
+          "http://localhost:5000/api/admin/categories"
+        );
 
-      const newRowHTML = `
-        <tr class="hover:bg-slate-50/60 transition-colors animate-in fade-in duration-300">
-          <td class="py-4 px-4 text-center">
-            <input type="checkbox" class="row-checkbox rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-          </td>
-          <td class="py-4 px-4">
-            <div class="font-bold text-slate-900">${name}</div>
-            <div class="text-xs text-slate-400 font-mono">${randomID}</div>
-          </td>
-          <td class="py-4 px-4 text-slate-600 max-w-[180px]">${org}</td>
-          <td class="py-4 px-4">
-            <span class="bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full">${category}</span>
-          </td>
-          <td class="py-4 px-4 font-bold text-slate-900">${formattedAmount}</td>
-          <td class="py-4 px-4 text-slate-600">${seats}</td>
-          <td class="py-4 px-4">
-            <div class="font-semibold text-slate-900">0</div>
-            <div class="text-[11px] text-slate-400 font-medium">New</div>
-          </td>
-          <td class="py-4 px-4">
-            <div class="font-semibold text-slate-700">${formattedDeadline}</div>
-          </td>
-          <td class="py-4 px-4">
-            <span class="bg-emerald-50 text-emerald-600 text-xs font-semibold px-3 py-1 rounded-full">Open</span>
-          </td>
-          <td class="py-4 px-4">
-            <div class="flex items-center justify-center gap-2">
-              <button class="edit-btn p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors"><i class="fa-regular fa-pen-to-square"></i></button>
-              <button class="view-btn p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors"><i class="fa-regular fa-eye"></i></button>
-              <button class="delete-btn p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"><i class="fa-regular fa-trash-can"></i></button>
-            </div>
-          </td>
-        </tr>
-      `;
+        if (!categoryResponse.ok) {
+          throw new Error("Could not load categories");
+        }
 
-      if (tableBody) tableBody.insertAdjacentHTML('afterbegin', newRowHTML);
+        const categories = await categoryResponse.json();
 
-      if (visibleCount) {
-        const currentCount = parseInt(visibleCount.textContent, 10) || 0;
-        visibleCount.textContent = currentCount + 1;
+        const selectedCategory = categories.find(
+          (item) => item.category_name === category
+        );
+
+        if (!selectedCategory) {
+          alert("Selected category not found.");
+          return;
+        }
+
+        // Scholarship database mein save karna
+        const response = await fetch(
+          "http://localhost:5000/api/admin/scholarships",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              category_id: selectedCategory.category_id,
+              scholarship_name: name,
+              provider_name: org,
+              description: description,
+              eligibility_criteria: "",
+              amount: amount,
+              application_start_date: new Date().toISOString().split("T")[0],
+              application_end_date: deadline,
+              status: "Open"
+            })
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to create scholarship");
+        }
+
+        alert("Scholarship added successfully!");
+
+        closeModal();
+
+        // Database se fresh data table mein load karo
+        await loadScholarships();
+
+        if (addScholarshipForm) {
+          addScholarshipForm.reset();
+        }
+
+      } catch (error) {
+        console.error("Error adding scholarship:", error);
+        alert("Failed to add scholarship. Check the console.");
       }
-
-      closeModal();
     });
   }
 
@@ -419,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filtered.forEach(user => {
       const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-      
+
       const roleBadgeStyles = {
         Student: 'bg-blue-50 text-blue-600',
         Verifier: 'bg-emerald-50 text-emerald-600',
@@ -576,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const actionText = user.status === 'Active' ? 'suspend' : 'activate';
     document.getElementById('suspendModalTitle').textContent = `${actionText.toUpperCase()} User`;
     document.getElementById('suspendModalBody').textContent = `Are you sure you want to ${actionText} ${user.name}?`;
-    
+
     suspendModal?.classList.remove('hidden');
   }
 
@@ -896,6 +1011,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
+  loadScholarships();
 });
 
 /* ScholarBridge - functionality for previously inert controls
@@ -1323,97 +1440,100 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 
- (function () {
-      var form = document.getElementById('settingsForm');
-      var status = document.getElementById('settingsStatus');
-      var KEY = 'sb-settings';
+(function () {
+  var form = document.getElementById('settingsForm');
+  if (!form) {
+    return;
+  }
+  var status = document.getElementById('settingsStatus');
+  var KEY = 'sb-settings';
 
-      function apply(data) {
-        Object.keys(data || {}).forEach(function (name) {
-          var el = form.elements[name];
-          if (!el) return;
-          if (el.type === 'checkbox') el.checked = !!data[name];
-          else el.value = data[name];
+  function apply(data) {
+    Object.keys(data || {}).forEach(function (name) {
+      var el = form.elements[name];
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!data[name];
+      else el.value = data[name];
+    });
+  }
+
+  function collect() {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      out[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    return out;
+  }
+
+  var defaults = collect();
+  try { apply(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    localStorage.setItem(KEY, JSON.stringify(collect()));
+    status.textContent = 'Saved just now';
+    if (window.sbToast) window.sbToast('Settings saved');
+  });
+
+  document.getElementById('resetSettings').addEventListener('click', function () {
+    localStorage.removeItem(KEY);
+    apply(defaults);
+    status.textContent = 'Restored defaults';
+    if (window.sbToast) window.sbToast('Settings reset to defaults');
+  });
+
+  /* Data & Backup actions */
+  document.getElementById('downloadBackup').addEventListener('click', function () {
+    var data = collect();
+    var rows = ['Setting,Value'];
+    Object.keys(data).forEach(function (k) {
+      rows.push('"' + k + '","' + String(data[k]).replace(/"/g, '""') + '"');
+    });
+    var name = 'scholarbridge-settings-backup.csv';
+    if (window.sbDownload) window.sbDownload(name, rows.join('\n'));
+    if (window.sbToast) window.sbToast('Backup downloaded');
+  });
+
+  document.getElementById('clearCache').addEventListener('click', function () {
+    if (!window.confirm('Clear all saved settings from this browser?')) return;
+    localStorage.removeItem(KEY);
+    apply(defaults);
+    status.textContent = 'Saved data cleared';
+    if (window.sbToast) window.sbToast('Saved data cleared');
+  });
+
+  /* Page search: filter settings cards and fields */
+  var search = document.querySelector('header input[placeholder="Search..."]');
+  if (search) {
+    search.dataset.sbWired = '1';
+    search.placeholder = 'Search settings…';
+    search.setAttribute('aria-label', 'Search settings');
+    var sections = Array.prototype.slice.call(form.querySelectorAll('section'));
+
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      var hits = 0;
+      sections.forEach(function (sec) {
+        var fields = Array.prototype.slice.call(sec.querySelectorAll('label'));
+        var secHit = !q || (sec.textContent || '').toLowerCase().indexOf(q) !== -1;
+        sec.style.display = secHit ? '' : 'none';
+        fields.forEach(function (f) {
+          var fieldHit = !q || (f.textContent || '').toLowerCase().indexOf(q) !== -1;
+          f.style.background = fieldHit && q ? '#eff6ff' : '';
+          f.style.borderRadius = '8px';
+          if (fieldHit && q) hits++;
         });
+      });
+      status.textContent = q ? hits + ' matching setting' + (hits === 1 ? '' : 's') : '';
+    });
+
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        search.value = '';
+        search.dispatchEvent(new Event('input'));
       }
-
-      function collect() {
-        var out = {};
-        Array.prototype.forEach.call(form.elements, function (el) {
-          if (!el.name) return;
-          out[el.name] = el.type === 'checkbox' ? el.checked : el.value;
-        });
-        return out;
-      }
-
-      var defaults = collect();
-      try { apply(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        localStorage.setItem(KEY, JSON.stringify(collect()));
-        status.textContent = 'Saved just now';
-        if (window.sbToast) window.sbToast('Settings saved');
-      });
-
-      document.getElementById('resetSettings').addEventListener('click', function () {
-        localStorage.removeItem(KEY);
-        apply(defaults);
-        status.textContent = 'Restored defaults';
-        if (window.sbToast) window.sbToast('Settings reset to defaults');
-      });
-
-      /* Data & Backup actions */
-      document.getElementById('downloadBackup').addEventListener('click', function () {
-        var data = collect();
-        var rows = ['Setting,Value'];
-        Object.keys(data).forEach(function (k) {
-          rows.push('"' + k + '","' + String(data[k]).replace(/"/g, '""') + '"');
-        });
-        var name = 'scholarbridge-settings-backup.csv';
-        if (window.sbDownload) window.sbDownload(name, rows.join('\n'));
-        if (window.sbToast) window.sbToast('Backup downloaded');
-      });
-
-      document.getElementById('clearCache').addEventListener('click', function () {
-        if (!window.confirm('Clear all saved settings from this browser?')) return;
-        localStorage.removeItem(KEY);
-        apply(defaults);
-        status.textContent = 'Saved data cleared';
-        if (window.sbToast) window.sbToast('Saved data cleared');
-      });
-
-      /* Page search: filter settings cards and fields */
-      var search = document.querySelector('header input[placeholder="Search..."]');
-      if (search) {
-        search.dataset.sbWired = '1';
-        search.placeholder = 'Search settings…';
-        search.setAttribute('aria-label', 'Search settings');
-        var sections = Array.prototype.slice.call(form.querySelectorAll('section'));
-
-        search.addEventListener('input', function () {
-          var q = search.value.trim().toLowerCase();
-          var hits = 0;
-          sections.forEach(function (sec) {
-            var fields = Array.prototype.slice.call(sec.querySelectorAll('label'));
-            var secHit = !q || (sec.textContent || '').toLowerCase().indexOf(q) !== -1;
-            sec.style.display = secHit ? '' : 'none';
-            fields.forEach(function (f) {
-              var fieldHit = !q || (f.textContent || '').toLowerCase().indexOf(q) !== -1;
-              f.style.background = fieldHit && q ? '#eff6ff' : '';
-              f.style.borderRadius = '8px';
-              if (fieldHit && q) hits++;
-            });
-          });
-          status.textContent = q ? hits + ' matching setting' + (hits === 1 ? '' : 's') : '';
-        });
-
-        search.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            search.value = '';
-            search.dispatchEvent(new Event('input'));
-          }
-        });
-      }
-    })();
+    });
+  }
+})();
 
