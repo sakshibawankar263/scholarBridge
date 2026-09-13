@@ -8,7 +8,7 @@
    APPLICATION DATA
 ============================================================ */
 
-const APPLICATIONS = [
+let APPLICATIONS = [
 
     {
         id: "APP-3011",
@@ -310,12 +310,84 @@ const STATUS_LABELS = {
 
 
 /* ============================================================
+   API CONFIGURATION
+============================================================ */
+
+const API_BASE_URL = "http://localhost:5000/api/verifier";
+
+
+function getAuthToken() {
+    return (
+        localStorage.getItem("token") ||
+        localStorage.getItem("accessToken") ||
+        localStorage.getItem("jwt")
+    );
+}
+
+
+async function apiRequest(endpoint, options = {}) {
+
+    const token = getAuthToken();
+
+    const response = await fetch(
+        `${API_BASE_URL}${endpoint}`,
+        {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(token
+                    ? {
+                        "Authorization": `Bearer ${token}`
+                    }
+                    : {}),
+                ...(options.headers || {})
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "API request failed"
+        );
+    }
+
+    return data;
+}
+
+
+/* ============================================================
    GLOBAL VARIABLES
 ============================================================ */
 
 let currentApplicationId = null;
 let currentFilter = "all";
 
+/* ============================================================
+   LOAD APPLICATIONS FROM BACKEND
+============================================================ */
+
+async function loadApplications() {
+    try {
+        const data = await apiRequest("/applications");
+
+        console.log("Verifier applications:", data);
+
+        if (data.success) {
+            APPLICATIONS = data.data || [];
+            renderAll();
+        }
+
+    } catch (error) {
+        console.error("Failed to load applications:", error);
+
+        showToast(
+            error.message || "Failed to load applications",
+            "error"
+        );
+    }
+}
 
 /* ============================================================
    HELPER FUNCTIONS
