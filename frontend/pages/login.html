@@ -1561,21 +1561,12 @@
                            Save login information
                         -------------------------- */
 
-                        const storage =
-                            rememberMe.checked
-                                ? localStorage
-                                : sessionStorage;
-
-
-                        storage.setItem(
-                            "token",
-                            token
-                        );
-
-                        storage.setItem(
+                        localStorage.setItem("token", token);
+                        
+                        localStorage.setItem(
                             "user",
-                            JSON.stringify(user)
-                        );
+                             JSON.stringify(user)
+                            );
 
 
                         /* -------------------------
