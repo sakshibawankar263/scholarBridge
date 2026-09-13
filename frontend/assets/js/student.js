@@ -37,7 +37,6 @@
             eligible: true
         },
 
-
         {
             id: "sch-002",
             title: "Women in Technology Grant",
@@ -59,7 +58,6 @@
             featured: false,
             eligible: true
         },
-
 
         {
             id: "sch-003",
@@ -83,7 +81,6 @@
             eligible: false
         },
 
-
         {
             id: "sch-004",
             title: "Ambedkar Post-Matric Scholarship",
@@ -105,7 +102,6 @@
             featured: false,
             eligible: false
         },
-
 
         {
             id: "sch-005",
@@ -129,7 +125,6 @@
             eligible: true
         },
 
-
         {
             id: "sch-006",
             title: "Reliance Foundation Undergraduate Scholarship",
@@ -151,7 +146,6 @@
             featured: false,
             eligible: true
         },
-
 
         {
             id: "sch-007",
@@ -175,7 +169,6 @@
             eligible: false
         },
 
-
         {
             id: "sch-008",
             title: "INSPIRE Science Scholarship",
@@ -197,7 +190,6 @@
             featured: false,
             eligible: false
         },
-
 
         {
             id: "sch-009",
@@ -221,7 +213,6 @@
             eligible: false
         },
 
-
         {
             id: "sch-010",
             title: "Rural Talent Encouragement Scholarship",
@@ -244,7 +235,6 @@
             eligible: false
         },
 
-
         {
             id: "sch-011",
             title: "HDFC Bank Parivartan Scholarship",
@@ -266,7 +256,6 @@
             featured: false,
             eligible: true
         },
-
 
         {
             id: "sch-012",
@@ -298,25 +287,15 @@
        ============================================================ */
 
     const state = {
-
         searchTerm: "",
-
         activeCategory: "all",
-
         sort: "relevance",
-
         type: "all",
-
         location: "all",
-
         amount: "any",
-
         deadline: "any",
-
         fields: [],
-
         eligibleOnly: false
-
     };
 
 
@@ -324,9 +303,7 @@
        FIXED DEMO DATE
        ============================================================ */
 
-    const TODAY = new Date(
-        "2026-08-29T00:00:00"
-    );
+    const TODAY = new Date("2026-08-29T00:00:00");
 
 
     /* ============================================================
@@ -336,84 +313,70 @@
     const els = {
 
         searchInput:
-            document.getElementById(
-                "scholarship-search"
-            ),
+            document.getElementById("scholarship-search"),
 
         clearSearchBtn:
-            document.getElementById(
-                "clear-search-btn"
-            ),
+            document.getElementById("clear-search-btn"),
 
         chipTrack:
-            document.getElementById(
-                "chip-track"
-            ),
+            document.getElementById("chip-track"),
 
         resetFiltersBtn:
-            document.getElementById(
-                "reset-filters-btn"
-            ),
+            document.getElementById("reset-filters-btn"),
 
         applyFiltersBtn:
-            document.getElementById(
-                "apply-filters-btn"
-            ),
+            document.getElementById("apply-filters-btn"),
 
         eligibleOnlyInput:
-            document.getElementById(
-                "eligible-only"
-            ),
+            document.getElementById("eligible-only"),
 
         sortSelect:
-            document.getElementById(
-                "sort-select"
-            ),
+            document.getElementById("sort-select"),
 
         resultsCount:
-            document.getElementById(
-                "results-count"
-            ),
+            document.getElementById("results-count"),
 
         scholarshipGrid:
-            document.getElementById(
-                "scholarship-grid"
-            ),
+            document.getElementById("scholarship-grid"),
 
         emptyState:
-            document.getElementById(
-                "empty-state"
-            ),
+            document.getElementById("empty-state"),
 
         emptyClearBtn:
-            document.getElementById(
-                "empty-clear-btn"
-            ),
+            document.getElementById("empty-clear-btn"),
 
         modalOverlay:
-            document.getElementById(
-                "modal-overlay"
-            ),
+            document.getElementById("modal-overlay"),
 
         modalBody:
-            document.getElementById(
-                "modal-body"
-            ),
+            document.getElementById("modal-body"),
 
         modalCloseBtn:
-            document.getElementById(
-                "modal-close-btn"
-            ),
+            document.getElementById("modal-close-btn"),
 
         toast:
-            document.getElementById(
-                "toast"
-            ),
+            document.getElementById("toast"),
+
+        documentUploadOverlay:
+            document.getElementById("document-upload-overlay"),
+
+        documentUploadForm:
+            document.getElementById("document-upload-form"),
+
+        documentUploadCloseBtn:
+            document.getElementById("document-upload-close-btn"),
+
+        documentUploadCancelBtn:
+            document.getElementById("document-upload-cancel-btn"),
+
+        selectedScholarshipName:
+            document.getElementById("selected-scholarship-name"),
+
+        documentUploadError:
+            document.getElementById("document-upload-error"),
 
         logoutLink:
-            document.getElementById(
-                "logout-link"
-            )
+            document.getElementById("logout-link")
 
     };
 
@@ -423,12 +386,7 @@
        ============================================================ */
 
     function formatCurrency(amount) {
-
-        return "₹" +
-            Number(amount).toLocaleString(
-                "en-IN"
-            );
-
+        return "₹" + Number(amount).toLocaleString("en-IN");
     }
 
 
@@ -438,9 +396,7 @@
 
     function formatDate(dateString) {
 
-        const date = new Date(
-            dateString + "T00:00:00"
-        );
+        const date = new Date(dateString + "T00:00:00");
 
         return date.toLocaleDateString(
             "en-IN",
@@ -460,17 +416,13 @@
 
     function daysUntil(dateString) {
 
-        const date = new Date(
-            dateString + "T00:00:00"
-        );
+        const date = new Date(dateString + "T00:00:00");
 
         const difference =
-            date.getTime() -
-            TODAY.getTime();
+            date.getTime() - TODAY.getTime();
 
         return Math.ceil(
-            difference /
-            (1000 * 60 * 60 * 24)
+            difference / (1000 * 60 * 60 * 24)
         );
 
     }
@@ -486,10 +438,7 @@
             return "closed";
         }
 
-        const days =
-            daysUntil(
-                scholarship.deadline
-            );
+        const days = daysUntil(scholarship.deadline);
 
         if (days < 0) {
             return "closed";
@@ -510,36 +459,27 @@
 
     function deadlineLabel(scholarship) {
 
-        const state =
-            getDeadlineState(
-                scholarship
-            );
+        const deadlineState =
+            getDeadlineState(scholarship);
 
-        if (state === "closed") {
+        if (deadlineState === "closed") {
             return "Closed";
         }
 
-        const days =
-            daysUntil(
-                scholarship.deadline
-            );
+        const days = daysUntil(scholarship.deadline);
 
         if (days === 0) {
             return "Closing today";
         }
 
-        if (state === "soon") {
-
+        if (deadlineState === "soon") {
             return "Closing in " +
                 days +
                 " day" +
                 (days === 1 ? "" : "s");
-
         }
 
-        return formatDate(
-            scholarship.deadline
-        );
+        return formatDate(scholarship.deadline);
 
     }
 
@@ -550,24 +490,15 @@
 
     function badgeClass(scholarship) {
 
-        if (
-            scholarship.type ===
-            "government"
-        ) {
+        if (scholarship.type === "government") {
             return "badge-government";
         }
 
-        if (
-            scholarship.type ===
-            "private"
-        ) {
+        if (scholarship.type === "private") {
             return "badge-private";
         }
 
-        if (
-            scholarship.type ===
-            "need"
-        ) {
+        if (scholarship.type === "need") {
             return "badge-need";
         }
 
@@ -582,24 +513,15 @@
 
     function badgeLabel(scholarship) {
 
-        if (
-            scholarship.type ===
-            "government"
-        ) {
+        if (scholarship.type === "government") {
             return "Government";
         }
 
-        if (
-            scholarship.type ===
-            "private"
-        ) {
+        if (scholarship.type === "private") {
             return "Private";
         }
 
-        if (
-            scholarship.type ===
-            "need"
-        ) {
+        if (scholarship.type === "need") {
             return "Need Based";
         }
 
@@ -614,15 +536,9 @@
 
     function escapeHtml(value) {
 
-        const div =
-            document.createElement(
-                "div"
-            );
+        const div = document.createElement("div");
 
-        div.textContent =
-            value == null
-                ? ""
-                : String(value);
+        div.textContent = value == null ? "" : String(value);
 
         return div.innerHTML;
 
@@ -633,69 +549,27 @@
        SEARCH
        ============================================================ */
 
-    function searchScholarships(
-        list,
-        searchTerm
-    ) {
+    function searchScholarships(list, searchTerm) {
 
-        const query =
-            searchTerm
-                .trim()
-                .toLowerCase();
+        const query = searchTerm.trim().toLowerCase();
 
         if (!query) {
             return list;
         }
 
-        return list.filter(
-            (scholarship) => {
+        return list.filter((scholarship) => {
 
-                return (
+            return (
+                scholarship.title.toLowerCase().includes(query) ||
+                scholarship.provider.toLowerCase().includes(query) ||
+                scholarship.description.toLowerCase().includes(query) ||
+                scholarship.field.toLowerCase().includes(query) ||
+                scholarship.course.toLowerCase().includes(query) ||
+                scholarship.location.toLowerCase().includes(query) ||
+                scholarship.category.toLowerCase().includes(query)
+            );
 
-                    scholarship.title
-                        .toLowerCase()
-                        .includes(query)
-
-                    ||
-
-                    scholarship.provider
-                        .toLowerCase()
-                        .includes(query)
-
-                    ||
-
-                    scholarship.description
-                        .toLowerCase()
-                        .includes(query)
-
-                    ||
-
-                    scholarship.field
-                        .toLowerCase()
-                        .includes(query)
-
-                    ||
-
-                    scholarship.course
-                        .toLowerCase()
-                        .includes(query)
-
-                    ||
-
-                    scholarship.location
-                        .toLowerCase()
-                        .includes(query)
-
-                    ||
-
-                    scholarship.category
-                        .toLowerCase()
-                        .includes(query)
-
-                );
-
-            }
-        );
+        });
 
     }
 
@@ -706,237 +580,120 @@
 
     function filterScholarships(list) {
 
-        return list.filter(
-            (scholarship) => {
+        return list.filter((scholarship) => {
+
+            if (state.activeCategory !== "all") {
+
+                const matchesCategory =
+                    scholarship.category === state.activeCategory ||
+                    scholarship.type === state.activeCategory ||
+                    scholarship.field.toLowerCase() ===
+                    state.activeCategory.toLowerCase();
+
+                if (!matchesCategory) {
+                    return false;
+                }
+
+            }
 
 
-                /* -----------------------------------------------
-                   CATEGORY CHIP
-                ------------------------------------------------ */
+            if (state.type !== "all") {
 
-                if (
-                    state.activeCategory !==
-                    "all"
-                ) {
+                if (state.type === "merit") {
 
-                    const matchesCategory =
-
-                        scholarship.category ===
-                        state.activeCategory
-
-                        ||
-
-                        scholarship.type ===
-                        state.activeCategory
-
-                        ||
-
-                        scholarship.field
-                            .toLowerCase() ===
-                        state.activeCategory
-                            .toLowerCase();
-
-                    if (!matchesCategory) {
+                    if (scholarship.category !== "merit") {
                         return false;
                     }
 
-                }
+                } else if (state.type === "need") {
 
-
-                /* -----------------------------------------------
-                   SCHOLARSHIP TYPE
-                ------------------------------------------------ */
-
-                if (
-                    state.type !==
-                    "all"
-                ) {
-
-                    if (
-                        state.type ===
-                        "merit"
-                    ) {
-
-                        if (
-                            scholarship.category !==
-                            "merit"
-                        ) {
-                            return false;
-                        }
-
-                    } else if (
-                        state.type ===
-                        "need"
-                    ) {
-
-                        if (
-                            scholarship.category !==
-                            "need"
-                        ) {
-                            return false;
-                        }
-
-                    } else {
-
-                        if (
-                            scholarship.type !==
-                            state.type
-                        ) {
-                            return false;
-                        }
-
-                    }
-
-                }
-
-
-                /* -----------------------------------------------
-                   FIELD
-                ------------------------------------------------ */
-
-                if (
-                    state.fields.length >
-                    0
-                ) {
-
-                    if (
-                        !state.fields.includes(
-                            scholarship.field
-                        )
-                    ) {
+                    if (scholarship.category !== "need") {
                         return false;
                     }
 
+                } else if (scholarship.type !== state.type) {
+                    return false;
                 }
 
+            }
 
-                /* -----------------------------------------------
-                   LOCATION
-                ------------------------------------------------ */
 
-                if (
-                    state.location !==
-                    "all"
-                ) {
+            if (state.fields.length > 0) {
 
-                    if (
-                        scholarship.location !==
-                        state.location
-                    ) {
-                        return false;
-                    }
-
+                if (!state.fields.includes(scholarship.field)) {
+                    return false;
                 }
 
+            }
 
-                /* -----------------------------------------------
-                   AMOUNT
-                ------------------------------------------------ */
 
-                if (
-                    state.amount ===
-                    "below-25000"
-                ) {
+            if (state.location !== "all") {
 
-                    if (
-                        scholarship.amount >=
-                        25000
-                    ) {
-                        return false;
-                    }
-
+                if (scholarship.location !== state.location) {
+                    return false;
                 }
 
+            }
 
-                if (
-                    state.amount ===
-                    "25000-50000"
-                ) {
 
-                    if (
-                        scholarship.amount <
-                        25000 ||
+            if (state.amount === "below-25000") {
 
-                        scholarship.amount >
-                        50000
-                    ) {
-                        return false;
-                    }
-
+                if (scholarship.amount >= 25000) {
+                    return false;
                 }
 
+            }
+
+
+            if (state.amount === "25000-50000") {
 
                 if (
-                    state.amount ===
-                    "above-50000"
-                ) {
-
-                    if (
-                        scholarship.amount <=
-                        50000
-                    ) {
-                        return false;
-                    }
-
-                }
-
-
-                /* -----------------------------------------------
-                   DEADLINE
-                ------------------------------------------------ */
-
-                const deadlineState =
-                    getDeadlineState(
-                        scholarship
-                    );
-
-
-                if (
-                    state.deadline ===
-                    "closing-soon"
-                ) {
-
-                    if (
-                        deadlineState !==
-                        "soon"
-                    ) {
-                        return false;
-                    }
-
-                }
-
-
-                if (
-                    state.deadline ===
-                    "later"
-                ) {
-
-                    if (
-                        deadlineState !==
-                        "normal"
-                    ) {
-                        return false;
-                    }
-
-                }
-
-
-                /* -----------------------------------------------
-                   ELIGIBILITY
-                ------------------------------------------------ */
-
-                if (
-                    state.eligibleOnly &&
-                    !scholarship.eligible
+                    scholarship.amount < 25000 ||
+                    scholarship.amount > 50000
                 ) {
                     return false;
                 }
 
+            }
 
-                return true;
+
+            if (state.amount === "above-50000") {
+
+                if (scholarship.amount <= 50000) {
+                    return false;
+                }
 
             }
-        );
+
+
+            const deadlineState =
+                getDeadlineState(scholarship);
+
+            if (
+                state.deadline === "closing-soon" &&
+                deadlineState !== "soon"
+            ) {
+                return false;
+            }
+
+            if (
+                state.deadline === "later" &&
+                deadlineState !== "normal"
+            ) {
+                return false;
+            }
+
+
+            if (
+                state.eligibleOnly &&
+                !scholarship.eligible
+            ) {
+                return false;
+            }
+
+            return true;
+
+        });
 
     }
 
@@ -947,100 +704,49 @@
 
     function sortScholarships(list) {
 
-        const sorted =
-            list.slice();
+        const sorted = list.slice();
 
-        switch (
-            state.sort
-        ) {
+        switch (state.sort) {
 
             case "deadline":
 
-                sorted.sort(
-                    (a, b) => {
-
-                        return (
-                            new Date(
-                                a.deadline
-                            ) -
-
-                            new Date(
-                                b.deadline
-                            )
-                        );
-
-                    }
-                );
+                sorted.sort((a, b) => {
+                    return new Date(a.deadline) - new Date(b.deadline);
+                });
 
                 break;
-
 
             case "amount-high":
 
-                sorted.sort(
-                    (a, b) =>
-                        b.amount -
-                        a.amount
-                );
+                sorted.sort((a, b) => b.amount - a.amount);
 
                 break;
-
 
             case "amount-low":
 
-                sorted.sort(
-                    (a, b) =>
-                        a.amount -
-                        b.amount
-                );
+                sorted.sort((a, b) => a.amount - b.amount);
 
                 break;
-
 
             case "relevance":
 
             default:
 
-                sorted.sort(
-                    (a, b) => {
+                sorted.sort((a, b) => {
 
-                        const scoreA =
-                            (a.eligible
-                                ? 3
-                                : 0) +
+                    const scoreA =
+                        (a.eligible ? 3 : 0) +
+                        (a.status === "open" ? 1 : 0) +
+                        (a.featured ? 1 : 0);
 
-                            (a.status ===
-                                "open"
-                                ? 1
-                                : 0) +
+                    const scoreB =
+                        (b.eligible ? 3 : 0) +
+                        (b.status === "open" ? 1 : 0) +
+                        (b.featured ? 1 : 0);
 
-                            (a.featured
-                                ? 1
-                                : 0);
+                    return scoreB - scoreA;
 
-
-                        const scoreB =
-                            (b.eligible
-                                ? 3
-                                : 0) +
-
-                            (b.status ===
-                                "open"
-                                ? 1
-                                : 0) +
-
-                            (b.featured
-                                ? 1
-                                : 0);
-
-
-                        return (
-                            scoreB -
-                            scoreA
-                        );
-
-                    }
-                );
+                });
 
                 break;
 
@@ -1057,24 +763,16 @@
 
     function getResults() {
 
-        let results =
-            scholarships.slice();
+        let results = scholarships.slice();
 
-        results =
-            searchScholarships(
-                results,
-                state.searchTerm
-            );
+        results = searchScholarships(
+            results,
+            state.searchTerm
+        );
 
-        results =
-            filterScholarships(
-                results
-            );
+        results = filterScholarships(results);
 
-        results =
-            sortScholarships(
-                results
-            );
+        results = sortScholarships(results);
 
         return results;
 
@@ -1085,42 +783,28 @@
        CARD TEMPLATE
        ============================================================ */
 
-    function scholarshipCardTemplate(
-        scholarship
-    ) {
+    function scholarshipCardTemplate(scholarship) {
 
         const deadlineState =
-            getDeadlineState(
-                scholarship
-            );
-
+            getDeadlineState(scholarship);
 
         const isClosed =
-            deadlineState ===
-            "closed";
-
+            deadlineState === "closed";
 
         const deadlineClass =
-            deadlineState ===
-            "closed"
+            deadlineState === "closed"
                 ? "closed"
-                : deadlineState ===
-                  "soon"
+                : deadlineState === "soon"
                     ? "soon"
                     : "";
 
-
         const eligibilityClass =
-            scholarship.eligible
-                ? "eligible"
-                : "check";
-
+            scholarship.eligible ? "eligible" : "check";
 
         const eligibilityText =
             scholarship.eligible
                 ? "Likely eligible"
                 : "Check requirements";
-
 
         return `
 
@@ -1131,9 +815,7 @@
 
                 <div class="scholarship-card-top">
 
-                    <span
-                        class="scholarship-badge ${badgeClass(scholarship)}"
-                    >
+                    <span class="scholarship-badge ${badgeClass(scholarship)}">
                         ${badgeLabel(scholarship)}
                     </span>
 
@@ -1142,7 +824,6 @@
                     </span>
 
                 </div>
-
 
                 <div>
 
@@ -1156,11 +837,9 @@
 
                 </div>
 
-
                 <p class="scholarship-card-description">
                     ${escapeHtml(scholarship.description)}
                 </p>
-
 
                 <div class="scholarship-card-meta">
 
@@ -1178,28 +857,20 @@
 
                 </div>
 
-
                 <div class="scholarship-card-bottom">
 
                     <div class="scholarship-card-info">
 
-                        <span
-                            class="scholarship-deadline ${deadlineClass}"
-                        >
+                        <span class="scholarship-deadline ${deadlineClass}">
                             <i class="fa-regular fa-calendar"></i>
-
                             ${deadlineLabel(scholarship)}
                         </span>
 
-
-                        <span
-                            class="scholarship-eligibility ${eligibilityClass}"
-                        >
+                        <span class="scholarship-eligibility ${eligibilityClass}">
                             ${eligibilityText}
                         </span>
 
                     </div>
-
 
                     <div class="scholarship-card-actions">
 
@@ -1211,7 +882,6 @@
                         >
                             View Details
                         </button>
-
 
                         <button
                             type="button"
@@ -1240,50 +910,43 @@
 
     function renderScholarships() {
 
-        const results =
-            getResults();
+        if (!els.scholarshipGrid) {
+            return;
+        }
 
+        const results = getResults();
 
-        els.resultsCount.textContent =
-            results.length +
-            (
-                results.length === 1
-                    ? " opportunity found"
-                    : " opportunities found"
-            );
+        if (els.resultsCount) {
+            els.resultsCount.textContent =
+                results.length +
+                (
+                    results.length === 1
+                        ? " opportunity found"
+                        : " opportunities found"
+                );
+        }
 
+        if (results.length === 0) {
 
-        if (
-            results.length ===
-            0
-        ) {
+            els.scholarshipGrid.innerHTML = "";
+            els.scholarshipGrid.hidden = true;
 
-            els.scholarshipGrid.innerHTML =
-                "";
-
-            els.scholarshipGrid.hidden =
-                true;
-
-            els.emptyState.hidden =
-                false;
+            if (els.emptyState) {
+                els.emptyState.hidden = false;
+            }
 
             return;
 
         }
 
+        if (els.emptyState) {
+            els.emptyState.hidden = true;
+        }
 
-        els.emptyState.hidden =
-            true;
-
-        els.scholarshipGrid.hidden =
-            false;
+        els.scholarshipGrid.hidden = false;
 
         els.scholarshipGrid.innerHTML =
-            results
-                .map(
-                    scholarshipCardTemplate
-                )
-                .join("");
+            results.map(scholarshipCardTemplate).join("");
 
     }
 
@@ -1294,11 +957,12 @@
 
     function syncClearSearchButton() {
 
-        const hasSearch =
-            state.searchTerm
-                .trim()
-                .length > 0;
+        if (!els.clearSearchBtn) {
+            return;
+        }
 
+        const hasSearch =
+            state.searchTerm.trim().length > 0;
 
         els.clearSearchBtn.classList.toggle(
             "is-hidden",
@@ -1312,31 +976,27 @@
        CATEGORY CHIP
        ============================================================ */
 
-    function setActiveCategory(
-        category
-    ) {
+    function setActiveCategory(category) {
 
-        state.activeCategory =
-            category;
+        state.activeCategory = category;
 
+        if (!els.chipTrack) {
+            return;
+        }
 
         const chips =
             els.chipTrack.querySelectorAll(
                 ".scholarship-chip"
             );
 
+        chips.forEach((chip) => {
 
-        chips.forEach(
-            (chip) => {
+            chip.classList.toggle(
+                "active",
+                chip.dataset.category === category
+            );
 
-                chip.classList.toggle(
-                    "active",
-                    chip.dataset.category ===
-                    category
-                );
-
-            }
-        );
+        });
 
     }
 
@@ -1348,72 +1008,41 @@
     function readFilters() {
 
         const typeInput =
-            document.querySelector(
-                'input[name="type"]:checked'
-            );
-
+            document.querySelector('input[name="type"]:checked');
 
         const locationInput =
-            document.querySelector(
-                'input[name="location"]:checked'
-            );
-
+            document.querySelector('input[name="location"]:checked');
 
         const amountInput =
-            document.querySelector(
-                'input[name="amount"]:checked'
-            );
-
+            document.querySelector('input[name="amount"]:checked');
 
         const deadlineInput =
-            document.querySelector(
-                'input[name="deadline"]:checked'
-            );
-
+            document.querySelector('input[name="deadline"]:checked');
 
         const fieldInputs =
-            document.querySelectorAll(
-                'input[name="field"]:checked'
-            );
-
+            document.querySelectorAll('input[name="field"]:checked');
 
         state.type =
-            typeInput
-                ? typeInput.value
-                : "all";
-
+            typeInput ? typeInput.value : "all";
 
         state.location =
-            locationInput
-                ? locationInput.value
-                : "all";
-
+            locationInput ? locationInput.value : "all";
 
         state.amount =
-            amountInput
-                ? amountInput.value
-                : "any";
-
+            amountInput ? amountInput.value : "any";
 
         state.deadline =
-            deadlineInput
-                ? deadlineInput.value
-                : "any";
-
+            deadlineInput ? deadlineInput.value : "any";
 
         state.fields =
-            Array.from(
-                fieldInputs
-            ).map(
-                (input) =>
-                    input.value
+            Array.from(fieldInputs).map(
+                (input) => input.value
             );
-
 
         state.eligibleOnly =
-            Boolean(
-                els.eligibleOnlyInput.checked
-            );
+            els.eligibleOnlyInput
+                ? Boolean(els.eligibleOnlyInput.checked)
+                : false;
 
     }
 
@@ -1425,243 +1054,144 @@
     function resetFilters() {
 
         const radioInputs =
-            document.querySelectorAll(
-                'input[type="radio"]'
-            );
+            document.querySelectorAll('input[type="radio"]');
 
+        radioInputs.forEach((input) => {
 
-        radioInputs.forEach(
-            (input) => {
-
-                input.checked =
-                    input.value ===
-                    (
-                        input.name ===
-                        "type"
-
-                            ? "all"
-
-                            : input.name ===
-                              "location"
-
-                                ? "all"
-
-                                : input.name ===
-                                  "amount"
-
-                                    ? "any"
-
-                                    : "any"
-                    );
-
+            if (input.name === "type") {
+                input.checked = input.value === "all";
+            } else if (input.name === "location") {
+                input.checked = input.value === "all";
+            } else if (input.name === "amount") {
+                input.checked = input.value === "any";
+            } else if (input.name === "deadline") {
+                input.checked = input.value === "any";
             }
-        );
 
+        });
 
         const checkboxes =
-            document.querySelectorAll(
-                'input[type="checkbox"]'
-            );
+            document.querySelectorAll('input[type="checkbox"]');
 
+        checkboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
 
-        checkboxes.forEach(
-            (checkbox) => {
+        state.searchTerm = "";
+        state.activeCategory = "all";
+        state.type = "all";
+        state.location = "all";
+        state.amount = "any";
+        state.deadline = "any";
+        state.fields = [];
+        state.eligibleOnly = false;
 
-                checkbox.checked =
-                    false;
+        if (els.searchInput) {
+            els.searchInput.value = "";
+        }
 
-            }
-        );
-
-
-        state.searchTerm =
-            "";
-
-        state.activeCategory =
-            "all";
-
-        state.type =
-            "all";
-
-        state.location =
-            "all";
-
-        state.amount =
-            "any";
-
-        state.deadline =
-            "any";
-
-        state.fields =
-            [];
-
-        state.eligibleOnly =
-            false;
-
-
-        els.searchInput.value =
-            "";
-
-
-        setActiveCategory(
-            "all"
-        );
-
-
+        setActiveCategory("all");
         renderScholarships();
-
         syncClearSearchButton();
 
     }
 
 
     /* ============================================================
-       MODAL
+       MODAL STATE
        ============================================================ */
 
-    let lastFocusedElement =
-        null;
+    let lastFocusedElement = null;
+    let selectedScholarshipId = null;
 
+
+    /* ============================================================
+       SCHOLARSHIP DETAILS MODAL
+       ============================================================ */
 
     function openModal(id) {
 
         const scholarship =
-            scholarships.find(
-                (item) =>
-                    item.id === id
-            );
+            scholarships.find((item) => item.id === id);
 
-
-        if (!scholarship) {
+        if (!scholarship || !els.modalOverlay || !els.modalBody) {
             return;
         }
 
-
-        lastFocusedElement =
-            document.activeElement;
-
+        lastFocusedElement = document.activeElement;
 
         const eligibilityText =
             scholarship.eligible
                 ? "Likely eligible"
                 : "Check requirements";
 
-
         els.modalBody.innerHTML = `
 
-            <h2
-                class="modal-title"
-                id="modal-title"
-            >
+            <h2 class="modal-title" id="modal-title">
                 ${escapeHtml(scholarship.title)}
             </h2>
-
 
             <p class="modal-provider">
                 ${escapeHtml(scholarship.provider)}
             </p>
 
-
             <div class="modal-stat-grid">
 
                 <div class="modal-stat">
-
-                    <span class="modal-stat-label">
-                        Amount
-                    </span>
-
+                    <span class="modal-stat-label">Amount</span>
                     <span class="modal-stat-value">
                         ${formatCurrency(scholarship.amount)}
                     </span>
-
                 </div>
 
-
                 <div class="modal-stat">
-
-                    <span class="modal-stat-label">
-                        Deadline
-                    </span>
-
+                    <span class="modal-stat-label">Deadline</span>
                     <span class="modal-stat-value">
                         ${deadlineLabel(scholarship)}
                     </span>
-
                 </div>
 
-
                 <div class="modal-stat">
-
-                    <span class="modal-stat-label">
-                        Course
-                    </span>
-
+                    <span class="modal-stat-label">Course</span>
                     <span class="modal-stat-value">
                         ${escapeHtml(scholarship.course)}
                     </span>
-
                 </div>
 
-
                 <div class="modal-stat">
-
-                    <span class="modal-stat-label">
-                        Field
-                    </span>
-
+                    <span class="modal-stat-label">Field</span>
                     <span class="modal-stat-value">
                         ${escapeHtml(scholarship.field)}
                     </span>
-
                 </div>
 
-
                 <div class="modal-stat">
-
-                    <span class="modal-stat-label">
-                        Location
-                    </span>
-
+                    <span class="modal-stat-label">Location</span>
                     <span class="modal-stat-value">
                         ${escapeHtml(scholarship.location)}
                     </span>
-
                 </div>
 
-
                 <div class="modal-stat">
-
-                    <span class="modal-stat-label">
-                        Eligibility
-                    </span>
-
+                    <span class="modal-stat-label">Eligibility</span>
                     <span class="modal-stat-value">
                         ${eligibilityText}
                     </span>
-
                 </div>
 
             </div>
 
-
             <p class="modal-description">
 
-                ${escapeHtml(
-                    scholarship.description
-                )}
+                ${escapeHtml(scholarship.description)}
 
                 <br><br>
 
-                <strong>
-                    Eligibility:
-                </strong>
+                <strong>Eligibility:</strong>
 
-                ${escapeHtml(
-                    scholarship.eligibility
-                )}
+                ${escapeHtml(scholarship.eligibility)}
 
             </p>
-
 
             <div class="modal-actions">
 
@@ -1672,7 +1202,6 @@
                 >
                     Close
                 </button>
-
 
                 <a
                     href="scholarship-details.html?id=${encodeURIComponent(scholarship.id)}"
@@ -1685,49 +1214,99 @@
 
         `;
 
+        els.modalOverlay.hidden = false;
 
-        els.modalOverlay.hidden =
-            false;
+        document.body.classList.add("no-scroll");
 
-
-        document.body.classList.add(
-            "no-scroll"
-        );
-
-
-        els.modalCloseBtn.focus();
+        if (els.modalCloseBtn) {
+            els.modalCloseBtn.focus();
+        }
 
     }
 
 
     /* ============================================================
-       CLOSE MODAL
+       DOCUMENT UPLOAD MODAL
+       ============================================================ */
+
+    function openDocumentUploadModal(id) {
+
+        const scholarship =
+            scholarships.find((item) => item.id === id);
+
+        if (
+            !scholarship ||
+            !els.documentUploadOverlay
+        ) {
+            return;
+        }
+
+        selectedScholarshipId = scholarship.id;
+
+        if (els.selectedScholarshipName) {
+            els.selectedScholarshipName.textContent =
+                scholarship.title;
+        }
+
+        if (els.documentUploadForm) {
+            els.documentUploadForm.reset();
+        }
+
+        if (els.documentUploadError) {
+            els.documentUploadError.textContent = "";
+            els.documentUploadError.hidden = true;
+        }
+
+        els.documentUploadOverlay.hidden = false;
+
+        document.body.classList.add("no-scroll");
+
+    }
+
+
+    function closeDocumentUploadModal() {
+
+        if (!els.documentUploadOverlay) {
+            return;
+        }
+
+        els.documentUploadOverlay.hidden = true;
+
+        document.body.classList.remove("no-scroll");
+
+        if (els.documentUploadForm) {
+            els.documentUploadForm.reset();
+        }
+
+        if (els.documentUploadError) {
+            els.documentUploadError.textContent = "";
+            els.documentUploadError.hidden = true;
+        }
+
+        selectedScholarshipId = null;
+
+    }
+
+
+    /* ============================================================
+       CLOSE DETAILS MODAL
        ============================================================ */
 
     function closeModal() {
 
-        els.modalOverlay.hidden =
-            true;
+        if (els.modalOverlay) {
+            els.modalOverlay.hidden = true;
+        }
 
+        if (els.modalBody) {
+            els.modalBody.innerHTML = "";
+        }
 
-        els.modalBody.innerHTML =
-            "";
+        document.body.classList.remove("no-scroll");
 
-
-        document.body.classList.remove(
-            "no-scroll"
-        );
-
-
-        if (
-            lastFocusedElement
-        ) {
-
+        if (lastFocusedElement) {
             lastFocusedElement.focus();
-
-            lastFocusedElement =
-                null;
-
+            lastFocusedElement = null;
         }
 
     }
@@ -1737,60 +1316,40 @@
        TOAST
        ============================================================ */
 
-    let toastTimer =
-        null;
+    let toastTimer = null;
 
+    function showToast(message) {
 
-    function showToast(
-        message
-    ) {
+        if (!els.toast) {
+            return;
+        }
 
-        els.toast.textContent =
-            message;
+        els.toast.textContent = message;
+        els.toast.hidden = false;
 
-
-        els.toast.hidden =
-            false;
-
-
-        requestAnimationFrame(
-            () => {
-
-                els.toast.classList.add(
-                    "is-visible"
-                );
-
+        requestAnimationFrame(() => {
+            if (els.toast) {
+                els.toast.classList.add("is-visible");
             }
-        );
+        });
 
+        clearTimeout(toastTimer);
 
-        clearTimeout(
-            toastTimer
-        );
+        toastTimer = setTimeout(() => {
 
+            if (els.toast) {
+                els.toast.classList.remove("is-visible");
+            }
 
-        toastTimer =
-            setTimeout(
-                () => {
+            setTimeout(() => {
 
-                    els.toast.classList.remove(
-                        "is-visible"
-                    );
+                if (els.toast) {
+                    els.toast.hidden = true;
+                }
 
+            }, 180);
 
-                    setTimeout(
-                        () => {
-
-                            els.toast.hidden =
-                                true;
-
-                        },
-                        180
-                    );
-
-                },
-                2400
-            );
+        }, 2400);
 
     }
 
@@ -1801,153 +1360,163 @@
 
     function initEvents() {
 
+        /* --------------------------------------------------------
+           DOCUMENT UPLOAD MODAL CLOSE
+        -------------------------------------------------------- */
+
+        if (els.documentUploadCloseBtn) {
+            els.documentUploadCloseBtn.addEventListener(
+                "click",
+                closeDocumentUploadModal
+            );
+        }
+
+        if (els.documentUploadCancelBtn) {
+            els.documentUploadCancelBtn.addEventListener(
+                "click",
+                closeDocumentUploadModal
+            );
+        }
+
+        if (els.documentUploadOverlay) {
+            els.documentUploadOverlay.addEventListener(
+                "click",
+                (event) => {
+
+                    if (
+                        event.target ===
+                        els.documentUploadOverlay
+                    ) {
+                        closeDocumentUploadModal();
+                    }
+
+                }
+            );
+        }
+
 
         /* --------------------------------------------------------
            SEARCH
         -------------------------------------------------------- */
 
-        let searchTimer =
-            null;
+        let searchTimer = null;
 
+        if (els.searchInput) {
+            els.searchInput.addEventListener(
+                "input",
+                (event) => {
 
-        els.searchInput.addEventListener(
-            "input",
-            (event) => {
+                    clearTimeout(searchTimer);
 
-                clearTimeout(
-                    searchTimer
-                );
+                    searchTimer = setTimeout(() => {
 
+                        state.searchTerm =
+                            event.target.value;
 
-                searchTimer =
-                    setTimeout(
-                        () => {
+                        renderScholarships();
+                        syncClearSearchButton();
 
-                            state.searchTerm =
-                                event.target.value;
+                    }, 150);
 
+                }
+            );
+        }
 
-                            renderScholarships();
+        if (els.clearSearchBtn) {
+            els.clearSearchBtn.addEventListener(
+                "click",
+                () => {
 
-                            syncClearSearchButton();
+                    state.searchTerm = "";
 
-                        },
-                        150
-                    );
+                    if (els.searchInput) {
+                        els.searchInput.value = "";
+                        els.searchInput.focus();
+                    }
 
-            }
-        );
+                    renderScholarships();
+                    syncClearSearchButton();
 
-
-        els.clearSearchBtn.addEventListener(
-            "click",
-            () => {
-
-                state.searchTerm =
-                    "";
-
-
-                els.searchInput.value =
-                    "";
-
-
-                els.searchInput.focus();
-
-
-                renderScholarships();
-
-                syncClearSearchButton();
-
-            }
-        );
+                }
+            );
+        }
 
 
         /* --------------------------------------------------------
            CATEGORY CHIPS
         -------------------------------------------------------- */
 
-        els.chipTrack.addEventListener(
-            "click",
-            (event) => {
+        if (els.chipTrack) {
+            els.chipTrack.addEventListener(
+                "click",
+                (event) => {
 
-                const chip =
-                    event.target.closest(
-                        ".scholarship-chip"
-                    );
+                    const chip =
+                        event.target.closest(".scholarship-chip");
 
+                    if (!chip) {
+                        return;
+                    }
 
-                if (!chip) {
-                    return;
+                    setActiveCategory(chip.dataset.category);
+                    renderScholarships();
+
                 }
-
-
-                setActiveCategory(
-                    chip.dataset.category
-                );
-
-
-                renderScholarships();
-
-            }
-        );
+            );
+        }
 
 
         /* --------------------------------------------------------
            FILTER BUTTON
         -------------------------------------------------------- */
 
-        els.applyFiltersBtn.addEventListener(
-            "click",
-            () => {
+        if (els.applyFiltersBtn) {
+            els.applyFiltersBtn.addEventListener(
+                "click",
+                () => {
 
-                readFilters();
+                    readFilters();
+                    renderScholarships();
 
-                renderScholarships();
-
-            }
-        );
+                }
+            );
+        }
 
 
         /* --------------------------------------------------------
-           RESET
+           RESET BUTTONS
         -------------------------------------------------------- */
 
-        els.resetFiltersBtn.addEventListener(
-            "click",
-            () => {
+        if (els.resetFiltersBtn) {
+            els.resetFiltersBtn.addEventListener(
+                "click",
+                resetFilters
+            );
+        }
 
-                resetFilters();
-
-            }
-        );
-
-
-        els.emptyClearBtn.addEventListener(
-            "click",
-            () => {
-
-                resetFilters();
-
-            }
-        );
+        if (els.emptyClearBtn) {
+            els.emptyClearBtn.addEventListener(
+                "click",
+                resetFilters
+            );
+        }
 
 
         /* --------------------------------------------------------
            SORT
         -------------------------------------------------------- */
 
-        els.sortSelect.addEventListener(
-            "change",
-            (event) => {
+        if (els.sortSelect) {
+            els.sortSelect.addEventListener(
+                "change",
+                (event) => {
 
-                state.sort =
-                    event.target.value;
+                    state.sort = event.target.value;
+                    renderScholarships();
 
-
-                renderScholarships();
-
-            }
-        );
+                }
+            );
+        }
 
 
         /* --------------------------------------------------------
@@ -1959,49 +1528,31 @@
             (event) => {
 
                 const actionButton =
-                    event.target.closest(
-                        "[data-action]"
-                    );
-
+                    event.target.closest("[data-action]");
 
                 if (!actionButton) {
                     return;
                 }
 
-
                 const id =
                     actionButton.dataset.id;
-
 
                 const action =
                     actionButton.dataset.action;
 
-
-                if (
-                    action ===
-                    "view"
-                ) {
-
+                if (action === "view") {
                     openModal(id);
-
+                    return;
                 }
 
+                if (action === "apply") {
 
-                if (
-                    action ===
-                    "apply"
-                ) {
-
-                    if (
-                        actionButton.disabled
-                    ) {
+                    if (actionButton.disabled) {
                         return;
                     }
 
-
-                    showToast(
-                        "Application flow will be connected soon."
-                    );
+                    openDocumentUploadModal(id);
+                    return;
 
                 }
 
@@ -2010,52 +1561,44 @@
 
 
         /* --------------------------------------------------------
-           MODAL CLOSE
+           DETAILS MODAL CLOSE
         -------------------------------------------------------- */
 
-        els.modalCloseBtn.addEventListener(
-            "click",
-            closeModal
-        );
+        if (els.modalCloseBtn) {
+            els.modalCloseBtn.addEventListener(
+                "click",
+                closeModal
+            );
+        }
 
+        if (els.modalOverlay) {
+            els.modalOverlay.addEventListener(
+                "click",
+                (event) => {
 
-        els.modalOverlay.addEventListener(
-            "click",
-            (event) => {
-
-                if (
-                    event.target ===
-                    els.modalOverlay
-                ) {
-
-                    closeModal();
-
-                }
-
-            }
-        );
-
-
-        els.modalBody.addEventListener(
-            "click",
-            (event) => {
-
-                const closeButton =
-                    event.target.closest(
-                        "[data-modal-close]"
-                    );
-
-
-                if (
-                    closeButton
-                ) {
-
-                    closeModal();
+                    if (event.target === els.modalOverlay) {
+                        closeModal();
+                    }
 
                 }
+            );
+        }
 
-            }
-        );
+        if (els.modalBody) {
+            els.modalBody.addEventListener(
+                "click",
+                (event) => {
+
+                    const closeButton =
+                        event.target.closest("[data-modal-close]");
+
+                    if (closeButton) {
+                        closeModal();
+                    }
+
+                }
+            );
+        }
 
 
         /* --------------------------------------------------------
@@ -2066,19 +1609,23 @@
             "keydown",
             (event) => {
 
+                if (event.key !== "Escape") {
+                    return;
+                }
+
                 if (
-                    event.key ===
-                    "Escape"
+                    els.documentUploadOverlay &&
+                    !els.documentUploadOverlay.hidden
                 ) {
+                    closeDocumentUploadModal();
+                    return;
+                }
 
-                    if (
-                        !els.modalOverlay.hidden
-                    ) {
-
-                        closeModal();
-
-                    }
-
+                if (
+                    els.modalOverlay &&
+                    !els.modalOverlay.hidden
+                ) {
+                    closeModal();
                 }
 
             }
@@ -2089,25 +1636,13 @@
            LOGOUT
         -------------------------------------------------------- */
 
-        if (
-            els.logoutLink
-        ) {
-
+        if (els.logoutLink) {
             els.logoutLink.addEventListener(
                 "click",
                 () => {
-
-                    /*
-                     * No fake authentication logic here.
-                     * Simply return to the root index page.
-                     */
-
-                    window.location.href =
-                        "../../index.html";
-
+                    window.location.href = "../../index.html";
                 }
             );
-
         }
 
     }
@@ -2119,14 +1654,9 @@
 
     function init() {
 
-        if (
-            !els.scholarshipGrid
-        ) {
-
+        if (!els.scholarshipGrid) {
             return;
-
         }
-
 
         initEvents();
 
@@ -2141,10 +1671,7 @@
        DOM READY
        ============================================================ */
 
-    if (
-        document.readyState ===
-        "loading"
-    ) {
+    if (document.readyState === "loading") {
 
         document.addEventListener(
             "DOMContentLoaded",

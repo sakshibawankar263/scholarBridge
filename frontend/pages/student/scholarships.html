@@ -955,8 +955,8 @@
         <button
             type="button"
             class="scholarship-modal-close"
-            id="modal-close-btn"
-            aria-label="Close scholarship details"
+            id="document-upload-close-btn"
+            aria-label="Close document upload popup"
         >
             <i class="fa-solid fa-xmark"></i>
         </button>
@@ -973,6 +973,193 @@
 </div>
 
 
+<!-- =============================================================
+     DOCUMENT UPLOAD MODAL
+     ============================================================= -->
+
+<div
+    class="scholarship-modal-overlay"
+    id="document-upload-overlay"
+    hidden
+>
+    <div
+        class="scholarship-modal document-upload-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="document-upload-title"
+    >
+
+
+        <div class="scholarship-modal-body">
+
+            <div class="document-upload-heading">
+
+                <span class="document-upload-icon">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                </span>
+
+                <div>
+                    <h2
+                        class="modal-title"
+                        id="document-upload-title"
+                    >
+                        Upload Required Documents
+                    </h2>
+
+                    <p class="modal-provider">
+                        Please upload the following documents to continue
+                        your scholarship application.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <p
+                class="document-upload-scholarship"
+                id="selected-scholarship-name"
+            >
+                Selected scholarship
+            </p>
+
+
+            <form
+                id="document-upload-form"
+                class="document-upload-form"
+            >
+
+                <!-- MARKSHEET -->
+
+                <div class="document-upload-field">
+
+                    <label
+                        for="marksheet"
+                        class="document-upload-label"
+                    >
+                        <span>
+                            <i class="fa-solid fa-file-lines"></i>
+                            Marksheet
+                        </span>
+
+                        <small>
+                            Required
+                        </small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="marksheet"
+                        name="marksheet"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <small class="document-upload-hint">
+                        PDF, JPG or PNG · Maximum 5 MB
+                    </small>
+
+                </div>
+
+
+                <!-- INCOME CERTIFICATE -->
+
+                <div class="document-upload-field">
+
+                    <label
+                        for="income-certificate"
+                        class="document-upload-label"
+                    >
+                        <span>
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            Income Certificate
+                        </span>
+
+                        <small>
+                            Required
+                        </small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="income-certificate"
+                        name="income_certificate"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <small class="document-upload-hint">
+                        PDF, JPG or PNG · Maximum 5 MB
+                    </small>
+
+                </div>
+
+
+                <!-- AADHAAR CARD -->
+
+                <div class="document-upload-field">
+
+                    <label
+                        for="aadhaar-card"
+                        class="document-upload-label"
+                    >
+                        <span>
+                            <i class="fa-solid fa-id-card"></i>
+                            Aadhaar Card
+                        </span>
+
+                        <small>
+                            Required
+                        </small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="aadhaar-card"
+                        name="aadhaar_card"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <small class="document-upload-hint">
+                        PDF, JPG or PNG · Maximum 5 MB
+                    </small>
+
+                </div>
+
+
+                <p
+                    class="document-upload-error"
+                    id="document-upload-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+
+                <div class="document-upload-actions">
+
+                    <button
+                        type="button"
+                        class="scholarship-btn scholarship-btn-secondary"
+                        id="document-upload-cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="scholarship-btn scholarship-btn-primary"
+                    >
+                        Continue Application
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
 
 <!-- =============================================================
      TOAST
