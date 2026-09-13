@@ -757,7 +757,7 @@
             <div class="container login-navbar-inner">
 
                 <a
-                    href="index.html"
+                    href="../index.html"
                     class="login-brand"
                 >
                     Scholar<span>Bridge</span>
@@ -765,7 +765,7 @@
 
 
                 <a
-                    href="../../frontend/index.html"
+                    href="../index.html"
                     class="home-link"
                 >
 
@@ -1222,268 +1222,440 @@
          JAVASCRIPT
     ========================================= -->
 
-    <script>
+   <script>
 
-        document.addEventListener(
-            "DOMContentLoaded",
-            function () {
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
 
+            /* -------------------------------
+               Get elements
+            -------------------------------- */
 
-                /* -------------------------------
-                   Get elements
-                -------------------------------- */
+            const roleInputs =
+                document.querySelectorAll(
+                    'input[name="role"]'
+                );
 
-                const roleInputs =
-                    document.querySelectorAll(
-                        'input[name="role"]'
-                    );
+            const loginButton =
+                document.getElementById(
+                    "loginButton"
+                );
 
-                const loginButtonText =
-                    document.getElementById(
-                        "loginButtonText"
-                    );
+            const loginButtonText =
+                document.getElementById(
+                    "loginButtonText"
+                );
 
-                const roleMessage =
-                    document.getElementById(
-                        "roleMessage"
-                    );
+            const roleMessage =
+                document.getElementById(
+                    "roleMessage"
+                );
 
-                const loginForm =
-                    document.getElementById(
-                        "loginForm"
-                    );
+            const loginForm =
+                document.getElementById(
+                    "loginForm"
+                );
 
-                const password =
-                    document.getElementById(
-                        "password"
-                    );
+            const emailInput =
+                document.getElementById(
+                    "email"
+                );
 
-                const passwordToggle =
-                    document.getElementById(
-                        "passwordToggle"
-                    );
+            const password =
+                document.getElementById(
+                    "password"
+                );
 
-                const passwordIcon =
-                    document.getElementById(
-                        "passwordIcon"
-                    );
+            const passwordToggle =
+                document.getElementById(
+                    "passwordToggle"
+                );
 
-                const forgotPassword =
-                    document.getElementById(
-                        "forgotPassword"
-                    );
+            const passwordIcon =
+                document.getElementById(
+                    "passwordIcon"
+                );
 
+            const forgotPassword =
+                document.getElementById(
+                    "forgotPassword"
+                );
 
-                /* -------------------------------
-                   Role information
-                -------------------------------- */
-
-                const roleDetails = {
-
-                    student: {
-
-                        button:
-                            "Login as Student",
-
-                        message:
-                            "Student login gives access to scholarships, applications and tracking."
-
-                    },
-
-                    verifier: {
-
-                        button:
-                            "Login as Verifier",
-
-                        message:
-                            "Verifier login gives access to document verification and application review."
-
-                    },
-
-                    admin: {
-
-                        button:
-                            "Login as Admin",
-
-                        message:
-                            "Admin login gives access to portal management and administration."
-
-                    }
-
-                };
-
-
-                /* -------------------------------
-                   Change selected role
-                -------------------------------- */
-
-                roleInputs.forEach(
-                    function (input) {
-
-                        input.addEventListener(
-                            "change",
-                            function () {
-
-                                const role =
-                                    this.value;
-
-                                loginButtonText.textContent =
-                                    roleDetails[role].button;
-
-                                roleMessage.textContent =
-                                    roleDetails[role].message;
-
-                            }
-                        );
-
-                    }
+            const rememberMe =
+                document.getElementById(
+                    "remember"
                 );
 
 
-                /* -------------------------------
-                   Show / hide password
-                -------------------------------- */
+            /* -------------------------------
+               Backend URL
+            -------------------------------- */
 
-                passwordToggle.addEventListener(
-                    "click",
-                    function () {
+            const API_BASE_URL =
+                "http://localhost:5000/api";
+
+
+            /* -------------------------------
+               Role information
+            -------------------------------- */
+
+            const roleDetails = {
+
+                student: {
+
+                    button:
+                        "Login as Student",
+
+                    message:
+                        "Student login gives access to scholarships, applications and tracking."
+
+                },
+
+                verifier: {
+
+                    button:
+                        "Login as Verifier",
+
+                    message:
+                        "Verifier login gives access to document verification and application review."
+
+                },
+
+                admin: {
+
+                    button:
+                        "Login as Admin",
+
+                    message:
+                        "Admin login gives access to portal management and administration."
+
+                }
+
+            };
+
+
+            /* -------------------------------
+               Change selected role
+            -------------------------------- */
+
+            roleInputs.forEach(
+                function (input) {
+
+                    input.addEventListener(
+                        "change",
+                        function () {
+
+                            const role =
+                                this.value;
+
+                            loginButtonText.textContent =
+                                roleDetails[role].button;
+
+                            roleMessage.textContent =
+                                roleDetails[role].message;
+
+                        }
+                    );
+
+                }
+            );
+
+
+            /* -------------------------------
+               Show / hide password
+            -------------------------------- */
+
+            passwordToggle.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        password.type ===
+                        "password"
+                    ) {
+
+                        password.type =
+                            "text";
+
+                        passwordIcon.className =
+                            "fa-solid fa-eye-slash";
+
+                        passwordToggle.setAttribute(
+                            "aria-label",
+                            "Hide password"
+                        );
+
+                    } else {
+
+                        password.type =
+                            "password";
+
+                        passwordIcon.className =
+                            "fa-solid fa-eye";
+
+                        passwordToggle.setAttribute(
+                            "aria-label",
+                            "Show password"
+                        );
+
+                    }
+
+                }
+            );
+
+
+            /* -------------------------------
+               Forgot password
+            -------------------------------- */
+
+            forgotPassword.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Password reset will be connected with the backend later."
+                    );
+
+                }
+            );
+
+
+            /* -------------------------------
+               Login form
+            -------------------------------- */
+
+            loginForm.addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const email =
+                        emailInput.value.trim();
+
+                    const passwordValue =
+                        password.value;
+
+                    const selectedRole =
+                        document.querySelector(
+                            'input[name="role"]:checked'
+                        ).value;
+
+
+                    /* Check email */
+
+                    if (!email) {
+
+                        alert(
+                            "Please enter your email address."
+                        );
+
+                        return;
+
+                    }
+
+
+                    /* Check password */
+
+                    if (!passwordValue) {
+
+                        alert(
+                            "Please enter your password."
+                        );
+
+                        return;
+
+                    }
+
+
+                    /* Disable button */
+
+                    loginButton.disabled = true;
+
+                    loginButtonText.textContent =
+                        "Logging in...";
+
+
+                    try {
+
+                        /* -------------------------
+                           Send login request
+                        -------------------------- */
+
+                        const response =
+                            await fetch(
+                                `${API_BASE_URL}/auth/login`,
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            email:
+                                                email,
+
+                                            password:
+                                                passwordValue
+                                        })
+                                }
+                            );
+
+
+                        const result =
+                            await response.json();
+
+
+                        /* -------------------------
+                           Check backend response
+                        -------------------------- */
 
                         if (
-                            password.type ===
-                            "password"
+                            !response.ok ||
+                            !result.success
                         ) {
 
-                            password.type =
-                                "text";
-
-                            passwordIcon.className =
-                                "fa-solid fa-eye-slash";
-
-                            passwordToggle.setAttribute(
-                                "aria-label",
-                                "Hide password"
-                            );
-
-                        } else {
-
-                            password.type =
-                                "password";
-
-                            passwordIcon.className =
-                                "fa-solid fa-eye";
-
-                            passwordToggle.setAttribute(
-                                "aria-label",
-                                "Show password"
+                            throw new Error(
+                                result.message ||
+                                "Login failed. Please try again."
                             );
 
                         }
 
-                    }
-                );
+
+                        /* -------------------------
+                           Get login information
+                        -------------------------- */
+
+                        const token =
+                            result.data.token;
+
+                        const user =
+                            result.data.user;
 
 
-                /* -------------------------------
-                   Forgot password
-                -------------------------------- */
+                        /* -------------------------
+                           Check selected role
+                        -------------------------- */
 
-                forgotPassword.addEventListener(
-                    "click",
-                    function (event) {
+                        if (
+                            user.role.toLowerCase() !==
+                            selectedRole
+                        ) {
 
-                        event.preventDefault();
+                            throw new Error(
+                                `This account belongs to ${user.role}. Please select ${user.role} and login again.`
+                            );
 
-                        alert(
-                            "Password reset will be connected with the backend later."
+                        }
+
+
+                        /* -------------------------
+                           Save login information
+                        -------------------------- */
+
+                        const storage =
+                            rememberMe.checked
+                                ? localStorage
+                                : sessionStorage;
+
+
+                        storage.setItem(
+                            "token",
+                            token
                         );
 
-                    }
-                );
-
-
-                /* -------------------------------
-                   Login form
-                -------------------------------- */
-
-                loginForm.addEventListener(
-                    "submit",
-                    function (event) {
-
-                        event.preventDefault();
-
-
-                        const email =
-                            document
-                                .getElementById("email")
-                                .value
-                                .trim();
-
-                        const passwordValue =
-                            password.value.trim();
-
-                        const selectedRole =
-                            document.querySelector(
-                                'input[name="role"]:checked'
-                            ).value;
-
-
-                        /* Check email */
-
-                        if (!email) {
-
-                            alert(
-                                "Please enter your email address."
-                            );
-
-                            return;
-
-                        }
-
-
-                        /* Check password */
-
-                        if (!passwordValue) {
-
-                            alert(
-                                "Please enter your password."
-                            );
-
-                            return;
-
-                        }
-
-
-                        /*
-                            Backend authentication
-                            will be connected here.
-
-                            Example flow:
-
-                            login.html
-                                  ↓
-                            Backend API
-                                  ↓
-                            Database
-                                  ↓
-                            Check role
-                                  ↓
-                            Dashboard
-                        */
-
-
-                        alert(
-                            "Login selected as " +
-                            selectedRole +
-                            ". Backend authentication will be connected next."
+                        storage.setItem(
+                            "user",
+                            JSON.stringify(user)
                         );
 
+
+                        /* -------------------------
+                           Redirect Student
+                        -------------------------- */
+
+                        if (
+                            user.role ===
+                            "Student"
+                        ) {
+
+                            window.location.href =
+                                "student/dashboard.html";
+
+                        }
+
+
+                        /* -------------------------
+                           Redirect Verifier
+                        -------------------------- */
+
+                        else if (
+                            user.role ===
+                            "Verifier"
+                        ) {
+
+                            window.location.href =
+                                "verifier/dashboard.html";
+
+                        }
+
+
+                        /* -------------------------
+                           Redirect Admin
+                        -------------------------- */
+
+                        else if (
+                            user.role ===
+                            "Admin"
+                        ) {
+
+                            window.location.href =
+                                "admin/dashboard.html";
+
+                        }
+
                     }
-                );
 
-            });
+                    catch (error) {
 
-    </script>
+                        console.error(
+                            "Login error:",
+                            error
+                        );
 
+                        alert(
+                            error.message
+                        );
+
+
+                        /* Enable button again */
+
+                        loginButton.disabled =
+                            false;
+
+
+                        loginButtonText.textContent =
+                            roleDetails[
+                                selectedRole
+                            ].button;
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+</script>
 
 </body>
 

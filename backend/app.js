@@ -5,8 +5,8 @@ require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRouts");
-const verifierRoutes = require("./routes/verifierRouts");
-const adminRoutes = require("./routes/adminRouts");
+const verifierRoutes = require("./routes/verifierRouts"); 
+const adminRoutes = require("./routes/adminRouts");      
 
 const app = express();
 
