@@ -384,11 +384,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
   editScholarshipForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (activeRowForEdit && editModalInput) {
-      const nameElement = activeRowForEdit.querySelector('td:nth-child(2) .font-bold');
-      if (nameElement) nameElement.textContent = editModalInput.value.trim();
+
+    if (!activeRowForEdit || !editModalInput) return;
+
+    const editBtn = activeRowForEdit.querySelector('.edit-btn');
+    const scholarshipId = editBtn?.dataset.id;
+    const newName = editModalInput.value.trim();
+
+    if (!scholarshipId || !newName) {
+      alert("Scholarship ID or name is missing.");
+      return;
     }
-    closeModalHelper(editModal);
+
+    fetch("http://localhost:5000/api/admin/scholarships")
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load scholarships");
+        return response.json();
+      })
+      .then(scholarships => {
+
+        const scholarship = scholarships.find(
+          item => String(item.scholarship_id) === String(scholarshipId)
+        );
+
+        if (!scholarship) {
+          throw new Error("Scholarship not found");
+        }
+
+        const formatDate = (value) => {
+          if (!value) return null;
+          return String(value).substring(0, 10);
+        };
+
+        return fetch(
+          `http://localhost:5000/api/admin/scholarships/${scholarshipId}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              category_id: scholarship.category_id,
+              scholarship_name: newName,
+              provider_name: scholarship.provider_name,
+              description: scholarship.description || "",
+              eligibility_criteria: scholarship.eligibility_criteria || "",
+              amount: scholarship.amount,
+              application_start_date: formatDate(scholarship.application_start_date),
+              application_end_date: formatDate(scholarship.application_end_date),
+              status: scholarship.status || "Open"
+            })
+          }
+        );
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Update request failed");
+        }
+
+        return response.json();
+      })
+      .then(data => {
+        alert(data.message || "Scholarship updated successfully");
+
+        closeModalHelper(editModal);
+
+        // Database se fresh data reload
+        if (typeof loadScholarships === "function") {
+          loadScholarships();
+        }
+      })
+      .catch(error => {
+        console.error("Edit error:", error);
+        alert("Failed to update scholarship.");
+      });
   });
 
   if (tableBody) {
@@ -400,19 +469,43 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetRow = e.target.closest('tr');
       if (!targetRow) return;
 
-      const scholarshipName = targetRow.querySelector('td:nth-child(2) .font-bold')?.textContent || 'Scholarship';
+      const scholarshipName =
+        targetRow.querySelector('td:nth-child(2) .font-semibold')?.textContent || 'Scholarship';
 
       if (deleteBtn) {
-        targetRow.classList.add('opacity-0', 'transition-opacity', 'duration-300');
-        setTimeout(() => {
-          targetRow.remove();
-          if (visibleCount) {
-            const currentCount = parseInt(visibleCount.textContent, 10) || 0;
-            visibleCount.textContent = Math.max(0, currentCount - 1);
-          }
-        }, 300);
-      }
+        const scholarshipId = deleteBtn.dataset.id;
 
+        if (!scholarshipId) {
+          alert("Scholarship ID not found.");
+          return;
+        }
+
+        const confirmed = confirm("Are you sure you want to delete this scholarship?");
+
+        if (!confirmed) {
+          return;
+        }
+
+        fetch(`http://localhost:5000/api/admin/scholarships/${scholarshipId}`, {
+          method: "DELETE"
+        })
+          .then(response => {
+            if (!response.ok) {
+              throw new Error("Delete request failed");
+            }
+
+            return response.json();
+          })
+          .then(data => {
+            alert(data.message || "Scholarship deleted successfully.");
+
+            loadScholarships();
+          })
+          .catch(error => {
+            console.error("Delete error:", error);
+            alert("Failed to delete scholarship.");
+          });
+      }
       if (viewBtn) {
         const id = targetRow.querySelector('td:nth-child(2) .font-mono')?.textContent || 'N/A';
         const org = targetRow.querySelector('td:nth-child(3)')?.textContent || 'N/A';
@@ -1537,3 +1630,61 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 
+// =====================================================
+// DASHBOARD DATABASE DATA
+// =====================================================
+
+async function loadDashboardData() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/scholarships"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load scholarship data");
+    }
+
+    const scholarships = await response.json();
+
+    // -----------------------------
+    // Active Scholarships Count
+    // -----------------------------
+    const activeScholarships = scholarships.filter(
+      scholarship => scholarship.status === "Open"
+    ).length;
+
+    const statCards = document.querySelectorAll(".stat-value");
+
+    // Dashboard ke second card mein active scholarships
+    if (statCards[1]) {
+      statCards[1].textContent = activeScholarships;
+    }
+
+    console.log("Dashboard scholarships:", scholarships);
+    console.log("Active scholarships:", activeScholarships);
+
+    // -----------------------------
+    // Category Distribution
+    // -----------------------------
+    const categoryCounts = {};
+
+    scholarships.forEach((scholarship) => {
+      const category = scholarship.category_name || "Other";
+
+      if (!categoryCounts[category]) {
+        categoryCounts[category] = 0;
+      }
+
+      categoryCounts[category]++;
+    });
+
+    console.log("Category counts:", categoryCounts);
+
+  } catch (error) {
+    console.error("Dashboard data error:", error);
+  }
+}
+
+
+// Page load hone ke baad dashboard data load karo
+document.addEventListener("DOMContentLoaded", loadDashboardData);
