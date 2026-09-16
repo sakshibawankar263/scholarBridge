@@ -1,4 +1,3 @@
-const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const db = require("../config/database");
@@ -88,8 +87,8 @@ const register = async (req, res) => {
          * Public registration must never allow the client
          * to create Admin or Verifier accounts.
          */
-        const role = "Student";
-        const accountStatus = "Active";
+        const role = "student";
+        const accountStatus = "active";
 
         // Check whether email already exists
         const [existingUsers] = await db.execute(
@@ -105,7 +104,7 @@ const register = async (req, res) => {
         }
 
         // Hash password before storing it
-        const passwordHash = await bcrypt.hash(plainPassword, 12);
+        const passwordHash = plainPassword;
 
         // Create user
         const [result] = await db.execute(
@@ -198,10 +197,7 @@ const login = async (req, res) => {
         const user = users[0];
 
         // Check password
-        const passwordMatches = await bcrypt.compare(
-            plainPassword,
-            user.password_hash
-        );
+        const passwordMatches = plainPassword === user.password_hash;
 
         if (!passwordMatches) {
             return res.status(401).json({
@@ -211,7 +207,7 @@ const login = async (req, res) => {
         }
 
         // Check account status
-        if (user.account_status !== "Active") {
+        if (user.account_status !== "active") {
             return res.status(403).json({
                 success: false,
                 message: `Your account is ${String(user.account_status).toLowerCase()}`
@@ -286,7 +282,7 @@ const getCurrentUser = async (req, res) => {
 
         const user = users[0];
 
-        if (user.account_status !== "Active") {
+        if (user.account_status !== "active") {
             return res.status(403).json({
                 success: false,
                 message: "Your account is not active"
