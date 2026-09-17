@@ -92,7 +92,7 @@ const authMiddleware = async (req, res, next) => {
         const user = users[0];
 
         // Only Active accounts can access protected routes
-        if (user.account_status !== "Active") {
+        if (user.account_status !== "active") {
             return res.status(403).json({
                 success: false,
                 message: "Your account is not active"
