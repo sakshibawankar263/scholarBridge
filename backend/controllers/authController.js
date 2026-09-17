@@ -195,6 +195,14 @@ const login = async (req, res) => {
         }
 
         const user = users[0];
+        console.log("LOGIN DEBUG:", {
+    email,
+    password,
+    dbEmail: user.email,
+    dbPassword: user.password_hash,
+    role: user.role,
+    accountStatus: user.account_status
+});
 
         // Check password
         const passwordMatches = plainPassword === user.password_hash;
