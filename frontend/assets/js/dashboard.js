@@ -600,47 +600,75 @@
 
 
   /* ================================================================
-     GREETING
-     ================================================================ */
+   GREETING
+   ================================================================ */
 
-  function setGreeting() {
+async function setGreeting() {
 
-    const heading =
-      $('#welcomeHeading');
+  const heading = $('#welcomeHeading');
 
+  if (!heading) {
+    console.error('welcomeHeading not found');
+    return;
+  }
 
-    if (!heading) {
-      return;
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    window.location.href = '../login.html';
+    return;
+  }
+
+  try {
+
+    const response = await fetch(
+      'http://localhost:5000/api/student/profile',
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    console.log('Student profile:', result);
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || 'Failed to fetch student profile'
+      );
     }
 
+    const student = result.data;
 
-    const hour =
-      new Date().getHours();
+    const hour = new Date().getHours();
 
-
-    let greeting =
-      'Good evening';
-
+    let greeting = 'Good evening';
 
     if (hour < 12) {
-
-      greeting =
-        'Good morning';
-
+      greeting = 'Good morning';
     } else if (hour < 17) {
-
-      greeting =
-        'Good afternoon';
-
+      greeting = 'Good afternoon';
     }
 
+    heading.textContent =
+      `${greeting}, ${student.full_name}!`;
+
+  } catch (error) {
+
+    console.error(
+      'Dashboard profile error:',
+      error
+    );
 
     heading.textContent =
-      `${greeting}, Mahi!`;
+      'Welcome, Student!';
 
   }
 
-
+}
   /* ================================================================
      KEYBOARD ACCESSIBILITY
      ================================================================ */
@@ -802,17 +830,85 @@
   /* ================================================================
      INITIALIZE
      ================================================================ */
+async function loadDashboardData() {
+  const token = localStorage.getItem("token");
 
-  function init() {
-
-    setGreeting();
-
-    restoreCurrentStage();
-
-    animateTracker();
-
+  if (!token) {
+    window.location.href = "../login.html";
+    return;
   }
 
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/student/dashboard",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Failed to load dashboard"
+      );
+    }
+
+    console.log("Dashboard data:", result);
+
+    const overview = result.data.overview;
+    const tracker = result.data.tracker;
+
+    // -----------------------------------------
+    // OVERVIEW CARDS
+    // -----------------------------------------
+
+    const totalApplications =
+      document.getElementById("totalApplications");
+
+    const pendingApplications =
+      document.getElementById("pendingApplications");
+
+    const approvedApplications =
+      document.getElementById("approvedApplications");
+
+    if (totalApplications) {
+      totalApplications.textContent =
+        overview.total_applications;
+    }
+
+    if (pendingApplications) {
+      pendingApplications.textContent =
+        overview.pending_applications;
+    }
+
+    if (approvedApplications) {
+      approvedApplications.textContent =
+        overview.approved_applications;
+    }
+
+    // -----------------------------------------
+    // SCHOLARSHIP TRACKER
+    // -----------------------------------------
+
+    updateScholarshipTracker(tracker);
+
+  } catch (error) {
+    console.error(
+      "Dashboard data error:",
+      error
+    );
+  }
+}
+ async function init() {
+  await setGreeting();
+  await loadDashboardData();
+  restoreCurrentStage();
+  animateTracker();
+}
 
   /*
    * common.js already initializes itself.
@@ -836,3 +932,93 @@
 
 
 })();
+
+function updateScholarshipTracker(tracker) {
+
+  if (!tracker) {
+    console.log("No scholarship application found.");
+    return;
+  }
+
+  console.log("Updating scholarship tracker:", tracker);
+
+  // -----------------------------------------
+  // Scholarship name
+  // -----------------------------------------
+
+  const scholarshipName =
+    document.querySelector(".tracker-subtitle");
+
+  if (scholarshipName) {
+    scholarshipName.textContent =
+      tracker.scholarship_name;
+  }
+
+
+  // -----------------------------------------
+  // Scholarship amount
+  // -----------------------------------------
+
+  const trackerMetaItems =
+    document.querySelectorAll(".tracker-meta-item strong");
+
+  if (trackerMetaItems.length > 0) {
+    trackerMetaItems[0].textContent =
+      `Up to ₹${Number(tracker.amount).toLocaleString("en-IN")}`;
+  }
+
+
+  // -----------------------------------------
+  // Application deadline
+  // -----------------------------------------
+
+  if (
+    trackerMetaItems.length > 1 &&
+    tracker.application_deadline
+  ) {
+
+    const date =
+      new Date(tracker.application_deadline);
+
+    trackerMetaItems[1].textContent =
+      date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+  }
+
+
+  // -----------------------------------------
+  // Application status
+  // -----------------------------------------
+
+  const trackerStatus =
+    document.getElementById("trackerStatus");
+
+  if (trackerStatus) {
+
+    const status =
+      tracker.status?.toLowerCase();
+
+    if (status === "pending") {
+      trackerStatus.textContent =
+        "Verification in progress";
+    }
+
+    else if (status === "approved") {
+      trackerStatus.textContent =
+        "Scholarship approved";
+    }
+
+    else if (status === "rejected") {
+      trackerStatus.textContent =
+        "Application rejected";
+    }
+
+    else {
+      trackerStatus.textContent =
+        tracker.status;
+    }
+  }
+}

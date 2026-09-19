@@ -13,274 +13,7 @@
        MOCK SCHOLARSHIP DATA
        ============================================================ */
 
-    const scholarships = [
-
-        {
-            id: "sch-001",
-            title: "National STEM Scholarship",
-            provider: "Ministry of Education",
-            description:
-                "A merit-based award for undergraduate students pursuing core science and engineering disciplines at recognized institutions.",
-            amount: 50000,
-            deadline: "2026-09-30",
-            type: "government",
-            category: "government",
-            field: "Engineering",
-            course: "B.Tech",
-            location: "India",
-            eligibility:
-                "Minimum 75% aggregate in Class XII, family income below ₹6,00,000 per annum.",
-            requiredPercentage: 75,
-            incomeLimit: 600000,
-            status: "open",
-            featured: true,
-            eligible: true
-        },
-
-        {
-            id: "sch-002",
-            title: "Women in Technology Grant",
-            provider: "TechForward Foundation",
-            description:
-                "Supports women undergraduates in computer science and technology fields with tuition assistance and mentorship access.",
-            amount: 40000,
-            deadline: "2026-09-05",
-            type: "private",
-            category: "women-stem",
-            field: "Technology",
-            course: "B.Sc Computer Science",
-            location: "India",
-            eligibility:
-                "Female students enrolled in a recognized technology program, minimum 70% aggregate.",
-            requiredPercentage: 70,
-            incomeLimit: null,
-            status: "open",
-            featured: false,
-            eligible: true
-        },
-
-        {
-            id: "sch-003",
-            title: "Maharashtra State Merit Award",
-            provider: "Directorate of Higher Education, Maharashtra",
-            description:
-                "State-funded award recognizing top-ranking students across engineering and science streams within Maharashtra.",
-            amount: 30000,
-            deadline: "2026-10-15",
-            type: "government",
-            category: "merit",
-            field: "Engineering",
-            course: "B.E.",
-            location: "Maharashtra",
-            eligibility:
-                "Domicile of Maharashtra, minimum 80% aggregate in Class XII.",
-            requiredPercentage: 80,
-            incomeLimit: null,
-            status: "open",
-            featured: false,
-            eligible: false
-        },
-
-        {
-            id: "sch-004",
-            title: "Ambedkar Post-Matric Scholarship",
-            provider: "Ministry of Social Justice and Empowerment",
-            description:
-                "Need-based financial assistance for students from economically weaker backgrounds pursuing post-matriculation studies.",
-            amount: 22000,
-            deadline: "2026-09-02",
-            type: "government",
-            category: "need",
-            field: "Other",
-            course: "Any Undergraduate",
-            location: "India",
-            eligibility:
-                "Family income below ₹2,50,000 per annum.",
-            requiredPercentage: null,
-            incomeLimit: 250000,
-            status: "open",
-            featured: false,
-            eligible: false
-        },
-
-        {
-            id: "sch-005",
-            title: "Tata Trusts Engineering Scholarship",
-            provider: "Tata Trusts",
-            description:
-                "Private scholarship for meritorious engineering students demonstrating strong academic performance and financial need.",
-            amount: 60000,
-            deadline: "2026-11-20",
-            type: "private",
-            category: "engineering",
-            field: "Engineering",
-            course: "B.Tech",
-            location: "India",
-            eligibility:
-                "Minimum 85% aggregate in Class XII, family income below ₹8,00,000 per annum.",
-            requiredPercentage: 85,
-            incomeLimit: 800000,
-            status: "open",
-            featured: false,
-            eligible: true
-        },
-
-        {
-            id: "sch-006",
-            title: "Reliance Foundation Undergraduate Scholarship",
-            provider: "Reliance Foundation",
-            description:
-                "Broad-based scholarship supporting undergraduates across science, management and technology disciplines nationwide.",
-            amount: 24000,
-            deadline: "2026-09-01",
-            type: "private",
-            category: "merit",
-            field: "Management",
-            course: "BBA",
-            location: "India",
-            eligibility:
-                "Minimum 60% aggregate in the qualifying examination.",
-            requiredPercentage: 60,
-            incomeLimit: 1500000,
-            status: "open",
-            featured: false,
-            eligible: true
-        },
-
-        {
-            id: "sch-007",
-            title: "Girl Child Education Fund",
-            provider: "Maharashtra Women's Welfare Board",
-            description:
-                "Supports the higher education of girl students from Maharashtra pursuing science and technology fields.",
-            amount: 18000,
-            deadline: "2026-08-31",
-            type: "government",
-            category: "women-stem",
-            field: "Science",
-            course: "B.Sc",
-            location: "Maharashtra",
-            eligibility:
-                "Female students domiciled in Maharashtra, family income below ₹3,00,000 per annum.",
-            requiredPercentage: null,
-            incomeLimit: 300000,
-            status: "open",
-            featured: false,
-            eligible: false
-        },
-
-        {
-            id: "sch-008",
-            title: "INSPIRE Science Scholarship",
-            provider: "Department of Science and Technology",
-            description:
-                "Awarded to top-performing science students to encourage research careers in natural and applied sciences.",
-            amount: 80000,
-            deadline: "2026-12-10",
-            type: "government",
-            category: "merit",
-            field: "Science",
-            course: "B.Sc",
-            location: "India",
-            eligibility:
-                "Top 1 percentile in Class XII board examinations, science stream.",
-            requiredPercentage: 95,
-            incomeLimit: null,
-            status: "open",
-            featured: false,
-            eligible: false
-        },
-
-        {
-            id: "sch-009",
-            title: "Infosys Technology Access Scholarship",
-            provider: "Infosys Foundation",
-            description:
-                "Supports students from underrepresented backgrounds pursuing degrees in computer science and information technology.",
-            amount: 45000,
-            deadline: "2026-07-15",
-            type: "private",
-            category: "technology",
-            field: "Technology",
-            course: "B.Tech IT",
-            location: "India",
-            eligibility:
-                "Minimum 65% aggregate, family income below ₹5,00,000 per annum.",
-            requiredPercentage: 65,
-            incomeLimit: 500000,
-            status: "closed",
-            featured: false,
-            eligible: false
-        },
-
-        {
-            id: "sch-010",
-            title: "Rural Talent Encouragement Scholarship",
-            provider: "National Rural Development Trust",
-            description:
-                "Need-based award for students from rural backgrounds showing academic promise across any field of study.",
-            amount: 15000,
-            deadline: "2026-09-25",
-            type: "need",
-            category: "need",
-            field: "Other",
-            course: "Any Undergraduate",
-            location: "Other",
-            eligibility:
-                "Applicant from a notified rural area, family income below ₹2,00,000 per annum.",
-            requiredPercentage: null,
-            incomeLimit: 200000,
-            status: "open",
-            featured: false,
-            eligible: false
-        },
-
-        {
-            id: "sch-011",
-            title: "HDFC Bank Parivartan Scholarship",
-            provider: "HDFC Bank",
-            description:
-                "Corporate social responsibility scholarship supporting meritorious students from low-income households nationwide.",
-            amount: 35000,
-            deadline: "2026-10-05",
-            type: "private",
-            category: "need",
-            field: "Management",
-            course: "B.Com",
-            location: "India",
-            eligibility:
-                "Minimum 70% aggregate, family income below ₹4,00,000 per annum.",
-            requiredPercentage: 70,
-            incomeLimit: 400000,
-            status: "open",
-            featured: false,
-            eligible: true
-        },
-
-        {
-            id: "sch-012",
-            title: "Vishwakarma Engineering Merit Award",
-            provider: "Vishwakarma Charitable Trust",
-            description:
-                "Merit scholarship recognizing outstanding engineering students with strong academic and extracurricular records.",
-            amount: 28000,
-            deadline: "2026-09-10",
-            type: "private",
-            category: "engineering",
-            field: "Engineering",
-            course: "B.E.",
-            location: "Maharashtra",
-            eligibility:
-                "Minimum 78% aggregate in Class XII.",
-            requiredPercentage: 78,
-            incomeLimit: null,
-            status: "open",
-            featured: false,
-            eligible: true
-        }
-
-    ];
-
+    let scholarships = [];
 
     /* ============================================================
        STATE
@@ -298,6 +31,103 @@
         eligibleOnly: false
     };
 
+    async function loadScholarships() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "../login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/student/scholarships",
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Failed to load scholarships"
+            );
+        }
+
+        console.log("Scholarships API:", result);
+
+        scholarships = result.data.map((scholarship) => ({
+            id: scholarship.scholarship_id,
+
+            title: scholarship.scholarship_name,
+
+            provider: scholarship.provider_name,
+
+            description: scholarship.description || "",
+
+            amount: Number(scholarship.amount || 0),
+
+            deadline: scholarship.application_end_date,
+
+            status: scholarship.status?.toLowerCase() || "open",
+
+            category:
+                scholarship.category_name?.toLowerCase() || "",
+
+            type:
+                scholarship.category_name?.toLowerCase().includes("government")
+                    ? "government"
+                    : scholarship.category_name?.toLowerCase().includes("need")
+                        ? "need"
+                        : "private",
+
+            course:
+                scholarship.eligible_course || "B.Tech",
+
+            field:
+                scholarship.eligible_course || "Engineering",
+
+            location: "Maharashtra",
+
+            eligible: true,
+
+            eligibility:
+                `Minimum percentage: ${
+                    scholarship.minimum_percentage ?? "Not specified"
+                }%. ` +
+                `Maximum family income: ₹${
+                    Number(
+                        scholarship.maximum_family_income || 0
+                    ).toLocaleString("en-IN")
+                }. ` +
+                `Category: ${
+                    scholarship.eligible_category || "Any"
+                }. ` +
+                `Gender: ${
+                    scholarship.eligible_gender || "Any"
+                }. ` +
+                `Age limit: ${
+                    scholarship.age_limit || "Not specified"
+                }`,
+
+            featured: false
+        }));
+
+        console.log("Mapped scholarships:", scholarships);
+
+        renderScholarships();
+
+    } catch (error) {
+        console.error(
+            "Scholarships loading error:",
+            error
+        );
+    }
+}
 
     /* ============================================================
        FIXED DEMO DATE
@@ -396,18 +226,21 @@
 
     function formatDate(dateString) {
 
-        const date = new Date(dateString + "T00:00:00");
+    const date = new Date(dateString);
 
-        return date.toLocaleDateString(
-            "en-IN",
-            {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }
-        );
-
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
     }
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    );
+}
 
 
     /* ============================================================
@@ -416,16 +249,19 @@
 
     function daysUntil(dateString) {
 
-        const date = new Date(dateString + "T00:00:00");
+    const date = new Date(dateString);
 
-        const difference =
-            date.getTime() - TODAY.getTime();
-
-        return Math.ceil(
-            difference / (1000 * 60 * 60 * 24)
-        );
-
+    if (Number.isNaN(date.getTime())) {
+        return 999999;
     }
+
+    const difference =
+        date.getTime() - TODAY.getTime();
+
+    return Math.ceil(
+        difference / (1000 * 60 * 60 * 24)
+    );
+}
 
 
     /* ============================================================
@@ -1660,7 +1496,7 @@
 
         initEvents();
 
-        renderScholarships();
+        loadScholarships();
 
         syncClearSearchButton();
 

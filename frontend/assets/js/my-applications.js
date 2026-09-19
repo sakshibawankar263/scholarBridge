@@ -15,141 +15,173 @@
         { key: "disbursement", label: "Disbursement" }
     ];
 
-    var applications = [
-        {
-            id: "SB-APP-00124",
-            scholarshipName: "National Merit Scholarship",
-            provider: "National Education Foundation",
-            submittedDate: "18 Aug 2026",
-            submittedTs: Date.parse("2026-08-18"),
-            status: "Under Verification",
-            currentStage: "verification",
-            progress: 60,
-            statusNote: "Verification in Progress. Your application is currently being reviewed.",
-            nextStep: "No action required at this stage.",
-            documents: { submitted: 3, verified: 3, required: 3 },
-            activity: [
-                { text: "Application submitted", date: "18 Aug 2026" },
-                { text: "Documents uploaded", date: "18 Aug 2026" },
-                { text: "Documents verified", date: "19 Aug 2026" },
-                { text: "Verification started", date: "22 Aug 2026" }
-            ]
-        },
-        {
-            id: "SB-APP-00118",
-            scholarshipName: "State Education Scholarship",
-            provider: "State Scholarship Department",
-            submittedDate: "12 Aug 2026",
-            submittedTs: Date.parse("2026-08-12"),
-            status: "Approved",
-            currentStage: "disbursement",
-            progress: 100,
-            statusNote: "Approved. Your scholarship has been sanctioned and is awaiting disbursement.",
-            nextStep: "Application approved. No action required.",
-            documents: { submitted: 4, verified: 4, required: 4 },
-            activity: [
-                { text: "Application submitted", date: "12 Aug 2026" },
-                { text: "Documents verified", date: "14 Aug 2026" },
-                { text: "Verification completed", date: "20 Aug 2026" },
-                { text: "Decision recorded: Approved", date: "26 Aug 2026" }
-            ]
-        },
-        {
-            id: "SB-APP-00109",
-            scholarshipName: "Future Leaders Scholarship",
-            provider: "Future Leaders Foundation",
-            submittedDate: "04 Aug 2026",
-            submittedTs: Date.parse("2026-08-04"),
-            status: "Pending",
-            currentStage: "documents",
-            progress: 35,
-            statusNote: "Document Review. Submitted documents are being checked for completeness.",
-            nextStep: "Review submitted documents and keep originals ready.",
-            documents: { submitted: 3, verified: 2, required: 3 },
-            activity: [
-                { text: "Application submitted", date: "04 Aug 2026" },
-                { text: "Documents uploaded", date: "05 Aug 2026" },
-                { text: "Document review started", date: "09 Aug 2026" }
-            ]
-        },
-        {
-            id: "SB-APP-00097",
-            scholarshipName: "Academic Excellence Scholarship",
-            provider: "Education Trust",
-            submittedDate: "27 Jul 2026",
-            submittedTs: Date.parse("2026-07-27"),
-            status: "Rejected",
-            currentStage: "decision",
-            progress: 80,
-            statusNote: "Decision recorded. The application did not meet the eligibility criteria.",
-            nextStep: "No action required. You may apply for other scholarships.",
-            documents: { submitted: 3, verified: 3, required: 3 },
-            activity: [
-                { text: "Application submitted", date: "27 Jul 2026" },
-                { text: "Documents verified", date: "30 Jul 2026" },
-                { text: "Verification completed", date: "06 Aug 2026" },
-                { text: "Decision recorded: Rejected", date: "11 Aug 2026" }
-            ]
-        },
-        {
-            id: "SB-APP-00085",
-            scholarshipName: "Rural Talent Support Scholarship",
-            provider: "District Education Board",
-            submittedDate: "19 Jul 2026",
-            submittedTs: Date.parse("2026-07-19"),
-            status: "Under Verification",
-            currentStage: "verification",
-            progress: 55,
-            statusNote: "Verification in Progress. Institutional confirmation is pending.",
-            nextStep: "Awaiting verification by your institution.",
-            documents: { submitted: 4, verified: 3, required: 4 },
-            activity: [
-                { text: "Application submitted", date: "19 Jul 2026" },
-                { text: "Documents uploaded", date: "20 Jul 2026" },
-                { text: "Application moved to verification", date: "25 Jul 2026" }
-            ]
-        },
-        {
-            id: "SB-APP-00072",
-            scholarshipName: "Women in STEM Scholarship",
-            provider: "Technology Education Trust",
-            submittedDate: "08 Jul 2026",
-            submittedTs: Date.parse("2026-07-08"),
-            status: "Approved",
-            currentStage: "disbursement",
-            progress: 100,
-            statusNote: "Approved. Disbursement is being processed by the provider.",
-            nextStep: "Application approved. No action required.",
-            documents: { submitted: 3, verified: 3, required: 3 },
-            activity: [
-                { text: "Application submitted", date: "08 Jul 2026" },
-                { text: "Documents verified", date: "11 Jul 2026" },
-                { text: "Decision recorded: Approved", date: "21 Jul 2026" }
-            ]
-        },
-        {
-            id: "SB-APP-00061",
-            scholarshipName: "Community Service Grant",
-            provider: "Civic Welfare Foundation",
-            submittedDate: "29 Jun 2026",
-            submittedTs: Date.parse("2026-06-29"),
-            status: "Pending",
-            currentStage: "started",
-            progress: 15,
-            statusNote: "Application received. Initial screening is scheduled.",
-            nextStep: "Complete pending document upload for faster screening.",
-            documents: { submitted: 2, verified: 0, required: 3 },
-            activity: [
-                { text: "Application submitted", date: "29 Jun 2026" },
-                { text: "Documents uploaded", date: "30 Jun 2026" }
-            ]
-        }
-    ];
-
+    var applications = [];
     var PAGE_SIZE = 5;
 
     var state = { search: "", status: "all", sort: "newest", page: 1 };
 
+    async function loadApplications() {
+    var token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "../login.html";
+        return;
+    }
+
+    try {
+        var response = await fetch(
+            "http://localhost:5000/api/student/applications",
+            {
+                method: "GET",
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        var result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Failed to load applications"
+            );
+        }
+
+        console.log("My Applications API:", result);
+
+        applications = result.data.map(function (item) {
+
+            var status = item.status || "Pending";
+
+            var currentStage = "started";
+            var progress = 15;
+
+            if (status === "Pending") {
+                currentStage = "verification";
+                progress = 50;
+            }
+
+            if (status === "Approved") {
+                currentStage = "disbursement";
+                progress = 100;
+            }
+
+            if (status === "Rejected") {
+                currentStage = "decision";
+                progress = 80;
+            }
+
+            return {
+                id: "APP-" + item.application_id,
+
+                scholarshipName:
+                    item.scholarship_name || "Scholarship",
+
+                provider:
+                    item.provider_name || "ScholarBridge",
+
+                submittedDate:
+                    formatDate(item.application_date),
+
+                submittedTs:
+                    new Date(item.application_date).getTime(),
+
+                status: status,
+
+                currentStage: currentStage,
+
+                progress: progress,
+
+                statusNote:
+                    getStatusNote(status),
+
+                nextStep:
+                    getNextStep(status),
+
+                documents: {
+                    submitted: 0,
+                    verified: 0,
+                    required: 0
+                },
+
+                activity: [
+                    {
+                        text: "Application submitted",
+                        date: formatDate(item.application_date)
+                    }
+                ]
+            };
+        });
+
+        state.page = 1;
+        render();
+
+    } catch (error) {
+
+        console.error(
+            "My Applications error:",
+            error
+        );
+
+        applications = [];
+        render();
+    }
+}
+
+function formatDate(dateValue) {
+
+    if (!dateValue) {
+        return "-";
+    }
+
+    var date = new Date(dateValue);
+
+    if (isNaN(date.getTime())) {
+        return "-";
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+
+function getStatusNote(status) {
+
+    if (status === "Approved") {
+        return "Your application has been approved.";
+    }
+
+    if (status === "Rejected") {
+        return "A decision has been recorded for your application.";
+    }
+
+    if (status === "Pending") {
+        return "Your application is currently under verification.";
+    }
+
+    return "Your application is being processed.";
+}
+
+
+function getNextStep(status) {
+
+    if (status === "Approved") {
+        return "Application approved. No action required.";
+    }
+
+    if (status === "Rejected") {
+        return "No action required.";
+    }
+
+    if (status === "Pending") {
+        return "Your application is currently being reviewed.";
+    }
+
+    return "Your application is being processed.";
+}
     /* ---------- DOM ---------- */
     var $ = function (id) { return document.getElementById(id); };
 
@@ -483,6 +515,6 @@
             .catch(function () { /* footer optional in static preview */ });
     }
 
-    render();
+    loadApplications();
     loadFooter();
 })();
