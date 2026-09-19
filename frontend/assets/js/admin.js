@@ -231,6 +231,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const deadline = document.getElementById('modalDeadline')?.value || '';
       const description = document.getElementById('modalDesc')?.value.trim() || '';
 
+      const minimumPercentage =
+  document.getElementById('minimumPercentage')?.value || null;
+
+const maximumFamilyIncome =
+  document.getElementById('maximumFamilyIncome')?.value || null;
+
+const eligibleCategory =
+  document.getElementById('eligibleCategory')?.value.trim() || null;
+
+const eligibleGender =
+  document.getElementById('eligibleGender')?.value || 'Any';
+
+const eligibleCourse =
+  document.getElementById('eligibleCourse')?.value.trim() || null;
+
+const ageLimit =
+  document.getElementById('ageLimit')?.value || null;
+
       try {
         // Category name se category_id find karna
         const categoryResponse = await fetch(
@@ -265,7 +283,6 @@ document.addEventListener('DOMContentLoaded', () => {
               scholarship_name: name,
               provider_name: org,
               description: description,
-              eligibility_criteria: "",
               amount: amount,
               application_start_date: new Date().toISOString().split("T")[0],
               application_end_date: deadline,
@@ -275,8 +292,34 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         if (!response.ok) {
-          throw new Error("Failed to create scholarship");
-        }
+  throw new Error("Failed to create scholarship");
+}
+
+const scholarshipData = await response.json();
+
+const scholarshipId = scholarshipData.scholarship_id;
+
+const eligibilityResponse = await fetch(
+  `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      minimum_percentage: minimumPercentage,
+      maximum_family_income: maximumFamilyIncome,
+      eligible_category: eligibleCategory,
+      eligible_gender: eligibleGender,
+      eligible_course: eligibleCourse,
+      age_limit: ageLimit
+    })
+  }
+);
+
+if (!eligibilityResponse.ok) {
+  throw new Error("Failed to save eligibility criteria");
+}
 
         alert("Scholarship added successfully!");
 
@@ -334,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (visibleCount) visibleCount.textContent = visibleRowsCount;
   }
 
-  if (searchInput) searchInput.addEventListener('input', filterTable);
+  if (searchInput) searchInput.addEventListener('input', renderUserTable);
   if (categoryFilter) categoryFilter.addEventListener('change', filterTable);
   if (statusFilter) statusFilter.addEventListener('change', filterTable);
 
@@ -382,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === editModal) closeModalHelper(editModal);
   });
 
-  editScholarshipForm?.addEventListener('submit', (e) => {
+editScholarshipForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     if (!activeRowForEdit || !editModalInput) return;
@@ -392,76 +435,190 @@ document.addEventListener('DOMContentLoaded', () => {
     const newName = editModalInput.value.trim();
 
     if (!scholarshipId || !newName) {
-      alert("Scholarship ID or name is missing.");
-      return;
+        alert("Scholarship ID or name is missing.");
+        return;
     }
 
-    fetch("http://localhost:5000/api/admin/scholarships")
-      .then(response => {
-        if (!response.ok) throw new Error("Could not load scholarships");
-        return response.json();
-      })
-      .then(scholarships => {
-
-        const scholarship = scholarships.find(
-          item => String(item.scholarship_id) === String(scholarshipId)
+    try {
+        // 1. Existing scholarship data load
+        const scholarshipResponse = await fetch(
+            "http://localhost:5000/api/admin/scholarships"
         );
 
+        if (!scholarshipResponse.ok) {
+            throw new Error("Could not load scholarships");
+        }
+
+        const scholarships = await scholarshipResponse.json();
+
+        const scholarship = scholarships.find(
+            item => String(item.scholarship_id) === String(scholarshipId)
+        );
+
+        console.log("EDIT SCHOLARSHIP DATA:", scholarship);
+
         if (!scholarship) {
-          throw new Error("Scholarship not found");
+            throw new Error("Scholarship not found");
         }
 
         const formatDate = (value) => {
-          if (!value) return null;
-          return String(value).substring(0, 10);
+            if (!value) return null;
+            return String(value).substring(0, 10);
         };
 
-        return fetch(
-          `http://localhost:5000/api/admin/scholarships/${scholarshipId}`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              category_id: scholarship.category_id,
-              scholarship_name: newName,
-              provider_name: scholarship.provider_name,
-              description: scholarship.description || "",
-              eligibility_criteria: scholarship.eligibility_criteria || "",
-              amount: scholarship.amount,
-              application_start_date: formatDate(scholarship.application_start_date),
-              application_end_date: formatDate(scholarship.application_end_date),
-              status: scholarship.status || "Open"
-            })
-          }
+        // 2. Scholarship update
+        const scholarshipUpdateResponse = await fetch(
+            `http://localhost:5000/api/admin/scholarships/${scholarshipId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    category_id: scholarship.category_id,
+                    scholarship_name: newName,
+                    provider_name: scholarship.provider_name,
+                    description: scholarship.description || "",
+                    amount: scholarship.amount,
+                    application_start_date:
+                        formatDate(scholarship.application_start_date),
+                    application_end_date:
+                        formatDate(scholarship.application_end_date),
+                    status: scholarship.status || "Open"
+                })
+            }
         );
-      })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("Update request failed");
+
+        if (!scholarshipUpdateResponse.ok) {
+            throw new Error("Scholarship update failed");
         }
 
-        return response.json();
-      })
-      .then(data => {
-        alert(data.message || "Scholarship updated successfully");
+        // 3. Existing eligibility record load
+        const eligibilityResponse = await fetch(
+            `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
+        );
+
+        if (!eligibilityResponse.ok) {
+            throw new Error("Failed to load eligibility criteria");
+        }
+
+        const eligibilityData = await eligibilityResponse.json();
+        const eligibility = eligibilityData[0];
+
+        // 4. Eligibility update
+        if (eligibility) {
+            const eligibilityUpdateResponse = await fetch(
+                `http://localhost:5000/api/admin/eligibility/${eligibility.eligibility_id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        minimum_percentage:
+                            document.getElementById('editMinimumPercentage')?.value || null,
+
+                        maximum_family_income:
+                            document.getElementById('editMaximumFamilyIncome')?.value || null,
+
+                        eligible_category:
+                            document.getElementById('editEligibleCategory')?.value.trim() || null,
+
+                        eligible_gender:
+                            document.getElementById('editEligibleGender')?.value || "Any",
+
+                        eligible_course:
+                            document.getElementById('editEligibleCourse')?.value.trim() || null,
+
+                        age_limit:
+                            document.getElementById('editAgeLimit')?.value || null
+                    })
+                }
+            );
+
+            if (!eligibilityUpdateResponse.ok) {
+                throw new Error("Eligibility update failed");
+            }
+        }
+
+        alert("Scholarship and eligibility updated successfully.");
 
         closeModalHelper(editModal);
 
-        // Database se fresh data reload
         if (typeof loadScholarships === "function") {
-          loadScholarships();
+            loadScholarships();
         }
-      })
-      .catch(error => {
+
+    } catch (error) {
         console.error("Edit error:", error);
-        alert("Failed to update scholarship.");
-      });
-  });
+        alert("Failed to update scholarship or eligibility.");
+    }
+});
+
+document.getElementById('deleteEligibilityBtn')?.addEventListener('click', async () => {
+
+    if (!activeRowForEdit) return;
+
+    const editBtn = activeRowForEdit.querySelector('.edit-btn');
+    const scholarshipId = editBtn?.dataset.id;
+
+    if (!scholarshipId) {
+        alert("Scholarship ID not found.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this eligibility criteria?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        // Existing eligibility record find karo
+        const response = await fetch(
+            `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load eligibility");
+        }
+
+        const eligibilityData = await response.json();
+        const eligibility = eligibilityData[0];
+
+        if (!eligibility) {
+            alert("No eligibility criteria found.");
+            return;
+        }
+
+        // Eligibility delete
+        const deleteResponse = await fetch(
+            `http://localhost:5000/api/admin/eligibility/${eligibility.eligibility_id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!deleteResponse.ok) {
+            throw new Error("Delete request failed");
+        }
+
+        const data = await deleteResponse.json();
+
+        alert(data.message || "Eligibility criteria deleted successfully.");
+
+        closeModalHelper(editModal);
+
+    } catch (error) {
+        console.error("Delete eligibility error:", error);
+        alert("Failed to delete eligibility criteria.");
+    }
+});
 
   if (tableBody) {
-    tableBody.addEventListener('click', (e) => {
+    tableBody.addEventListener('click', async (e) => {
       const editBtn = e.target.closest('.edit-btn');
       const viewBtn = e.target.closest('.view-btn');
       const deleteBtn = e.target.closest('.delete-btn');
@@ -507,12 +664,34 @@ document.addEventListener('DOMContentLoaded', () => {
           });
       }
       if (viewBtn) {
-        const id = targetRow.querySelector('td:nth-child(2) .font-mono')?.textContent || 'N/A';
+        const id = viewBtn.dataset.id;
         const org = targetRow.querySelector('td:nth-child(3)')?.textContent || 'N/A';
         const category = targetRow.querySelector('td:nth-child(4)')?.textContent.trim() || 'N/A';
         const amount = targetRow.querySelector('td:nth-child(5)')?.textContent || 'N/A';
         const seats = targetRow.querySelector('td:nth-child(6)')?.textContent || 'N/A';
         const deadline = targetRow.querySelector('td:nth-child(8) .font-bold')?.textContent || 'N/A';
+        const scholarshipResponse = await fetch(
+  "http://localhost:5000/api/admin/scholarships"
+);
+
+if (!scholarshipResponse.ok) {
+  throw new Error("Failed to load scholarship details");
+}
+
+const scholarships = await scholarshipResponse.json();
+
+const scholarship = scholarships.find(
+  item => String(item.scholarship_id) === String(id)
+);
+
+const description = scholarship?.description || 'N/A';
+        const eligibilityResponse = await fetch(
+  `http://localhost:5000/api/admin/scholarships/${id}/eligibility`
+);
+
+const eligibilityData = await eligibilityResponse.json();
+
+const eligibility = eligibilityData[0] || {};
 
         if (viewModalContent) {
           viewModalContent.innerHTML = `
@@ -538,34 +717,236 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="font-semibold text-slate-800">${seats} Seats • ${deadline}</span>
               </div>
             </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+  <p class="text-slate-400 font-medium text-[11px] mb-1">
+    Description
+  </p>
+
+  <p class="font-semibold text-slate-800 text-sm">
+    ${description}
+  </p>
+</div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+  <p class="text-slate-400 font-medium text-[11px] mb-2">
+    Eligibility Criteria
+  </p>
+
+  <div class="grid grid-cols-2 gap-2 text-sm">
+    <div>
+      <span class="text-slate-400">Minimum Percentage</span>
+      <p class="font-semibold text-slate-800">
+        ${eligibility.minimum_percentage ?? 'N/A'}%
+      </p>
+    </div>
+
+    <div>
+      <span class="text-slate-400">Maximum Family Income</span>
+      <p class="font-semibold text-slate-800">
+        ₹${eligibility.maximum_family_income ?? 'N/A'}
+      </p>
+    </div>
+
+    <div>
+      <span class="text-slate-400">Category</span>
+      <p class="font-semibold text-slate-800">
+        ${eligibility.eligible_category ?? 'N/A'}
+      </p>
+    </div>
+
+    <div>
+      <span class="text-slate-400">Gender</span>
+      <p class="font-semibold text-slate-800">
+        ${eligibility.eligible_gender ?? 'Any'}
+      </p>
+    </div>
+
+    <div>
+      <span class="text-slate-400">Course</span>
+      <p class="font-semibold text-slate-800">
+        ${eligibility.eligible_course ?? 'N/A'}
+      </p>
+    </div>
+
+    <div>
+      <span class="text-slate-400">Age Limit</span>
+      <p class="font-semibold text-slate-800">
+        ${eligibility.age_limit ?? 'N/A'}
+      </p>
+    </div>
+  </div>
+</div>
           `;
         }
         openModalHelper(viewModal);
       }
 
-      if (editBtn) {
-        activeRowForEdit = targetRow;
-        if (editModalInput) editModalInput.value = scholarshipName;
-        openModalHelper(editModal);
-      }
+    if (editBtn) {
+
+    activeRowForEdit = targetRow;
+
+    const scholarshipId = editBtn.dataset.id;
+
+    try {
+        // Scholarship data
+        const scholarshipResponse = await fetch(
+            "http://localhost:5000/api/admin/scholarships"
+        );
+
+        if (!scholarshipResponse.ok) {
+            throw new Error("Failed to load scholarship");
+        }
+
+        const scholarships = await scholarshipResponse.json();
+
+        const scholarship = scholarships.find(
+            item => String(item.scholarship_id) === String(scholarshipId)
+        );
+
+        if (!scholarship) {
+            throw new Error("Scholarship not found");
+        }
+
+        // Scholarship fields fill
+        document.getElementById('editModalInput').value =
+            scholarship.scholarship_name || '';
+
+        document.getElementById('editModalOrg').value =
+            scholarship.provider_name || '';
+
+        document.getElementById('editModalAmount').value =
+            scholarship.amount ?? '';
+
+        document.getElementById('editModalDeadline').value =
+            scholarship.application_end_date
+                ? String(scholarship.application_end_date).substring(0, 10)
+                : '';
+
+        document.getElementById('editModalDesc').value =
+            scholarship.description || '';
+
+        // Categories load
+        const categoryResponse = await fetch(
+            "http://localhost:5000/api/admin/categories"
+        );
+
+        if (!categoryResponse.ok) {
+            throw new Error("Failed to load categories");
+        }
+
+        const categories = await categoryResponse.json();
+
+        const categorySelect =
+            document.getElementById('editModalCategory');
+
+        if (categorySelect) {
+
+            categorySelect.innerHTML =
+                '<option value="">Select category</option>';
+
+            categories.forEach(category => {
+
+                const option = document.createElement('option');
+
+                option.value = category.category_id;
+                option.textContent = category.category_name;
+
+                if (
+                    String(category.category_id) ===
+                    String(scholarship.category_id)
+                ) {
+                    option.selected = true;
+                }
+
+                categorySelect.appendChild(option);
+            });
+        }
+
+        // Existing eligibility load
+        const eligibilityResponse = await fetch(
+            `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
+        );
+
+        if (!eligibilityResponse.ok) {
+            throw new Error("Failed to load eligibility criteria");
+        }
+
+        const eligibilityData = await eligibilityResponse.json();
+        const eligibility = eligibilityData[0] || {};
+
+        document.getElementById('editMinimumPercentage').value =
+            eligibility.minimum_percentage ?? '';
+
+        document.getElementById('editMaximumFamilyIncome').value =
+            eligibility.maximum_family_income ?? '';
+
+        document.getElementById('editEligibleCategory').value =
+            eligibility.eligible_category ?? '';
+
+        document.getElementById('editEligibleGender').value =
+            eligibility.eligible_gender ?? 'Any';
+
+        document.getElementById('editEligibleCourse').value =
+            eligibility.eligible_course ?? '';
+
+        document.getElementById('editAgeLimit').value =
+            eligibility.age_limit ?? '';
+
+    } catch (error) {
+
+        console.error("Load edit data error:", error);
+        alert("Failed to load scholarship details.");
+
+        return;
+    }
+
+    openModalHelper(editModal);
+}
     });
   }
 
   // -------------------------------------------------------------
   // 5. USER MANAGEMENT SYSTEM
   // -------------------------------------------------------------
-  let usersData = [
-    { id: 'USR001', name: 'Aisha Sharma', email: 'aisha.sharma@email.com', role: 'Student', status: 'Active', joined: '2026-06-01', applications: 3 },
-    { id: 'USR002', name: 'Priya Nair', email: 'priya.nair@email.com', role: 'Verifier', status: 'Active', joined: '2026-05-15', applications: 0 },
-    { id: 'USR003', name: 'Dr. Raj Mehta', email: 'raj.mehta@edu.gov.in', role: 'Admin', status: 'Active', joined: '2026-01-10', applications: 0 },
-    { id: 'USR004', name: 'Rahul Kumar', email: 'rahul.k@email.com', role: 'Student', status: 'Active', joined: '2026-06-12', applications: 2 },
-    { id: 'USR005', name: 'Anjali Patel', email: 'anjali.patel@email.com', role: 'Student', status: 'Active', joined: '2026-06-20', applications: 1 },
-    { id: 'USR006', name: 'Kavita Singh', email: 'kavita.singh@verify.gov.in', role: 'Verifier', status: 'Active', joined: '2026-04-20', applications: 0 },
-    { id: 'USR007', name: 'Mohammed Arif', email: 'arif.m@email.com', role: 'Student', status: 'Inactive', joined: '2026-07-01', applications: 1 },
-    { id: 'USR008', name: 'Siddharth Rao', email: 'siddharth@email.com', role: 'Student', status: 'Suspended', joined: '2026-03-05', applications: 0 },
-    { id: 'USR009', name: 'Neha Gupta', email: 'neha.g@verify.gov.in', role: 'Verifier', status: 'Active', joined: '2026-05-30', applications: 4 },
-    { id: 'USR010', name: 'Vikas Sharma', email: 'vikas.s@email.com', role: 'Student', status: 'Active', joined: '2026-06-14', applications: 2 }
-  ];
+let usersData = [];
+
+// =====================================================
+// USER MANAGEMENT - LOAD USERS FROM DATABASE
+// =====================================================
+
+async function loadUsersFromDatabase() {
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/admin/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch users");
+        }
+
+        const users = await response.json();
+
+        console.log("Users from database:", users);
+
+        usersData = users.map(user => ({
+            id: user.user_id,
+            name: user.full_name,
+            email: user.email,
+            role: user.role,
+            status: user.account_status,
+            joined: user.created_at,
+            applications: user.application_count
+        }));
+
+        renderUserTable();
+
+    } catch (error) {
+        console.error("Load users error:", error);
+    }
+}
+
+loadUsersFromDatabase();
 
   let currentRoleFilter = 'All';
   let targetUserId = null;
@@ -585,21 +966,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const userEditModal = document.getElementById('userEditModal');
   const suspendModal = document.getElementById('suspendUserModal');
 
-  function renderUserTable() {
+ function renderUserTable () {
     if (!userTableBody) return;
 
     let filtered = [...usersData];
 
     if (currentRoleFilter !== 'All') {
-      filtered = filtered.filter(u => u.role === currentRoleFilter);
+     filtered = filtered.filter(
+    u => u.role.toLowerCase() === currentRoleFilter.toLowerCase()
+);
     }
-    if (userStatusFilter && userStatusFilter.value !== 'All') {
-      filtered = filtered.filter(u => u.status === userStatusFilter.value);
-    }
-    if (searchInput && searchInput.value.trim() !== '') {
-      const q = searchInput.value.toLowerCase().trim();
-      filtered = filtered.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
-    }
+   if (userStatusFilter && userStatusFilter.value !== 'All') {
+    filtered = filtered.filter(
+        u => u.status.toLowerCase() === userStatusFilter.value.toLowerCase()
+    );
+}
+   if (searchInput && searchInput.value.trim() !== '') {
+
+    const q = searchInput.value.toLowerCase().trim();
+
+    filtered = filtered.filter(u =>
+        (u.name || '').toLowerCase().includes(q) ||
+        (u.email || '').toLowerCase().includes(q)
+    );
+
+}
 
     if (sortSelect) {
       const sortValue = sortSelect.value;
@@ -628,13 +1019,18 @@ document.addEventListener('DOMContentLoaded', () => {
     filtered.forEach(user => {
       const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
 
-      const roleBadgeStyles = {
-        Student: 'bg-blue-50 text-blue-600',
-        Verifier: 'bg-emerald-50 text-emerald-600',
-        Admin: 'bg-purple-50 text-purple-600'
-      };
+     const roleBadgeStyles = {
+    student: 'bg-blue-50 text-blue-600',
+    verifier: 'bg-emerald-50 text-emerald-600',
+    admin: 'bg-purple-50 text-purple-600'
+};
 
-      const isSuspendedOrInactive = user.status === 'Suspended' || user.status === 'Inactive';
+const roleKey = user.role.toLowerCase();
+
+     const statusKey = user.status.toLowerCase();
+
+const isSuspendedOrInactive =
+    statusKey === 'suspended' || statusKey === 'inactive';
       const actionBtnClass = isSuspendedOrInactive
         ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
         : 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700';
@@ -657,7 +1053,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </td>
         <td class="py-3.5 px-4 font-medium text-slate-600">${user.email}</td>
         <td class="py-3.5 px-4">
-          <span class="${roleBadgeStyles[user.role] || 'bg-slate-50 text-slate-600'} text-[11px] font-bold px-2.5 py-1 rounded-lg">${user.role}</span>
+          <span class="${roleBadgeStyles[roleKey] || 'bg-slate-50 text-slate-600'} text-[11px] font-bold px-2.5 py-1 rounded-lg">${user.role}</span>
         </td>
         <td class="py-3.5 px-4">
           <span class="inline-flex items-center gap-1.5 ${isSuspendedOrInactive ? 'text-rose-500' : 'text-emerald-600'} font-bold text-[11px]">
@@ -687,9 +1083,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const countAdmin = document.getElementById('count-admin');
 
     if (countAll) countAll.textContent = usersData.length;
-    if (countStudent) countStudent.textContent = usersData.filter(u => u.role === 'Student').length;
-    if (countVerifier) countVerifier.textContent = usersData.filter(u => u.role === 'Verifier').length;
-    if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role === 'Admin').length;
+   if (countStudent) countStudent.textContent = usersData.filter(u => u.role.toLowerCase() === 'student').length;
+if (countVerifier) countVerifier.textContent = usersData.filter(u => u.role.toLowerCase() === 'verifier').length;
+if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCase() === 'admin').length;
   }
 
   roleTabs.forEach(tab => {
@@ -718,19 +1114,23 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (userTableBody) {
-    userTableBody.addEventListener('click', (e) => {
+    userTableBody.addEventListener('click', async (e) => {
+        console.log("TABLE CLICK:", e.target);
       const viewBtn = e.target.closest('.btn-view');
       const editBtn = e.target.closest('.btn-edit');
       const suspendBtn = e.target.closest('.btn-suspend');
 
       if (viewBtn) handleUserView(viewBtn.dataset.id);
-      if (editBtn) handleUserEdit(editBtn.dataset.id);
+      if (editBtn) {
+    handleUserEdit(editBtn.dataset.id);
+}
       if (suspendBtn) handleUserSuspendModal(suspendBtn.dataset.id);
     });
   }
 
   function handleUserView(id) {
-    const user = usersData.find(u => u.id === id);
+   const user = usersData.find(u => String(u.id) === String(id));
+   console.log("FOUND USER:", user);
     if (!user) return;
 
     const content = document.getElementById('userViewContent');
@@ -751,51 +1151,119 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleUserEdit(id) {
-    const user = usersData.find(u => u.id === id);
+   const user = usersData.find(u => String(u.id) === String(id));
     if (!user) return;
 
     document.getElementById('editUserId').value = user.id;
     document.getElementById('editUserName').value = user.name;
     document.getElementById('editUserEmail').value = user.email;
-    document.getElementById('editUserRole').value = user.role;
+ document.getElementById('editUserRole').value =
+    user.role.charAt(0).toUpperCase() + user.role.slice(1);
 
     userEditModal?.classList.remove('hidden');
   }
 
-  document.getElementById('userEditForm')?.addEventListener('submit', (e) => {
+ document.getElementById('userEditForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const id = document.getElementById('editUserId').value;
-    const user = usersData.find(u => u.id === id);
 
-    if (user) {
-      user.name = document.getElementById('editUserName').value.trim();
-      user.email = document.getElementById('editUserEmail').value.trim();
-      user.role = document.getElementById('editUserRole').value;
-      renderUserTable();
+    const id = document.getElementById('editUserId').value;
+
+    const fullName = document.getElementById('editUserName').value.trim();
+    const email = document.getElementById('editUserEmail').value.trim();
+    const role = document.getElementById('editUserRole').value;
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/admin/users/${id}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    full_name: fullName,
+                    email: email,
+                    role: role
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to update user");
+        }
+
+        console.log("User updated:", data);
+
+        userEditModal?.classList.add('hidden');
+
+        await loadUsersFromDatabase();
+
+    } catch (error) {
+        console.error("Update user error:", error);
+        alert("Failed to update user");
     }
-    userEditModal?.classList.add('hidden');
-  });
+});
 
   function handleUserSuspendModal(id) {
     targetUserId = id;
-    const user = usersData.find(u => u.id === id);
+    const user = usersData.find(u => String(u.id) === String(id));
     if (!user) return;
 
-    const actionText = user.status === 'Active' ? 'suspend' : 'activate';
+   const actionText = user.status.toLowerCase() === 'active'
+    ? 'suspend'
+    : 'activate';
     document.getElementById('suspendModalTitle').textContent = `${actionText.toUpperCase()} User`;
     document.getElementById('suspendModalBody').textContent = `Are you sure you want to ${actionText} ${user.name}?`;
 
     suspendModal?.classList.remove('hidden');
   }
 
-  document.getElementById('confirmSuspendBtn')?.addEventListener('click', () => {
-    const user = usersData.find(u => u.id === targetUserId);
-    if (user) {
-      user.status = user.status === 'Active' ? 'Suspended' : 'Active';
-      renderUserTable();
+  document.getElementById('confirmSuspendBtn')?.addEventListener('click', async () => {
+
+    const user = usersData.find(
+        u => String(u.id) === String(targetUserId)
+    );
+
+    if (!user) return;
+
+   const newStatus = user.status.toLowerCase() === 'active'
+    ? 'Suspended'
+    : 'Active';
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/admin/users/${targetUserId}/status`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    account_status: newStatus.toLowerCase()
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to update user status");
+        }
+
+        user.status = newStatus;
+
+        renderUserTable();
+
+        suspendModal?.classList.add('hidden');
+
+        console.log("User status updated:", data);
+
+    } catch (error) {
+        console.error("Update user status error:", error);
     }
-    suspendModal?.classList.add('hidden');
-  });
+});
 
   // Invite Modal Actions
   const openInviteModal = () => inviteModal?.classList.remove('hidden');
@@ -815,28 +1283,62 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (inviteForm) {
-    inviteForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    inviteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-      const name = document.getElementById('inviteName').value.trim();
-      const email = document.getElementById('inviteEmail').value.trim();
-      const role = document.getElementById('inviteRole').value;
+        const name = document.getElementById('inviteName').value.trim();
+        const email = document.getElementById('inviteEmail').value.trim();
+        const role = document.getElementById('inviteRole').value;
 
-      const newUser = {
-        id: `USR0${Math.floor(10 + Math.random() * 90)}`,
-        name: name,
-        email: email,
-        role: role,
-        status: 'Active',
-        joined: new Date().toISOString().split('T')[0],
-        applications: 0
-      };
+        if (!name || !email || !role) {
+            alert('Please fill all fields.');
+            return;
+        }
 
-      usersData.unshift(newUser);
-      renderUserTable();
-      closeInviteModal();
+        // Temporary password for the invited account
+        const password = prompt('Set a temporary password for this user:');
+
+        if (!password) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                'http://localhost:5000/api/admin/users/invite',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        full_name: name,
+                        email: email,
+                        password: password,
+                        role: role.toLowerCase()
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Failed to invite user');
+            }
+
+            alert('User invited successfully.');
+
+            inviteForm.reset();
+            closeInviteModal();
+
+            // Reload users from database
+            await loadUsers();
+
+        } catch (error) {
+            console.error('Invite user error:', error);
+            alert(error.message || 'Failed to invite user.');
+        }
     });
-  }
+}
 
   ['closeUserViewModal', 'closeUserViewModalBtn'].forEach(id => {
     document.getElementById(id)?.addEventListener('click', () => userViewModal?.classList.add('hidden'));
@@ -1688,3 +2190,108 @@ async function loadDashboardData() {
 
 // Page load hone ke baad dashboard data load karo
 document.addEventListener("DOMContentLoaded", loadDashboardData);
+
+// =====================================================
+// ADMIN PROFILE - LOAD FROM DATABASE
+// =====================================================
+
+async function loadAdminProfile() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/profile/3"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load admin profile");
+    }
+
+    const admin = await response.json();
+
+    console.log("Admin Profile:", admin);
+
+    // Find Settings form
+    const settingsForm = document.getElementById("settingsForm");
+
+    if (!settingsForm) return;
+
+    // Fill profile fields
+    const fullNameInput = settingsForm.querySelector(
+      '[name="fullName"]'
+    );
+
+    const emailInput = settingsForm.querySelector(
+      '[name="email"]'
+    );
+
+    if (fullNameInput) {
+      fullNameInput.value = admin.full_name || "";
+    }
+
+    if (emailInput) {
+      emailInput.value = admin.email || "";
+    }
+
+  } catch (error) {
+    console.error("Admin profile error:", error);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadAdminProfile);
+
+// =====================================================
+// ADMIN PROFILE - UPDATE DATABASE
+// =====================================================
+
+const settingsForm = document.getElementById("settingsForm");
+
+if (settingsForm) {
+  settingsForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const fullNameInput = settingsForm.querySelector(
+      '[name="fullName"]'
+    );
+
+    const emailInput = settingsForm.querySelector(
+      '[name="email"]'
+    );
+
+    const settingsStatus = document.getElementById("settingsStatus");
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/admin/profile/3",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            full_name: fullNameInput?.value.trim() || "",
+            email: emailInput?.value.trim() || ""
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to update profile");
+      }
+
+      console.log("Profile updated:", data);
+
+      if (settingsStatus) {
+        settingsStatus.textContent = "Profile updated successfully";
+      }
+
+    } catch (error) {
+      console.error("Profile update error:", error);
+
+      if (settingsStatus) {
+        settingsStatus.textContent = "Failed to update profile";
+      }
+    }
+  });
+}
+
