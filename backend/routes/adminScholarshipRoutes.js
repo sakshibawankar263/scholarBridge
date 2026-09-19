@@ -16,7 +16,7 @@ const {
     getEligibilityCriteria,
     addEligibilityCriteria,
     updateEligibilityCriteria,
-    deleteEligibilityCriteria
+    deleteEligibilityCriteria,
 } = require("../controllers/scholarshipAdminController");
 
 
