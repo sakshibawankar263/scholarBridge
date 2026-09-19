@@ -470,78 +470,6 @@
   }
 
 
-  /* ================================================================
-     STEP CLICK INTERACTION
-     ================================================================ */
-
-  steps.forEach((step) => {
-
-    step.addEventListener(
-      'click',
-      function () {
-
-        const stepIndex =
-          Number(
-            this.dataset.step
-          );
-
-
-        if (
-          Number.isNaN(stepIndex)
-        ) {
-          return;
-        }
-
-
-        /*
-         * We allow users to preview every stage,
-         * but the real dashboard remains centered
-         * on the current application stage.
-         */
-
-        renderTracker(
-          stepIndex
-        );
-
-
-        /*
-         * Scroll the current stage into view on mobile.
-         */
-
-        if (
-          window.innerWidth <= 767
-        ) {
-
-          this.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest',
-            inline: 'center'
-          });
-
-        }
-
-      }
-    );
-
-  });
-
-
-  /* ================================================================
-     RESTORE CURRENT STAGE
-     ================================================================ */
-
-  function restoreCurrentStage() {
-
-    /*
-     * The dashboard starts on the actual current stage.
-     */
-
-    renderTracker(
-      currentStep
-    );
-
-  }
-
 
   /* ================================================================
      SEARCH
@@ -669,73 +597,6 @@ async function setGreeting() {
   }
 
 }
-  /* ================================================================
-     KEYBOARD ACCESSIBILITY
-     ================================================================ */
-
-  steps.forEach((step) => {
-
-    step.addEventListener(
-      'keydown',
-      function (event) {
-
-        const currentIndex =
-          Number(
-            this.dataset.step
-          );
-
-
-        if (
-          event.key === 'ArrowRight'
-        ) {
-
-          event.preventDefault();
-
-
-          const nextIndex =
-            Math.min(
-              currentIndex + 1,
-              steps.length - 1
-            );
-
-
-          steps[nextIndex].focus();
-
-
-          renderTracker(
-            nextIndex
-          );
-
-        }
-
-
-        if (
-          event.key === 'ArrowLeft'
-        ) {
-
-          event.preventDefault();
-
-
-          const previousIndex =
-            Math.max(
-              currentIndex - 1,
-              0
-            );
-
-
-          steps[previousIndex].focus();
-
-
-          renderTracker(
-            previousIndex
-          );
-
-        }
-
-      }
-    );
-
-  });
 
 
   /* ================================================================
@@ -894,7 +755,12 @@ async function loadDashboardData() {
     // SCHOLARSHIP TRACKER
     // -----------------------------------------
 
-    updateScholarshipTracker(tracker);
+    const trackerStep =
+  updateScholarshipTracker(tracker);
+
+if (trackerStep !== null) {
+  renderTracker(trackerStep);
+}
 
   } catch (error) {
     console.error(
@@ -906,7 +772,6 @@ async function loadDashboardData() {
  async function init() {
   await setGreeting();
   await loadDashboardData();
-  restoreCurrentStage();
   animateTracker();
 }
 
@@ -937,7 +802,7 @@ function updateScholarshipTracker(tracker) {
 
   if (!tracker) {
     console.log("No scholarship application found.");
-    return;
+    return null;
   }
 
   console.log("Updating scholarship tracker:", tracker);
@@ -960,11 +825,17 @@ function updateScholarshipTracker(tracker) {
   // -----------------------------------------
 
   const trackerMetaItems =
-    document.querySelectorAll(".tracker-meta-item strong");
+    document.querySelectorAll(
+      ".tracker-meta-item strong"
+    );
 
   if (trackerMetaItems.length > 0) {
+
     trackerMetaItems[0].textContent =
-      `Up to ₹${Number(tracker.amount).toLocaleString("en-IN")}`;
+      `Up to ₹${Number(
+        tracker.amount
+      ).toLocaleString("en-IN")}`;
+
   }
 
 
@@ -978,47 +849,173 @@ function updateScholarshipTracker(tracker) {
   ) {
 
     const date =
-      new Date(tracker.application_deadline);
+      new Date(
+        tracker.application_deadline
+      );
 
     trackerMetaItems[1].textContent =
-      date.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-      });
+      date.toLocaleDateString(
+        "en-IN",
+        {
+          day: "2-digit",
+          month: "long",
+          year: "numeric"
+        }
+      );
+
   }
 
 
   // -----------------------------------------
-  // Application status
+  // APPLICATION STATUS
+  // -----------------------------------------
+
+  const status =
+    String(
+      tracker.status || ""
+    ).trim().toLowerCase();
+
+
+  console.log(
+    "Current application status:",
+    status
+  );
+
+
+  /*
+   * Database status → Dashboard tracker step
+   *
+   * 0 = Profile Ready
+   * 1 = Eligibility
+   * 2 = Application
+   * 3 = Document Verification
+   * 4 = Scholarship Approval
+   * 5 = Disbursement
+   */
+
+  let stepIndex = 3;
+
+
+  if (status === "pending") {
+
+    /*
+     * Application has been submitted
+     * and is waiting for verification.
+     */
+
+    stepIndex = 3;
+
+  }
+
+  else if (status === "approved") {
+
+    /*
+     * Application has passed verification
+     * and scholarship has been approved.
+     */
+
+    stepIndex = 4;
+
+  }
+
+  else if (
+    status === "disbursed" ||
+    status === "paid"
+  ) {
+
+    /*
+     * Scholarship amount has been released.
+     */
+
+    stepIndex = 5;
+
+  }
+
+  else if (status === "rejected") {
+
+    /*
+     * No separate "Rejected" step exists
+     * in the current tracker design.
+     *
+     * Keep the tracker at the decision stage
+     * and show the rejected status separately.
+     */
+
+    stepIndex = 4;
+
+  }
+
+  else if (status === "submitted") {
+
+    stepIndex = 2;
+
+  }
+
+
+  // -----------------------------------------
+  // STATUS TEXT
   // -----------------------------------------
 
   const trackerStatus =
-    document.getElementById("trackerStatus");
+    document.getElementById(
+      "trackerStatus"
+    );
 
   if (trackerStatus) {
 
-    const status =
-      tracker.status?.toLowerCase();
-
     if (status === "pending") {
+
       trackerStatus.textContent =
         "Verification in progress";
+
     }
 
     else if (status === "approved") {
+
       trackerStatus.textContent =
         "Scholarship approved";
+
     }
 
     else if (status === "rejected") {
+
       trackerStatus.textContent =
         "Application rejected";
+
+    }
+
+    else if (
+      status === "disbursed" ||
+      status === "paid"
+    ) {
+
+      trackerStatus.textContent =
+        "Scholarship disbursed";
+
+    }
+
+    else if (status === "submitted") {
+
+      trackerStatus.textContent =
+        "Application submitted";
+
     }
 
     else {
+
       trackerStatus.textContent =
-        tracker.status;
+        tracker.status || "Pending";
+
     }
+
   }
+
+
+  console.log(
+    "Tracker step selected:",
+    stepIndex
+  );
+
+
+  return stepIndex;
 }

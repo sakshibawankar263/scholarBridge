@@ -5,12 +5,14 @@ const {
   getStudentProfile,
   getStudentDashboard,
   getStudentApplications,
-  getStudentScholarships
+  getStudentScholarships,
+  submitStudentApplication
 } = require("../controllers/studentController");
 
 const authMiddleware = require("../middleware/authMiddleware");
 
-
+const upload =
+    require("../middleware/documentUploadMiddleware");
 
 router.get(
   "/profile",
@@ -34,6 +36,26 @@ router.get(
   "/scholarships",
   authMiddleware,
   getStudentScholarships
+);
+
+router.post(
+    "/applications",
+    authMiddleware,
+    upload.fields([
+        {
+            name: "marksheet",
+            maxCount: 1
+        },
+        {
+            name: "income_certificate",
+            maxCount: 1
+        },
+        {
+            name: "aadhaar_card",
+            maxCount: 1
+        }
+    ]),
+    submitStudentApplication
 );
 
 module.exports = router;

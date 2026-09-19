@@ -677,21 +677,7 @@
                     ${escapeHtml(scholarship.description)}
                 </p>
 
-                <div class="scholarship-card-meta">
-
-                    <span class="scholarship-meta-pill">
-                        ${escapeHtml(scholarship.course)}
-                    </span>
-
-                    <span class="scholarship-meta-pill">
-                        ${escapeHtml(scholarship.field)}
-                    </span>
-
-                    <span class="scholarship-meta-pill">
-                        ${escapeHtml(scholarship.location)}
-                    </span>
-
-                </div>
+            
 
                 <div class="scholarship-card-bottom">
 
@@ -942,124 +928,100 @@
 
 
     /* ============================================================
-       SCHOLARSHIP DETAILS MODAL
-       ============================================================ */
+   SCHOLARSHIP DETAILS MODAL
+   ============================================================ */
 
-    function openModal(id) {
+function openModal(id) {
 
-        const scholarship =
-            scholarships.find((item) => item.id === id);
+    const scholarship =
+        scholarships.find(
+            (item) => String(item.id) === String(id)
+        );
 
-        if (!scholarship || !els.modalOverlay || !els.modalBody) {
-            return;
-        }
-
-        lastFocusedElement = document.activeElement;
-
-        const eligibilityText =
-            scholarship.eligible
-                ? "Likely eligible"
-                : "Check requirements";
-
-        els.modalBody.innerHTML = `
-
-            <h2 class="modal-title" id="modal-title">
-                ${escapeHtml(scholarship.title)}
-            </h2>
-
-            <p class="modal-provider">
-                ${escapeHtml(scholarship.provider)}
-            </p>
-
-            <div class="modal-stat-grid">
-
-                <div class="modal-stat">
-                    <span class="modal-stat-label">Amount</span>
-                    <span class="modal-stat-value">
-                        ${formatCurrency(scholarship.amount)}
-                    </span>
-                </div>
-
-                <div class="modal-stat">
-                    <span class="modal-stat-label">Deadline</span>
-                    <span class="modal-stat-value">
-                        ${deadlineLabel(scholarship)}
-                    </span>
-                </div>
-
-                <div class="modal-stat">
-                    <span class="modal-stat-label">Course</span>
-                    <span class="modal-stat-value">
-                        ${escapeHtml(scholarship.course)}
-                    </span>
-                </div>
-
-                <div class="modal-stat">
-                    <span class="modal-stat-label">Field</span>
-                    <span class="modal-stat-value">
-                        ${escapeHtml(scholarship.field)}
-                    </span>
-                </div>
-
-                <div class="modal-stat">
-                    <span class="modal-stat-label">Location</span>
-                    <span class="modal-stat-value">
-                        ${escapeHtml(scholarship.location)}
-                    </span>
-                </div>
-
-                <div class="modal-stat">
-                    <span class="modal-stat-label">Eligibility</span>
-                    <span class="modal-stat-value">
-                        ${eligibilityText}
-                    </span>
-                </div>
-
-            </div>
-
-            <p class="modal-description">
-
-                ${escapeHtml(scholarship.description)}
-
-                <br><br>
-
-                <strong>Eligibility:</strong>
-
-                ${escapeHtml(scholarship.eligibility)}
-
-            </p>
-
-            <div class="modal-actions">
-
-                <button
-                    type="button"
-                    class="scholarship-btn scholarship-btn-secondary"
-                    data-modal-close
-                >
-                    Close
-                </button>
-
-                <a
-                    href="scholarship-details.html?id=${encodeURIComponent(scholarship.id)}"
-                    class="scholarship-btn scholarship-btn-primary"
-                >
-                    View Full Details
-                </a>
-
-            </div>
-
-        `;
-
-        els.modalOverlay.hidden = false;
-
-        document.body.classList.add("no-scroll");
-
-        if (els.modalCloseBtn) {
-            els.modalCloseBtn.focus();
-        }
-
+    if (
+        !scholarship ||
+        !els.modalOverlay ||
+        !els.modalBody
+    ) {
+        return;
     }
 
+    lastFocusedElement = document.activeElement;
+
+    const eligibilityText =
+        scholarship.eligible
+            ? "Likely eligible"
+            : "Check requirements";
+
+    els.modalBody.innerHTML = `
+
+        <h2 class="modal-title" id="modal-title">
+            ${escapeHtml(scholarship.title)}
+        </h2>
+
+        <p class="modal-provider">
+            ${escapeHtml(scholarship.provider)}
+        </p>
+
+        <div class="modal-stat-grid">
+
+            <div class="modal-stat">
+                <span class="modal-stat-label">
+                    Amount
+                </span>
+
+                <span class="modal-stat-value">
+                    ${formatCurrency(scholarship.amount)}
+                </span>
+            </div>
+
+            <div class="modal-stat">
+                <span class="modal-stat-label">
+                    Deadline
+                </span>
+
+                <span class="modal-stat-value">
+                    ${deadlineLabel(scholarship)}
+                </span>
+            </div>
+
+        </div>
+
+        <p class="modal-description">
+
+            ${escapeHtml(scholarship.description)}
+
+            <br><br>
+
+            <strong>Eligibility:</strong>
+
+            ${escapeHtml(scholarship.eligibility)}
+
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="scholarship-btn scholarship-btn-secondary"
+                data-modal-close
+            >
+                Close
+            </button>
+
+        </div>
+
+    `;
+
+    els.modalOverlay.hidden = false;
+
+    document.body.classList.add("no-scroll");
+
+    if (els.modalCloseBtn) {
+        els.modalCloseBtn.focus();
+    }
+
+}
 
     /* ============================================================
        DOCUMENT UPLOAD MODAL
@@ -1067,8 +1029,10 @@
 
     function openDocumentUploadModal(id) {
 
-        const scholarship =
-            scholarships.find((item) => item.id === id);
+    const scholarship =
+        scholarships.find(
+            (item) => String(item.id) === String(id)
+        );
 
         if (
             !scholarship ||
@@ -1230,6 +1194,133 @@
             );
         }
 
+                /* --------------------------------------------------------
+           SUBMIT SCHOLARSHIP APPLICATION
+        -------------------------------------------------------- */
+
+        if (els.documentUploadForm) {
+            els.documentUploadForm.addEventListener(
+                "submit",
+                async (event) => {
+
+                    event.preventDefault();
+
+                    const token = localStorage.getItem("token");
+
+                    if (!token) {
+                        window.location.href = "../login.html";
+                        return;
+                    }
+
+                    if (!selectedScholarshipId) {
+                        return;
+                    }
+
+                    const formData =
+                        new FormData(els.documentUploadForm);
+
+                    formData.append(
+                        "scholarship_id",
+                        selectedScholarshipId
+                    );
+
+                    try {
+
+                        if (els.documentUploadError) {
+                            els.documentUploadError.hidden = true;
+                            els.documentUploadError.textContent = "";
+                        }
+
+                        const submitButton =
+                            els.documentUploadForm.querySelector(
+                                'button[type="submit"]'
+                            );
+
+                        if (submitButton) {
+                            submitButton.disabled = true;
+                            submitButton.textContent =
+                                "Submitting...";
+                        }
+
+                        const response = await fetch(
+                            "http://localhost:5000/api/student/applications",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    Authorization:
+                                        `Bearer ${token}`
+                                },
+
+                                body: formData
+                            }
+                        );
+
+                        const result =
+                            await response.json();
+
+                        if (!response.ok || !result.success) {
+                            throw new Error(
+                                result.message ||
+                                "Failed to submit application"
+                            );
+                        }
+
+                        console.log(
+    "APPLICATION SUCCESS:",
+    result
+);
+
+closeDocumentUploadModal();
+
+showToast(
+    "Application submitted successfully."
+);
+
+alert("Application submitted successfully!");
+
+                       // setTimeout(() => {
+                       //     window.location.href =
+                       //         "my-applications.html";
+                       // }, 1200);
+
+                     } catch (error) {
+    console.error("========== APPLICATION SUBMISSION ERROR ==========");
+    console.error("Error object:", error);
+    console.error("Error message:", error?.message);
+    console.error("Error stack:", error?.stack);
+    console.error("===================================================");
+
+    alert(
+        "Application submission failed:\n\n" +
+        (error?.message || "Unknown error")
+    );
+
+    if (els.documentUploadError) {
+        els.documentUploadError.textContent =
+            error?.message ||
+            "Failed to submit application";
+
+        els.documentUploadError.hidden = false;
+    }
+} finally {
+
+                        const submitButton =
+                            els.documentUploadForm.querySelector(
+                                'button[type="submit"]'
+                            );
+
+                        if (submitButton) {
+                            submitButton.disabled = false;
+                            submitButton.textContent =
+                                "Submit Application";
+                        }
+
+                    }
+
+                }
+            );
+        }
 
         /* --------------------------------------------------------
            SEARCH
@@ -1400,13 +1491,7 @@
            DETAILS MODAL CLOSE
         -------------------------------------------------------- */
 
-        if (els.modalCloseBtn) {
-            els.modalCloseBtn.addEventListener(
-                "click",
-                closeModal
-            );
-        }
-
+        
         if (els.modalOverlay) {
             els.modalOverlay.addEventListener(
                 "click",

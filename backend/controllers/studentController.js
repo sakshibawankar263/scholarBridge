@@ -320,9 +320,334 @@ const getStudentScholarships = async (req, res) => {
   }
 };
 
+const submitStudentApplication = async (req, res) => {
+    const connection = await db.getConnection();
+
+    try {
+        const userId = req.user.user_id;
+        const scholarshipId = Number(req.body.scholarship_id);
+
+        if (!scholarshipId) {
+            return res.status(400).json({
+                success: false,
+                message: "Scholarship is required"
+            });
+        }
+
+        const files = req.files;
+
+        if (
+            !files ||
+            !files.marksheet ||
+            !files.income_certificate ||
+            !files.aadhaar_card
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "All required documents must be uploaded"
+            });
+        }
+
+        const marksheet =
+            files.marksheet[0];
+
+        const incomeCertificate =
+            files.income_certificate[0];
+
+        const aadhaarCard =
+            files.aadhaar_card[0];
+
+        const [studentRows] = await connection.execute(
+            `
+            SELECT student_id
+            FROM students
+            WHERE user_id = ?
+            `,
+            [userId]
+        );
+
+        if (studentRows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Student not found"
+            });
+        }
+
+        const studentId =
+            studentRows[0].student_id;
+
+        const [scholarshipRows] =
+            await connection.execute(
+                `
+                SELECT scholarship_id
+                FROM scholarships
+                WHERE scholarship_id = ?
+                  AND status = 'Open'
+                `,
+                [scholarshipId]
+            );
+
+        if (scholarshipRows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Scholarship is not available"
+            });
+        }
+
+        const [existingApplications] =
+            await connection.execute(
+                `
+                SELECT application_id
+                FROM applications
+                WHERE student_id = ?
+                  AND scholarship_id = ?
+                `,
+                [
+                    studentId,
+                    scholarshipId
+                ]
+            );
+
+        if (existingApplications.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message:
+                    "You have already applied for this scholarship"
+            });
+        }
+
+        const [documentTypes] =
+            await connection.execute(
+                `
+                SELECT
+                    document_type_id,
+                    document_type_name
+                FROM document_types
+                WHERE document_type_name IN (
+                    'Marksheet',
+                    'Income Certificate',
+                    'Aadhaar Card'
+                )
+                `
+            );
+
+        const documentTypeMap = {};
+
+        documentTypes.forEach((item) => {
+            documentTypeMap[
+                item.document_type_name
+            ] = item.document_type_id;
+        });
+
+        if (
+            !documentTypeMap["Marksheet"] ||
+            !documentTypeMap["Income Certificate"] ||
+            !documentTypeMap["Aadhaar Card"]
+        ) {
+            return res.status(500).json({
+                success: false,
+                message:
+                    "Required document types are not configured"
+            });
+        }
+
+        await connection.beginTransaction();
+
+        const [applicationResult] =
+            await connection.execute(
+                `
+                INSERT INTO applications
+                (
+                    student_id,
+                    scholarship_id,
+                    application_date,
+                    status,
+                    remarks
+                )
+                VALUES
+                (
+                    ?,
+                    ?,
+                    CURDATE(),
+                    'Pending',
+                    'Application submitted and awaiting verification'
+                )
+                `,
+                [
+                    studentId,
+                    scholarshipId
+                ]
+            );
+
+        const applicationId =
+            applicationResult.insertId;
+
+        await connection.execute(
+            `
+            INSERT INTO documents
+            (
+                application_id,
+                document_type_id,
+                file_name,
+                file_path
+            )
+            VALUES
+            (?, ?, ?, ?),
+            (?, ?, ?, ?),
+            (?, ?, ?, ?)
+            `,
+            [
+                applicationId,
+                documentTypeMap["Marksheet"],
+                marksheet.originalname,
+                `uploads/documents/${marksheet.filename}`,
+
+                applicationId,
+                documentTypeMap["Income Certificate"],
+                incomeCertificate.originalname,
+                `uploads/documents/${incomeCertificate.filename}`,
+
+                applicationId,
+                documentTypeMap["Aadhaar Card"],
+                aadhaarCard.originalname,
+                `uploads/documents/${aadhaarCard.filename}`
+            ]
+        );
+
+        const [verifierRows] =
+            await connection.execute(
+                `
+                SELECT verifier_id
+                FROM verifiers
+                ORDER BY verifier_id ASC
+                LIMIT 1
+                `
+            );
+
+        if (verifierRows.length === 0) {
+            throw new Error(
+                "No verifier is available for assignment"
+            );
+        }
+
+        const verifierId =
+            verifierRows[0].verifier_id;
+
+        await connection.execute(
+            `
+            INSERT INTO verification_assignments
+            (
+                application_id,
+                verifier_id,
+                assignment_status
+            )
+            VALUES
+            (?, ?, 'Assigned')
+            `,
+            [
+                applicationId,
+                verifierId
+            ]
+        );
+
+        const [documentRows] =
+            await connection.execute(
+                `
+                SELECT document_id
+                FROM documents
+                WHERE application_id = ?
+                ORDER BY document_id ASC
+                `,
+                [applicationId]
+            );
+
+        for (const document of documentRows) {
+            await connection.execute(
+                `
+                INSERT INTO document_verifications
+                (
+                    document_id,
+                    verifier_id,
+                    verification_status,
+                    remarks
+                )
+                VALUES
+                (
+                    ?,
+                    ?,
+                    'Pending',
+                    'Document pending verification'
+                )
+                `,
+                [
+                    document.document_id,
+                    verifierId
+                ]
+            );
+        }
+
+        await connection.execute(
+            `
+            INSERT INTO application_status_history
+            (
+                application_id,
+                old_status,
+                new_status,
+                changed_by,
+                remarks
+            )
+            VALUES
+            (
+                ?,
+                NULL,
+                'Pending',
+                ?,
+                'Application submitted and sent for verification'
+            )
+            `,
+            [
+                applicationId,
+                userId
+            ]
+        );
+
+        await connection.commit();
+
+        return res.status(201).json({
+            success: true,
+            message:
+                "Application submitted successfully and sent for verification",
+            data: {
+                application_id: applicationId,
+                status: "Pending",
+                verifier_id: verifierId
+            }
+        });
+
+    } catch (error) {
+        await connection.rollback();
+
+        console.error(
+            "Submit student application error:",
+            error
+        );
+
+        return res.status(500).json({
+            success: false,
+            message:
+                error.message ||
+                "Failed to submit application"
+        });
+
+    } finally {
+        connection.release();
+    }
+};
+
 module.exports = {
   getStudentProfile,
   getStudentDashboard,
   getStudentApplications,
-  getStudentScholarships
+  getStudentScholarships,
+  submitStudentApplication
 };
