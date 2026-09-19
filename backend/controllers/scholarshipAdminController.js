@@ -160,7 +160,7 @@ const addScholarship = async (req, res) => {
             });
         }
 
-        await db.query(
+      const [result] =  await db.query(
             `INSERT INTO scholarships
             (
                 category_id,
@@ -186,8 +186,9 @@ const addScholarship = async (req, res) => {
         );
 
         res.status(201).json({
-            message: "Scholarship added successfully"
-        });
+    message: "Scholarship added successfully",
+    scholarship_id: result.insertId
+});
 
     } catch (error) {
         console.error("Error adding scholarship:", error);
@@ -258,6 +259,10 @@ const updateScholarship = async (req, res) => {
 const deleteScholarship = async (req, res) => {
     try {
         const scholarshipId = req.params.scholarship_id;
+        await db.query(`
+    DELETE FROM eligibility_criteria
+    WHERE scholarship_id = ?
+`, [scholarshipId]);
 
         await db.query(
             `DELETE FROM scholarships
