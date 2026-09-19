@@ -530,87 +530,104 @@ const submitStudentApplication = async (req, res) => {
             );
         }
 
-        const verifierId =
-            verifierRows[0].verifier_id;
+      const verifierId =
+    verifierRows[0].verifier_id;
 
-        await connection.execute(
-            `
-            INSERT INTO verification_assignments
-            (
-                application_id,
-                verifier_id,
-                assignment_status
-            )
-            VALUES
-            (?, ?, 'Assigned')
-            `,
-            [
-                applicationId,
-                verifierId
-            ]
-        );
 
-        const [documentRows] =
-            await connection.execute(
-                `
-                SELECT document_id
-                FROM documents
-                WHERE application_id = ?
-                ORDER BY document_id ASC
-                `,
-                [applicationId]
-            );
+// -----------------------------------------
+// Create document verification records
+// -----------------------------------------
 
-        for (const document of documentRows) {
-            await connection.execute(
-                `
-                INSERT INTO document_verifications
-                (
-                    document_id,
-                    verifier_id,
-                    verification_status,
-                    remarks
-                )
-                VALUES
-                (
-                    ?,
-                    ?,
-                    'Pending',
-                    'Document pending verification'
-                )
-                `,
-                [
-                    document.document_id,
-                    verifierId
-                ]
-            );
-        }
+const [documentRows] =
+    await connection.execute(
+        `
+        SELECT document_id
+        FROM documents
+        WHERE application_id = ?
+        ORDER BY document_id ASC
+        `,
+        [applicationId]
+    );
 
-        await connection.execute(
-            `
-            INSERT INTO application_status_history
-            (
-                application_id,
-                old_status,
-                new_status,
-                changed_by,
-                remarks
-            )
-            VALUES
-            (
-                ?,
-                NULL,
-                'Pending',
-                ?,
-                'Application submitted and sent for verification'
-            )
-            `,
-            [
-                applicationId,
-                userId
-            ]
-        );
+for (const document of documentRows) {
 
+    await connection.execute(
+        `
+        INSERT INTO document_verifications
+        (
+            document_id,
+            verifier_id,
+            verification_status,
+            remarks
+        )
+        VALUES
+        (
+            ?,
+            ?,
+            'pending',
+            'Document pending verification'
+        )
+        `,
+        [
+            document.document_id,
+            verifierId
+        ]
+    );
+}
+
+
+// -----------------------------------------
+// Assign application to verifier
+// -----------------------------------------
+
+await connection.execute(
+    `
+    INSERT INTO verification_assignments
+    (
+        application_id,
+        verifier_id,
+        assignment_status
+    )
+    VALUES
+    (?, ?, 'Assigned')
+    `,
+    [
+        applicationId,
+        verifierId
+    ]
+);
+
+
+// -----------------------------------------
+// Application status history
+// -----------------------------------------
+
+await connection.execute(
+    `
+    INSERT INTO application_status_history
+    (
+        application_id,
+        old_status,
+        new_status,
+        changed_by,
+        remarks
+    )
+    VALUES
+    (
+        ?,
+        NULL,
+        'Pending',
+        ?,
+        'Application submitted and sent for verification'
+    )
+    `,
+    [
+        applicationId,
+        userId
+    ]
+);
+
+        
         await connection.commit();
 
         return res.status(201).json({
