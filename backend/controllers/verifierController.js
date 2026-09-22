@@ -1,16 +1,17 @@
 const db = require("../config/database");
 
 
-// ======================================================
-// GET VERIFIER PROFILE
-// GET /api/verifier/profile
-// ======================================================
+/* =========================================================
+   GET VERIFIER PROFILE
+   GET /api/verifier/profile
+========================================================= */
+
 const getVerifierProfile = async (req, res) => {
     try {
         const userId = req.user.user_id;
 
         const [rows] = await db.execute(
-            `SELECT 
+            `SELECT
                 v.verifier_id,
                 v.user_id,
                 v.verifier_name,
@@ -18,10 +19,17 @@ const getVerifierProfile = async (req, res) => {
                 v.designation,
                 v.contact_number,
                 v.status,
-                u.email
+                v.created_at,
+                v.updated_at,
+                u.full_name,
+                u.email,
+                u.role,
+                u.account_status
              FROM verifiers v
-             JOIN users u ON v.user_id = u.user_id
-             WHERE v.user_id = ?`,
+             INNER JOIN users u
+                ON v.user_id = u.user_id
+             WHERE v.user_id = ?
+             LIMIT 1`,
             [userId]
         );
 
@@ -48,10 +56,11 @@ const getVerifierProfile = async (req, res) => {
 };
 
 
-// ======================================================
-// UPDATE VERIFIER PROFILE
-// PUT /api/verifier/profile
-// ======================================================
+/* =========================================================
+   UPDATE VERIFIER PROFILE
+   PUT /api/verifier/profile
+========================================================= */
+
 const updateVerifierProfile = async (req, res) => {
     try {
         const userId = req.user.user_id;
@@ -65,10 +74,11 @@ const updateVerifierProfile = async (req, res) => {
 
         const [result] = await db.execute(
             `UPDATE verifiers
-             SET verifier_name = ?,
-                 department = ?,
-                 designation = ?,
-                 contact_number = ?
+             SET
+                verifier_name = COALESCE(?, verifier_name),
+                department = COALESCE(?, department),
+                designation = COALESCE(?, designation),
+                contact_number = COALESCE(?, contact_number)
              WHERE user_id = ?`,
             [
                 verifier_name,
@@ -102,44 +112,90 @@ const updateVerifierProfile = async (req, res) => {
 };
 
 
-// ======================================================
-// GET ASSIGNED APPLICATIONS
-// GET /api/verifier/applications
-// ======================================================
-const getVerifierApplications = async (req, res) => {
+/* =========================================================
+   GET APPLICATIONS
+   GET /api/verifier/applications
+========================================================= */
+
+const getApplications = async (req, res) => {
     try {
         const userId = req.user.user_id;
 
-        const [verifierRows] = await db.execute(
+        const [verifiers] = await db.execute(
             `SELECT verifier_id
              FROM verifiers
-             WHERE user_id = ?`,
+             WHERE user_id = ?
+             LIMIT 1`,
             [userId]
         );
 
-        if (verifierRows.length === 0) {
+        if (verifiers.length === 0) {
             return res.status(404).json({
                 success: false,
-                message: "Verifier not found"
+                message: "Verifier profile not found"
             });
         }
 
-        const verifierId = verifierRows[0].verifier_id;
+        const verifierId = verifiers[0].verifier_id;
 
         const [applications] = await db.execute(
             `SELECT
+                a.application_id,
+                a.application_date,
+                a.status AS application_status,
+                a.remarks,
+
+                (
+                    SELECT ash.changed_at
+                    FROM application_status_history ash
+                    WHERE ash.application_id = a.application_id
+                      AND ash.new_status IN ('Approved', 'Rejected')
+                    ORDER BY ash.changed_at DESC
+                    LIMIT 1
+                ) AS reviewed_on,
+
                 va.assignment_id,
-                va.application_id,
                 va.assigned_at,
                 va.assignment_status,
-                a.student_id,
-                a.scholarship_id,
-                a.application_date,
-                a.status
+
+                s.student_id,
+                s.course,
+                s.academic_percentage AS marks,
+                s.annual_income,
+                s.bank_account,
+
+                u.full_name AS student_name,
+                u.email AS student_email,
+
+                vu.full_name AS verifier_name,
+
+                sc.scholarship_id,
+                sc.scholarship_name,
+                sc.provider_name,
+                sc.amount
+
              FROM verification_assignments va
-             JOIN applications a
+
+             INNER JOIN applications a
                 ON va.application_id = a.application_id
+
+             INNER JOIN students s
+                ON a.student_id = s.student_id
+
+             INNER JOIN users u
+                ON s.user_id = u.user_id
+
+             INNER JOIN verifiers v
+                ON va.verifier_id = v.verifier_id
+
+             INNER JOIN users vu
+                ON v.user_id = vu.user_id
+
+             INNER JOIN scholarships sc
+                ON a.scholarship_id = sc.scholarship_id
+
              WHERE va.verifier_id = ?
+
              ORDER BY va.assigned_at DESC`,
             [verifierId]
         );
@@ -151,41 +207,89 @@ const getVerifierApplications = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Get verifier applications error:", error);
+        console.error("Get applications error:", error);
 
         res.status(500).json({
             success: false,
-            message: "Failed to fetch assigned applications"
+            message: "Failed to fetch applications"
         });
     }
 };
 
 
-// ======================================================
-// GET SINGLE APPLICATION
-// GET /api/verifier/applications/:id
-// ======================================================
-const getVerifierApplicationById = async (req, res) => {
+/* =========================================================
+   GET APPLICATION DETAILS
+   GET /api/verifier/applications/:id
+========================================================= */
+
+const getApplicationById = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const applicationId = req.params.id;
 
         const [rows] = await db.execute(
             `SELECT
-                va.assignment_id,
-                va.assignment_status,
-                va.assigned_at,
                 a.application_id,
-                a.student_id,
-                a.scholarship_id,
                 a.application_date,
-                a.status
-             FROM verification_assignments va
-             JOIN applications a
-                ON va.application_id = a.application_id
-             JOIN verifiers v
-                ON va.verifier_id = v.verifier_id
-             WHERE a.application_id = ?
+                a.status AS application_status,
+                a.remarks,
+                a.created_at,
+                a.updated_at,
+
+                va.assignment_id,
+                va.assigned_at,
+                va.assignment_status,
+
+                s.student_id,
+                s.phone_number,
+                s.date_of_birth,
+                s.gender,
+                s.address,
+                s.city,
+                s.state,
+                s.pincode,
+                s.college_name,
+                s.course,
+                s.branch,
+                s.year_of_study,
+                s.academic_percentage,
+
+                u.user_id,
+                u.full_name AS student_name,
+                u.email AS student_email,
+
+                vu.full_name AS verifier_name,
+
+                sc.scholarship_id,
+                sc.scholarship_name,
+                sc.provider_name,
+                sc.description AS scholarship_description,
+                sc.amount,
+                sc.application_start_date,
+                sc.application_end_date,
+                sc.status AS scholarship_status
+
+             FROM verification_assignments va 
+
+INNER JOIN verifiers v 
+    ON va.verifier_id = v.verifier_id 
+
+INNER JOIN applications a 
+    ON va.application_id = a.application_id 
+
+INNER JOIN students s 
+    ON a.student_id = s.student_id 
+
+INNER JOIN users u 
+    ON s.user_id = u.user_id 
+
+INNER JOIN users vu 
+    ON v.user_id = vu.user_id 
+
+INNER JOIN scholarships sc 
+    ON a.scholarship_id = sc.scholarship_id
+
+             WHERE va.application_id = ?
              AND v.user_id = ?`,
             [applicationId, userId]
         );
@@ -203,41 +307,67 @@ const getVerifierApplicationById = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Get application error:", error);
+        console.error("Get application details error:", error);
 
         res.status(500).json({
             success: false,
-            message: "Failed to fetch application"
+            message: "Failed to fetch application details"
         });
     }
 };
 
 
-// ======================================================
-// GET VERIFIER ASSIGNMENTS
-// GET /api/verifier/assignments
-// ======================================================
-const getVerifierAssignments = async (req, res) => {
+/* =========================================================
+   GET ASSIGNMENTS
+   GET /api/verifier/assignments
+========================================================= */
+
+const getAssignments = async (req, res) => {
     try {
         const userId = req.user.user_id;
 
-        const [rows] = await db.execute(
+        const [assignments] = await db.execute(
             `SELECT
                 va.assignment_id,
                 va.application_id,
                 va.assigned_at,
-                va.assignment_status
+                va.assignment_status,
+
+                a.status AS application_status,
+
+                u.full_name AS student_name,
+                u.email AS student_email,
+
+                sc.scholarship_name,
+                sc.provider_name
+
              FROM verification_assignments va
-             JOIN verifiers v
+
+             INNER JOIN verifiers v
                 ON va.verifier_id = v.verifier_id
+
+             INNER JOIN applications a
+                ON va.application_id = a.application_id
+
+             INNER JOIN students s
+                ON a.student_id = s.student_id
+
+             INNER JOIN users u
+                ON s.user_id = u.user_id
+
+             INNER JOIN scholarships sc
+                ON a.scholarship_id = sc.scholarship_id
+
              WHERE v.user_id = ?
+
              ORDER BY va.assigned_at DESC`,
             [userId]
         );
 
         res.status(200).json({
             success: true,
-            data: rows
+            count: assignments.length,
+            data: assignments
         });
 
     } catch (error) {
@@ -251,11 +381,12 @@ const getVerifierAssignments = async (req, res) => {
 };
 
 
-// ======================================================
-// UPDATE ASSIGNMENT STATUS
-// PUT /api/verifier/assignments/:id
-// ======================================================
-const updateVerificationAssignment = async (req, res) => {
+/* =========================================================
+   UPDATE ASSIGNMENT
+   PUT /api/verifier/assignments/:id
+========================================================= */
+
+const updateAssignment = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const assignmentId = req.params.id;
@@ -276,9 +407,12 @@ const updateVerificationAssignment = async (req, res) => {
 
         const [result] = await db.execute(
             `UPDATE verification_assignments va
-             JOIN verifiers v
+
+             INNER JOIN verifiers v
                 ON va.verifier_id = v.verifier_id
+
              SET va.assignment_status = ?
+
              WHERE va.assignment_id = ?
              AND v.user_id = ?`,
             [
@@ -297,7 +431,7 @@ const updateVerificationAssignment = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Assignment status updated successfully"
+            message: "Assignment updated successfully"
         });
 
     } catch (error) {
@@ -311,108 +445,170 @@ const updateVerificationAssignment = async (req, res) => {
 };
 
 
-// ======================================================
-// GET APPLICATION DOCUMENTS
-// GET /api/verifier/applications/:id/documents
-// ======================================================
+/* =========================================================
+   GET APPLICATION DOCUMENTS
+   GET /api/verifier/applications/:id/documents
+========================================================= */
+
 const getApplicationDocuments = async (req, res) => {
+    console.log("🔥 GET APPLICATION DOCUMENTS CONTROLLER CALLED");
     try {
         const userId = req.user.user_id;
         const applicationId = req.params.id;
 
-        const [assignment] = await db.execute(
-            `SELECT va.assignment_id
-             FROM verification_assignments va
-             JOIN verifiers v
+        console.log("DOCUMENT DEBUG:", {
+            userId,
+            applicationId
+        });
+
+        const [documents] = await db.execute(
+            `SELECT 
+                d.document_id,
+                d.application_id,
+                d.document_type_id,
+                dt.document_type_name,
+                dt.description AS document_description,
+                dt.is_required,
+                d.file_name,
+                d.file_path,
+                d.uploaded_at,
+                dv.document_verification_id,
+                dv.verification_status,
+                dv.remarks AS verification_remarks,
+                dv.verified_at
+            FROM documents d
+            INNER JOIN document_types dt
+                ON d.document_type_id = dt.document_type_id
+            INNER JOIN verification_assignments va
+                ON d.application_id = va.application_id
+            INNER JOIN verifiers v
                 ON va.verifier_id = v.verifier_id
-             WHERE va.application_id = ?
-             AND v.user_id = ?`,
+            LEFT JOIN document_verifications dv
+                ON d.document_id = dv.document_id
+                AND dv.verifier_id = v.verifier_id
+            WHERE d.application_id = ?
+            AND v.user_id = ?
+            ORDER BY d.uploaded_at DESC`,
             [applicationId, userId]
         );
 
-        if (assignment.length === 0) {
-            return res.status(403).json({
-                success: false,
-                message: "You are not assigned to this application"
-            });
-        }
+        console.log("DOCUMENTS FOUND:", documents);
 
-        const [documents] = await db.execute(
-            `SELECT
-                d.document_id,
-                d.application_id,
-                d.document_type,
-                d.document_name,
-                d.document_path,
-                dv.document_verification_id,
-                dv.verification_status,
-                dv.remarks,
-                dv.verified_at
-             FROM documents d
-             LEFT JOIN document_verifications dv
-                ON d.document_id = dv.document_id
-             WHERE d.application_id = ?
-             ORDER BY d.document_id`,
-            [applicationId]
-        );
-
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
+            count: documents.length,
             data: documents
         });
 
     } catch (error) {
-        console.error("Get documents error:", error);
+    console.log("🔥🔥🔥 DOCUMENT ERROR START 🔥🔥🔥");
+    console.log(error);
+    console.log("MESSAGE:", error.message);
+    console.log("CODE:", error.code);
+    console.log("SQL:", error.sql);
+    console.log("🔥🔥🔥 DOCUMENT ERROR END 🔥🔥🔥");
 
-        res.status(500).json({
-            success: false,
-            message: "Failed to fetch application documents"
-        });
-    }
+    return res.status(500).json({
+        success: false,
+        message: "Failed to fetch application documents",
+        error: error.message || "Unknown error",
+        code: error.code || "UNKNOWN"
+    });
+}
 };
 
 
-// ======================================================
-// VERIFY DOCUMENT
-// PUT /api/verifier/documents/:id/verify
-// ======================================================
+/* =========================================================
+   VERIFY DOCUMENT
+   PUT /api/verifier/documents/:id/verify
+========================================================= */
+
 const verifyDocument = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const documentId = req.params.id;
-        const remarks = req.body.remarks || null;
+        const { remarks } = req.body;
 
-        const [verifierRows] = await db.execute(
-            `SELECT verifier_id
-             FROM verifiers
-             WHERE user_id = ?`,
-            [userId]
-        );
+        const [documents] = await db.execute(
+            `SELECT
+                d.document_id,
+                v.verifier_id
 
-        if (verifierRows.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Verifier not found"
-            });
-        }
+             FROM documents d
 
-        const verifierId = verifierRows[0].verifier_id;
+             INNER JOIN verification_assignments va
+                ON d.application_id = va.application_id
 
-        const [result] = await db.execute(
-            `INSERT INTO document_verifications
-                (document_id, verifier_id, verification_status, remarks, verified_at)
-             VALUES (?, ?, 'verified', ?, NOW())`,
+             INNER JOIN verifiers v
+                ON va.verifier_id = v.verifier_id
+
+             WHERE d.document_id = ?
+             AND v.user_id = ?`,
             [
                 documentId,
-                verifierId,
-                remarks
+                userId
             ]
         );
 
+        if (documents.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Document not found or not assigned to you"
+            });
+        }
+
+        const verifierId = documents[0].verifier_id;
+
+        const [existing] = await db.execute(
+            `SELECT document_verification_id
+             FROM document_verifications
+             WHERE document_id = ?
+             AND verifier_id = ?
+             LIMIT 1`,
+            [
+                documentId,
+                verifierId
+            ]
+        );
+
+        if (existing.length > 0) {
+
+            await db.execute(
+                `UPDATE document_verifications
+                 SET
+                    verification_status = 'verified',
+                    remarks = ?,
+                    verified_at = CURRENT_TIMESTAMP
+                 WHERE document_verification_id = ?`,
+                [
+                    remarks || null,
+                    existing[0].document_verification_id
+                ]
+            );
+
+        } else {
+
+            await db.execute(
+                `INSERT INTO document_verifications
+                (
+                    document_id,
+                    verifier_id,
+                    verification_status,
+                    remarks,
+                    verified_at
+                )
+                VALUES (?, ?, 'verified', ?, CURRENT_TIMESTAMP)`,
+                [
+                    documentId,
+                    verifierId,
+                    remarks || null
+                ]
+            );
+        }
+
         res.status(200).json({
             success: true,
-            message: "Document verified successfully",
-            verification_id: result.insertId
+            message: "Document verified successfully"
         });
 
     } catch (error) {
@@ -426,54 +622,104 @@ const verifyDocument = async (req, res) => {
 };
 
 
-// ======================================================
-// REJECT DOCUMENT
-// PUT /api/verifier/documents/:id/reject
-// ======================================================
+/* =========================================================
+   REJECT DOCUMENT
+   PUT /api/verifier/documents/:id/reject
+========================================================= */
+
 const rejectDocument = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const documentId = req.params.id;
-        const remarks = req.body.remarks;
+        const { remarks } = req.body;
 
-        if (!remarks) {
+        if (!remarks || !remarks.trim()) {
             return res.status(400).json({
                 success: false,
-                message: "Remarks are required when rejecting a document"
+                message: "Rejection remarks are required"
             });
         }
 
-        const [verifierRows] = await db.execute(
-            `SELECT verifier_id
-             FROM verifiers
-             WHERE user_id = ?`,
-            [userId]
-        );
+        const [documents] = await db.execute(
+            `SELECT
+                d.document_id,
+                v.verifier_id
 
-        if (verifierRows.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Verifier not found"
-            });
-        }
+             FROM documents d
 
-        const verifierId = verifierRows[0].verifier_id;
+             INNER JOIN verification_assignments va
+                ON d.application_id = va.application_id
 
-        const [result] = await db.execute(
-            `INSERT INTO document_verifications
-                (document_id, verifier_id, verification_status, remarks, verified_at)
-             VALUES (?, ?, 'rejected', ?, NOW())`,
+             INNER JOIN verifiers v
+                ON va.verifier_id = v.verifier_id
+
+             WHERE d.document_id = ?
+             AND v.user_id = ?`,
             [
                 documentId,
-                verifierId,
-                remarks
+                userId
             ]
         );
 
+        if (documents.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Document not found or not assigned to you"
+            });
+        }
+
+        const verifierId = documents[0].verifier_id;
+
+        const [existing] = await db.execute(
+            `SELECT document_verification_id
+             FROM document_verifications
+             WHERE document_id = ?
+             AND verifier_id = ?
+             LIMIT 1`,
+            [
+                documentId,
+                verifierId
+            ]
+        );
+
+        if (existing.length > 0) {
+
+            await db.execute(
+                `UPDATE document_verifications
+                 SET
+                    verification_status = 'rejected',
+                    remarks = ?,
+                    verified_at = CURRENT_TIMESTAMP
+                 WHERE document_verification_id = ?`,
+                [
+                    remarks.trim(),
+                    existing[0].document_verification_id
+                ]
+            );
+
+        } else {
+
+            await db.execute(
+                `INSERT INTO document_verifications
+                (
+                    document_id,
+                    verifier_id,
+                    verification_status,
+                    remarks,
+                    verified_at
+                )
+                VALUES (?, ?, 'rejected', ?, CURRENT_TIMESTAMP)`,
+                [
+                    documentId,
+                    verifierId,
+                    remarks.trim()
+                ]
+            );
+        }
+
         res.status(200).json({
             success: true,
-            message: "Document rejected successfully",
-            verification_id: result.insertId
+            message: "Document rejected successfully"
         });
 
     } catch (error) {
@@ -487,68 +733,31 @@ const rejectDocument = async (req, res) => {
 };
 
 
-// ======================================================
-// APPROVE APPLICATION
-// PUT /api/verifier/applications/:id/approve
-// ======================================================
-const approveApplication = async (req, res) => {
-    const connection = await db.getConnection();
+/* =========================================================
+   APPROVE APPLICATION
+   PUT /api/verifier/applications/:id/approve
+========================================================= */
 
+const approveApplication = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const applicationId = req.params.id;
-        const remarks = req.body.remarks || null;
+        const { remarks } = req.body;
 
-        await connection.beginTransaction();
+        const [applications] = await db.execute(
+            `SELECT
+                a.application_id,
+                a.status
 
-        const [applicationRows] = await connection.execute(
-            `SELECT a.status
              FROM applications a
-             JOIN verification_assignments va
+
+             INNER JOIN verification_assignments va
                 ON a.application_id = va.application_id
-             JOIN verifiers v
+
+             INNER JOIN verifiers v
                 ON va.verifier_id = v.verifier_id
+
              WHERE a.application_id = ?
-             AND v.user_id = ?`,
-            [applicationId, userId]
-        );
-
-        if (applicationRows.length === 0) {
-            await connection.rollback();
-
-            return res.status(404).json({
-                success: false,
-                message: "Application not found or not assigned to you"
-            });
-        }
-
-        const oldStatus = applicationRows[0].status;
-
-        await connection.execute(
-            `UPDATE applications
-             SET status = 'approved'
-             WHERE application_id = ?`,
-            [applicationId]
-        );
-
-        await connection.execute(
-            `INSERT INTO application_status_history
-                (application_id, old_status, new_status, changed_by, remarks)
-             VALUES (?, ?, 'approved', ?, ?)`,
-            [
-                applicationId,
-                oldStatus,
-                userId,
-                remarks
-            ]
-        );
-
-        await connection.execute(
-            `UPDATE verification_assignments va
-             JOIN verifiers v
-                ON va.verifier_id = v.verifier_id
-             SET va.assignment_status = 'completed'
-             WHERE va.application_id = ?
              AND v.user_id = ?`,
             [
                 applicationId,
@@ -556,7 +765,67 @@ const approveApplication = async (req, res) => {
             ]
         );
 
-        await connection.commit();
+        if (applications.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Application not found or not assigned to you"
+            });
+        }
+
+        const oldStatus = applications[0].status;
+
+        if (oldStatus === "Approved") {
+            return res.status(400).json({
+                success: false,
+                message: "Application is already approved"
+            });
+        }
+
+        await db.execute(
+            `UPDATE applications
+             SET
+                status = 'Approved',
+                remarks = ?
+             WHERE application_id = ?`,
+            [
+                remarks || null,
+                applicationId
+            ]
+        );
+
+        await db.execute(
+            `INSERT INTO application_status_history
+            (
+                application_id,
+                old_status,
+                new_status,
+                changed_by,
+                remarks
+            )
+            VALUES (?, ?, 'Approved', ?, ?)`,
+            [
+                applicationId,
+                oldStatus,
+                userId,
+                remarks || null
+            ]
+        );
+
+        await db.execute(
+            `UPDATE verification_assignments va
+
+             INNER JOIN verifiers v
+                ON va.verifier_id = v.verifier_id
+
+             SET va.assignment_status = 'completed'
+
+             WHERE va.application_id = ?
+             AND v.user_id = ?`,
+            [
+                applicationId,
+                userId
+            ]
+        );
 
         res.status(200).json({
             success: true,
@@ -564,89 +833,109 @@ const approveApplication = async (req, res) => {
         });
 
     } catch (error) {
-        await connection.rollback();
-
         console.error("Approve application error:", error);
 
         res.status(500).json({
             success: false,
             message: "Failed to approve application"
         });
-
-    } finally {
-        connection.release();
     }
 };
 
 
-// ======================================================
-// REJECT APPLICATION
-// PUT /api/verifier/applications/:id/reject
-// ======================================================
-const rejectApplication = async (req, res) => {
-    const connection = await db.getConnection();
+/* =========================================================
+   REJECT APPLICATION
+   PUT /api/verifier/applications/:id/reject
+========================================================= */
 
+const rejectApplication = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const applicationId = req.params.id;
-        const remarks = req.body.remarks;
+        const { remarks } = req.body;
 
-        if (!remarks) {
+        if (!remarks || !remarks.trim()) {
             return res.status(400).json({
                 success: false,
-                message: "Remarks are required when rejecting an application"
+                message: "Rejection remarks are required"
             });
         }
 
-        await connection.beginTransaction();
+        const [applications] = await db.execute(
+            `SELECT
+                a.application_id,
+                a.status
 
-        const [applicationRows] = await connection.execute(
-            `SELECT a.status
              FROM applications a
-             JOIN verification_assignments va
+
+             INNER JOIN verification_assignments va
                 ON a.application_id = va.application_id
-             JOIN verifiers v
+
+             INNER JOIN verifiers v
                 ON va.verifier_id = v.verifier_id
+
              WHERE a.application_id = ?
              AND v.user_id = ?`,
-            [applicationId, userId]
+            [
+                applicationId,
+                userId
+            ]
         );
 
-        if (applicationRows.length === 0) {
-            await connection.rollback();
-
+        if (applications.length === 0) {
             return res.status(404).json({
                 success: false,
                 message: "Application not found or not assigned to you"
             });
         }
 
-        const oldStatus = applicationRows[0].status;
+        const oldStatus = applications[0].status;
 
-        await connection.execute(
+        if (oldStatus === "Rejected") {
+            return res.status(400).json({
+                success: false,
+                message: "Application is already rejected"
+            });
+        }
+
+        await db.execute(
             `UPDATE applications
-             SET status = 'rejected'
+             SET
+                status = 'Rejected',
+                remarks = ?
              WHERE application_id = ?`,
-            [applicationId]
+            [
+                remarks.trim(),
+                applicationId
+            ]
         );
 
-        await connection.execute(
+        await db.execute(
             `INSERT INTO application_status_history
-                (application_id, old_status, new_status, changed_by, remarks)
-             VALUES (?, ?, 'rejected', ?, ?)`,
+            (
+                application_id,
+                old_status,
+                new_status,
+                changed_by,
+                remarks
+            )
+            VALUES (?, ?, 'Rejected', ?, ?)`,
             [
                 applicationId,
                 oldStatus,
                 userId,
-                remarks
+                remarks.trim()
             ]
         );
 
-        await connection.execute(
+        await db.execute(
             `UPDATE verification_assignments va
-             JOIN verifiers v
+
+             INNER JOIN verifiers v
                 ON va.verifier_id = v.verifier_id
+
              SET va.assignment_status = 'completed'
+
              WHERE va.application_id = ?
              AND v.user_id = ?`,
             [
@@ -655,59 +944,70 @@ const rejectApplication = async (req, res) => {
             ]
         );
 
-        await connection.commit();
-
         res.status(200).json({
             success: true,
             message: "Application rejected successfully"
         });
 
     } catch (error) {
-        await connection.rollback();
-
         console.error("Reject application error:", error);
 
         res.status(500).json({
             success: false,
             message: "Failed to reject application"
         });
-
-    } finally {
-        connection.release();
     }
 };
 
 
-// ======================================================
-// GET APPLICATION HISTORY
-// GET /api/verifier/applications/:id/history
-// ======================================================
+/* =========================================================
+   GET APPLICATION HISTORY
+   GET /api/verifier/applications/:id/history
+========================================================= */
+
 const getApplicationHistory = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const applicationId = req.params.id;
 
-        const [rows] = await db.execute(
+        const [history] = await db.execute(
             `SELECT
                 ash.history_id,
                 ash.application_id,
                 ash.old_status,
                 ash.new_status,
-                ash.changed_by,
                 ash.remarks,
                 ash.changed_at,
-                u.full_name AS changed_by_name
+
+                u.user_id,
+                u.full_name AS changed_by_name,
+                u.email AS changed_by_email
+
              FROM application_status_history ash
-             JOIN users u
+
+             INNER JOIN users u
                 ON ash.changed_by = u.user_id
+
+             INNER JOIN verification_assignments va
+                ON ash.application_id = va.application_id
+
+             INNER JOIN verifiers v
+                ON va.verifier_id = v.verifier_id
+
              WHERE ash.application_id = ?
+             AND v.user_id = ?
+
              ORDER BY ash.changed_at DESC`,
-            [applicationId]
+            [
+                applicationId,
+                userId
+            ]
         );
 
         res.status(200).json({
             success: true,
-            data: rows
+            count: history.length,
+            data: history
         });
 
     } catch (error) {
@@ -721,17 +1021,13 @@ const getApplicationHistory = async (req, res) => {
 };
 
 
-// ======================================================
-// EXPORT CONTROLLERS
-// ======================================================
-
 module.exports = {
     getVerifierProfile,
     updateVerifierProfile,
-    getVerifierApplications,
-    getVerifierApplicationById,
-    getVerifierAssignments,
-    updateVerificationAssignment,
+    getApplications,
+    getApplicationById,
+    getAssignments,
+    updateAssignment,
     getApplicationDocuments,
     verifyDocument,
     rejectDocument,
