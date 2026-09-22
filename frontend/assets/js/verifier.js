@@ -357,6 +357,8 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 
+
+
 /* ============================================================
    GLOBAL VARIABLES
 ============================================================ */
@@ -372,12 +374,136 @@ async function loadApplications() {
     try {
         const data = await apiRequest("/applications");
 
-        console.log("Verifier applications:", data);
+        console.log("Applications from backend:", data);
 
-        if (data.success) {
-            APPLICATIONS = data.data || [];
-            renderAll();
+        console.log("Verifier Name:", data.data?.[0]?.verifier_name);
+        console.log("Reviewed On:", data.data?.[0]?.reviewed_on);
+
+        if (!data.success) {
+            throw new Error(data.message || "Failed to load applications");
         }
+
+        const backendApplications = data.data || [];
+
+        APPLICATIONS = await Promise.all(
+    backendApplications.map(async app => {
+
+        const documents =
+            await loadApplicationDocuments(
+                app.application_id
+            );
+
+        return {
+
+    id:
+        `APP-${String(
+            app.application_id
+        ).padStart(4, "0")}`,
+
+    applicationId:
+        app.application_id,
+
+    assignmentId:
+        app.assignment_id,
+
+    studentId:
+        app.student_id,
+
+    course:
+        app.course || "-",
+
+    income:
+        app.annual_income || "-",
+
+    marks:
+        app.marks || "-",
+
+    bank:
+        app.bank_account || "-",
+
+    scholarshipId:
+        app.scholarship_id,
+
+    name:
+        app.student_name ||
+        "Student",
+
+    email:
+        app.student_email ||
+        "-",
+
+    scholarship:
+        app.scholarship_name ||
+        "Scholarship",
+
+    provider:
+        app.provider_name ||
+        "-",
+
+    amount:
+        app.amount ||
+        "-",
+
+    submitted:
+        app.application_date
+            ? new Date(
+                app.application_date
+            ).toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            )
+            : "-",
+
+    status:
+        String(
+            app.application_status ||
+            "Pending"
+        ).toLowerCase(),
+
+    assignmentStatus:
+        app.assignment_status,
+
+    remarks:
+        app.remarks ||
+        "-",
+
+    reviewedBy:
+        app.verifier_name ||
+        "-",
+
+    reviewedOn:
+        app.reviewed_on
+            ? new Date(
+                app.reviewed_on
+            ).toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            )
+            : "-",
+
+    documents:
+        documents
+
+};
+
+    })
+);
+
+        console.log("Formatted applications:", APPLICATIONS);
+
+renderDashboard();
+renderVerification();
+renderDocumentReview();
+renderCompleted();
+renderReports();
 
     } catch (error) {
         console.error("Failed to load applications:", error);
@@ -386,6 +512,58 @@ async function loadApplications() {
             error.message || "Failed to load applications",
             "error"
         );
+    }
+}
+
+async function loadApplicationDocuments(applicationId) {
+    try {
+        const data = await apiRequest(
+            `/applications/${applicationId}/documents`
+        );
+
+        console.log("Documents from backend:", data);
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Failed to load documents"
+            );
+        }
+
+        return data.data || [];
+
+    } catch (error) {
+        console.error(
+            "Failed to load application documents:",
+            error
+        );
+
+        return [];
+    }
+}
+
+async function loadApplicationHistory(applicationId) {
+    try {
+        const data = await apiRequest(
+            `/applications/${applicationId}/history`
+        );
+
+        console.log("Application history:", data);
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Failed to load application history"
+            );
+        }
+
+        return data.data || [];
+
+    } catch (error) {
+        console.error(
+            "Failed to load application history:",
+            error
+        );
+
+        return [];
     }
 }
 
@@ -831,9 +1009,7 @@ function renderDashboard() {
 
                                 ${escapeHtml(app.id)}
                                 •
-                                ${escapeHtml(
-                                    TYPE_LABELS[app.type]
-                                )}
+                                ${escapeHtml(app.scholarship)}
 
                             </div>
 
@@ -934,6 +1110,166 @@ function renderDashboard() {
 
 }
 
+/* ============================================================
+   REPORTS
+============================================================ */
+
+
+
+/* ============================================================
+   COMPLETED APPLICATIONS
+============================================================ */
+
+function renderCompleted() {
+
+    const statsContainer =
+        document.getElementById("completedStats");
+
+    const tableBody =
+        document.getElementById("completedTable");
+
+    if (!statsContainer || !tableBody) {
+        return;
+    }
+
+    // Approved applications
+    const approved =
+        APPLICATIONS.filter(
+            app => app.status === "approved"
+        );
+
+    // Rejected applications
+    const rejected =
+        APPLICATIONS.filter(
+            app => app.status === "rejected"
+        );
+
+    // Total completed reviews
+    const completed =
+        APPLICATIONS.filter(
+            app =>
+                app.status === "approved" ||
+                app.status === "rejected"
+        );
+
+
+    /* =========================
+       STATS
+    ========================= */
+
+    statsContainer.innerHTML = `
+
+        <div class="stat-card">
+
+            <div class="stat-icon success">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="stat-value">
+                ${approved.length}
+            </div>
+
+            <div class="stat-label">
+                Approved
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon danger">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+
+            <div class="stat-value">
+                ${rejected.length}
+            </div>
+
+            <div class="stat-label">
+                Rejected
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon primary">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <div class="stat-value">
+                ${completed.length}
+            </div>
+
+            <div class="stat-label">
+                Completed Reviews
+            </div>
+
+        </div>
+
+    `;
+
+
+    /* =========================
+       REVIEW HISTORY TABLE
+    ========================= */
+
+    if (completed.length === 0) {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-note">
+                    No completed applications.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    tableBody.innerHTML =
+        completed.map(app => `
+
+            <tr>
+
+                <td>
+                    ${escapeHtml(app.id)}
+                </td>
+
+                <td>
+                    ${escapeHtml(app.name)}
+                </td>
+
+                <td>
+                    ${escapeHtml(app.scholarship)}
+                </td>
+
+                <td>
+                    <span class="status ${app.status}">
+                        ${STATUS_LABELS[app.status]}
+                    </span>
+                </td>
+
+                <td>
+                    ${escapeHtml(app.reviewedBy || "-")}
+                </td>
+
+                <td>
+                    ${escapeHtml(app.reviewedOn || "-")}
+                </td>
+
+                <td>
+                    ${escapeHtml(app.remarks || "-")}
+                </td>
+
+            </tr>
+
+        `).join("");
+}
+
 
 /* ============================================================
    VERIFICATION QUEUE
@@ -958,21 +1294,16 @@ function renderVerification() {
             .trim();
 
 
-    let data =
-        APPLICATIONS.filter(
-            app => app.status === "pending"
-        );
+    let data = [...APPLICATIONS];
 
+if (currentFilter !== "all") {
 
-    if (currentFilter !== "all") {
+    data = data.filter(
+        app =>
+            app.status === currentFilter
+    );
 
-        data =
-            data.filter(
-                app =>
-                    app.type === currentFilter
-            );
-
-    }
+}
 
 
     if (search) {
@@ -1180,19 +1511,18 @@ function renderApplicationCards(
 
 
                                 <button
-                                    class="view-btn"
-                                    onclick="
-                                        previewDocument(
-                                            '${app.id}',
-                                            ${index}
-                                        )
-                                    "
-                                >
-
-                                    <i class="fa-solid fa-eye"></i>
-                                    View
-
-                                </button>
+    class="view-btn"
+    type="button"
+    onclick="
+        viewApplicationDocument(
+            ${app.applicationId},
+            ${index}
+        )
+    "
+>
+    <i class="fa-solid fa-eye"></i>
+    View
+</button>
 
                             </div>
 
@@ -1280,6 +1610,63 @@ function renderApplicationCards(
 
 }
 
+async function viewApplicationDocument(
+    applicationId,
+    index
+) {
+
+    try {
+
+        const data = await apiRequest(
+            `/applications/${applicationId}/documents`
+        );
+
+        if (!data.success) {
+            throw new Error(
+                data.message ||
+                "Failed to load documents"
+            );
+        }
+
+        const documents =
+            data.data || [];
+
+        if (!documents[index]) {
+
+            showToast(
+                "Document not found.",
+                "error"
+            );
+
+            return;
+        }
+
+        const document =
+            documents[index];
+
+        const fileUrl =
+            `http://localhost:5000/${document.file_path}`;
+
+        window.open(
+            fileUrl,
+            "_blank"
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Failed to open document:",
+            error
+        );
+
+        showToast(
+            error.message ||
+            "Failed to open document",
+            "error"
+        );
+    }
+}
+
 
 /* ============================================================
    DOCUMENT REVIEW
@@ -1304,11 +1691,16 @@ function renderDocumentReview() {
             .trim();
 
 
-    let data =
-        APPLICATIONS.filter(
-            app => app.status === "pending"
-        );
+    let data = [...APPLICATIONS];
 
+if (currentFilter !== "all") {
+
+    data = data.filter(
+        app =>
+            app.status === currentFilter
+    );
+
+}
 
     if (search) {
 
@@ -1452,20 +1844,17 @@ function renderDocumentReview() {
                                 </div>
 
 
-                                <button
-                                    class="view-btn"
-                                    onclick="
-                                        previewDocument(
-                                            '${app.id}',
-                                            ${index}
-                                        )
-                                    "
-                                >
-
-                                    <i class="fa-solid fa-eye"></i>
-                                    Open
-
-                                </button>
+                                <button 
+    class="view-btn" 
+    type="button"
+    onclick="viewApplicationDocument(
+        ${app.applicationId},
+        ${index}
+    )"
+>
+    <i class="fa-solid fa-eye"></i>
+    Open
+</button>
 
                             </div>
 
@@ -1485,18 +1874,13 @@ function renderDocumentReview() {
 
 
                     <button
-                        class="verify-btn primary"
-                        onclick="
-                            openReview(
-                                '${app.id}'
-                            )
-                        "
-                    >
-
-                        <i class="fa-solid fa-file-circle-check"></i>
-                        Review Application
-
-                    </button>
+    class="verify-btn primary"
+    type="button"
+    onclick="openDocumentReview('${app.id}')"
+>
+    <i class="fa-solid fa-file-circle-check"></i>
+    Review Documents
+</button>
 
                 </div>
 
@@ -1565,23 +1949,7 @@ function renderCompleted() {
             </div>
 
 
-            <div class="stat-card">
-
-                <div class="stat-icon warning">
-
-                    <i class="fa-solid fa-rotate"></i>
-
-                </div>
-
-                <div class="stat-value">
-                    ${stats.correction}
-                </div>
-
-                <div class="stat-label">
-                    Corrections Requested
-                </div>
-
-            </div>
+            
 
 
             <div class="stat-card">
@@ -1688,8 +2056,7 @@ function renderCompleted() {
 
                 <td>
                     ${escapeHtml(
-                        app.reviewedBy ||
-                        "Verifier #04"
+                        app.reviewedBy || "-"
                     )}
                 </td>
 
@@ -2125,12 +2492,111 @@ function renderReports() {
 
 }
 
+function exportReportCSV() {
+
+    if (!APPLICATIONS || APPLICATIONS.length === 0) {
+        alert("No application data available to export.");
+        return;
+    }
+
+    const headers = [
+        "Application ID",
+        "Student",
+        "Scholarship",
+        "Status",
+        "Verifier",
+        "Reviewed Date",
+        "Remark"
+    ];
+
+    const rows = APPLICATIONS.map(app => [
+
+        app.id || "-",
+
+        app.name || "-",
+
+        app.scholarship || "-",
+
+        app.status
+            ? app.status.charAt(0).toUpperCase() +
+              app.status.slice(1)
+            : "-",
+
+        app.reviewedBy || "-",
+
+        app.reviewedOn || "-",
+
+        app.remarks || "-"
+
+    ]);
+
+    const csvContent = [
+        headers,
+        ...rows
+    ]
+        .map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        )
+        .join("\n");
+
+
+    const blob = new Blob(
+        [csvContent],
+        {
+            type: "text/csv;charset=utf-8;"
+        }
+    );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+    link.download =
+        "ScholarBridge_Report.csv";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+
+    if (typeof showToast === "function") {
+
+        showToast(
+            "Report exported successfully.",
+            "success"
+        );
+
+    }
+
+}
+
+function printReport() {
+
+    window.print();
+
+}
+
+
 
 /* ============================================================
    REVIEW MODAL
 ============================================================ */
 
-function openReview(id) {
+async function openReview(id) {
 
     const app =
         APPLICATIONS.find(
@@ -2169,10 +2635,10 @@ function openReview(id) {
 
     if (modalSubtitle) {
 
-        modalSubtitle.textContent =
-            `${app.id} • ${app.course}`;
+    modalSubtitle.textContent =
+        `${app.id} • ${app.scholarship}`;
 
-    }
+}
 
 
     const modalDetails =
@@ -2293,20 +2759,6 @@ function openReview(id) {
             </div>
 
 
-            <div>
-
-                <label>
-                    Document Type
-                </label>
-
-                <strong>
-                    ${escapeHtml(
-                        TYPE_LABELS[app.type]
-                    )}
-                </strong>
-
-            </div>
-
         `;
 
     }
@@ -2320,66 +2772,88 @@ function openReview(id) {
 
     if (modalDocuments) {
 
+    modalDocuments.innerHTML = `
+        <div class="empty-note">
+            Loading documents...
+        </div>
+    `;
+
+    const documents =
+        await loadApplicationDocuments(
+            app.applicationId
+        );
+
+    app.documents = documents;
+
+    if (documents.length === 0) {
+
+        modalDocuments.innerHTML = `
+            <div class="empty-note">
+                No documents found for this application.
+            </div>
+        `;
+
+    } else {
+
         modalDocuments.innerHTML =
-            app.documents.map(
-                (doc, index) => `
+    documents.map(doc => {
 
-                    <div
-                        class="document-preview"
+        const fileUrl =
+            `http://localhost:5000/${doc.file_path}`;
+
+        const status =
+            String(
+                doc.verification_status || "pending"
+            ).toLowerCase();
+
+        return `
+            <div class="document-preview">
+
+                <div class="pdf-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+
+                <div class="document-preview-info">
+
+                    <strong>
+                        ${escapeHtml(
+                            doc.document_type_name || "Document"
+                        )}
+                    </strong>
+
+                    <small>
+                        ${escapeHtml(
+                            doc.file_name || "-"
+                        )}
+                    </small>
+
+    
+
+                </div>
+
+                <div class="document-actions">
+
+                    <button
+                        class="view-document"
+                        type="button"
+                        onclick="window.open('${fileUrl}', '_blank')"
                     >
+                        <i class="fa-solid fa-eye"></i>
+                        View
+                    </button>
 
-                        <div class="pdf-icon">
+                    
 
-                            <i
-                                class="fa-solid fa-file-pdf"
-                            ></i>
+                </div>
 
-                        </div>
+            </div>
+        `;
 
-
-                        <div
-                            class="document-preview-info"
-                        >
-
-                            <strong>
-                                ${escapeHtml(
-                                    doc.name
-                                )}
-                            </strong>
-
-                            <small>
-                                ${escapeHtml(
-                                    doc.size
-                                )}
-                            </small>
-
-                        </div>
-
-
-                        <button
-                            class="view-document"
-                            onclick="
-                                previewDocument(
-                                    '${app.id}',
-                                    ${index}
-                                )
-                            "
-                        >
-
-                            <i
-                                class="fa-solid fa-eye"
-                            ></i>
-
-                            View Document
-
-                        </button>
-
-                    </div>
-
-                `
-            ).join("");
+    }).join("");
 
     }
+
+}
 
 
     document
@@ -2404,8 +2878,7 @@ function openReview(id) {
 
     if (reviewRemark) {
 
-        reviewRemark.value =
-            app.remark || "";
+        reviewRemark.value = app.remarks || "";
 
     }
 
@@ -2429,6 +2902,109 @@ function openReview(id) {
         "hidden";
 
 }
+
+async function verifyDocumentFromModal(documentId) {
+    try {
+
+        const remarkElement =
+            document.getElementById("reviewRemark");
+
+        const remarks =
+            remarkElement
+                ? remarkElement.value.trim()
+                : "";
+
+        const data = await apiRequest(
+            `/documents/${documentId}/verify`,
+            {
+                method: "PUT",
+                body: JSON.stringify({
+                    remarks: remarks
+                })
+            }
+        );
+
+        console.log("Verify document response:", data);
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Failed to verify document"
+            );
+        }
+
+        showToast(
+            "Document verified successfully",
+            "success"
+        );
+
+        await openReview(currentApplicationId);
+
+    } catch (error) {
+
+        console.error(
+            "Failed to verify document:",
+            error
+        );
+
+        showToast(
+            error.message || "Failed to verify document",
+            "error"
+        );
+    }
+}
+
+
+async function rejectDocumentFromModal(documentId) {
+    try {
+
+        const remarkElement =
+            document.getElementById("reviewRemark");
+
+        const remarks =
+            remarkElement
+                ? remarkElement.value.trim()
+                : "";
+
+        const data = await apiRequest(
+            `/documents/${documentId}/reject`,
+            {
+                method: "PUT",
+                body: JSON.stringify({
+                    remarks: remarks
+                })
+            }
+        );
+
+        console.log("Reject document response:", data);
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Failed to reject document"
+            );
+        }
+
+        showToast(
+            "Document rejected successfully",
+            "success"
+        );
+
+        await openReview(currentApplicationId);
+
+    } catch (error) {
+
+        console.error(
+            "Failed to reject document:",
+            error
+        );
+
+        showToast(
+            error.message || "Failed to reject document",
+            "error"
+        );
+    }
+}
+
+
 
 
 /* ============================================================
@@ -2564,48 +3140,36 @@ function previewDocument(
    PROCESS APPLICATION
 ============================================================ */
 
-function processApplication(
-    newStatus
-) {
+async function processApplication(newStatus) {
 
     if (!currentApplicationId) {
         return;
     }
 
-
-    const app =
-        APPLICATIONS.find(
-            item =>
-                item.id ===
-                currentApplicationId
-        );
-
+    const app = APPLICATIONS.find(
+        item => item.id === currentApplicationId
+    );
 
     if (!app) {
         return;
     }
 
-
     const checks = [
-        ...document.querySelectorAll(
+        ...document
+        .querySelectorAll(
             ".verification-check"
         )
     ];
 
-
     /* APPROVE */
 
-    if (
-        newStatus === "approved"
-    ) {
+    if (newStatus === "approved") {
 
         const allChecked =
             checks.length > 0 &&
             checks.every(
-                checkbox =>
-                    checkbox.checked
+                checkbox => checkbox.checked
             );
-
 
         if (!allChecked) {
 
@@ -2615,23 +3179,16 @@ function processApplication(
             );
 
             return;
-
         }
-
     }
 
-
     const remarkElement =
-        document.getElementById(
-            "reviewRemark"
-        );
-
+        document.getElementById("reviewRemark");
 
     const remark =
         remarkElement
             ? remarkElement.value.trim()
             : "";
-
 
     /* REJECT / CORRECTION */
 
@@ -2639,8 +3196,7 @@ function processApplication(
         (
             newStatus === "rejected" ||
             newStatus === "correction"
-        )
-        &&
+        ) &&
         !remark
     ) {
 
@@ -2649,64 +3205,91 @@ function processApplication(
             "warning"
         );
 
-
         if (remarkElement) {
-
             remarkElement.focus();
-
         }
 
-
         return;
-
     }
 
+    /* BACKEND API */
 
-    app.status =
-        newStatus;
+    try {
 
+        let endpoint = "";
 
-    app.reviewedBy =
-        "Verifier #04";
-
-
-    app.reviewedOn =
-        new Date()
-            .toLocaleDateString(
-                "en-GB",
-                {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric"
-                }
+        if (newStatus === "approved") {
+            endpoint =
+                `/applications/${app.applicationId}/approve`;
+        }
+        else if (newStatus === "rejected") {
+            endpoint =
+                `/applications/${app.applicationId}/reject`;
+        }
+        else {
+            showToast(
+                "Invalid application status.",
+                "error"
             );
 
+            return;
+        }
 
-    app.remark =
-        remark ||
-        "All documents verified successfully.";
+        const data = await apiRequest(
+            endpoint,
+            {
+                method: "PUT",
+                body: JSON.stringify({
+                    remarks:
+                        remark ||
+                        "All documents verified successfully."
+                })
+            }
+        );
 
+        console.log(
+            "Application decision response:",
+            data
+        );
 
-    closeModal();
+        if (!data.success) {
+            throw new Error(
+                data.message ||
+                "Failed to update application"
+            );
+        }
 
+        showToast(
+            `${app.name} marked as ${STATUS_LABELS[newStatus]}.`,
+            newStatus === "rejected"
+                ? "error"
+                : "success"
+        );
 
-    renderAll();
+        closeModal();
 
+        /* Reload applications from backend */
 
-    showToast(
-        `${app.name} marked as ${STATUS_LABELS[newStatus]}.`,
-        newStatus === "rejected"
-            ? "error"
-            : "success"
-    );
+        await loadApplications();
 
+        renderAll();
 
-    navigateTo(
-        newStatus === "pending"
-            ? "verification"
-            : "completed"
-    );
+        navigateTo("completed");
 
+    }
+    catch (error) {
+
+        console.error(
+            "Failed to process application:",
+            error
+        );
+
+        showToast(
+            error.message ||
+            "Failed to process application",
+            "error"
+        );
+    }
 }
 
 
@@ -2978,14 +3561,12 @@ function setupLogout() {
 }
 
 
-// Initialize logout only once
 document.addEventListener("DOMContentLoaded", function () {
-    setupLogout();
-});
 
-// Initialize logout functionality
-document.addEventListener("DOMContentLoaded", function () {
     setupLogout();
+
+    loadApplications();
+
 });
 
 
@@ -3015,21 +3596,14 @@ function renderAll() {
 ============================================================ */
 
 function initializeApp() {
-
     setupNavigation();
-
     setupModalEvents();
-
     setupEscapeKey();
-
     setupSearch();
-
     setupFilters();
-
     setupLogout();
 
-    renderAll();
-
+    loadApplications();
 }
 
 
@@ -3052,4 +3626,114 @@ else {
 
     initializeApp();
 
+}
+async function openDocumentReview(id) {
+
+    const app = APPLICATIONS.find(
+        item => item.id === id
+    );
+
+    if (!app) {
+        return;
+    }
+
+    const documents = await loadApplicationDocuments(
+        app.applicationId
+    );
+
+    const modal = document.getElementById(
+        "documentReviewModal"
+    );
+
+    if (!modal) {
+        return;
+    }
+
+    document.getElementById(
+        "documentReviewTitle"
+    ).textContent = app.name;
+
+    document.getElementById(
+        "documentReviewSubtitle"
+    ).textContent =
+        `${app.id} • ${app.scholarship}`;
+
+    const container = document.getElementById(
+        "documentReviewDocuments"
+    );
+
+    if (!documents.length) {
+
+        container.innerHTML = `
+            <div class="empty-note">
+                No documents found.
+            </div>
+        `;
+
+    } else {
+
+        container.innerHTML = documents.map(doc => {
+
+            const fileUrl =
+                `http://localhost:5000/${doc.file_path}`;
+
+            return `
+                <div class="document-preview">
+
+                    <div class="pdf-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+
+                    <div class="document-preview-info">
+
+                        <strong>
+                            ${escapeHtml(
+                                doc.document_type_name || "Document"
+                            )}
+                        </strong>
+
+                        <small>
+                            ${escapeHtml(
+                                doc.file_name || "-"
+                            )}
+                        </small>
+
+                        <small>
+                            Status:
+                            <span class="document-status ${status}">
+                                ${escapeHtml(status)}
+                            </span>
+                        </small>
+
+                    </div>
+
+                    <button
+                        class="view-document"
+                        type="button"
+                        onclick="window.open('${fileUrl}', '_blank')"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                        View
+                    </button>
+
+                </div>
+            `;
+
+        }).join("");
+    }
+
+    modal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeDocumentReview() {
+
+    const modal = document.getElementById("documentReviewModal");
+
+    if (modal) {
+        modal.classList.remove("show");
+    }
+
+    document.body.style.overflow = "";
 }
