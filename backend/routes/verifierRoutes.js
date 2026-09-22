@@ -1,149 +1,44 @@
 const express = require("express");
-
 const router = express.Router();
 
 const {
     getVerifierProfile,
     updateVerifierProfile,
-
-    getVerifierApplications,
-    getVerifierApplicationById,
-
-    getVerifierAssignments,
-    updateVerificationAssignment,
-
+    getApplications,
+    getApplicationById,
+    getAssignments,
+    updateAssignment,
     getApplicationDocuments,
-
     verifyDocument,
     rejectDocument,
-
     approveApplication,
     rejectApplication,
-
     getApplicationHistory
 } = require("../controllers/verifierController");
 
 const authMiddleware = require("../middleware/authMiddleware");
 const roleMiddleware = require("../middleware/roleMiddleware");
 
-
-// ======================================================
-// VERIFIER AUTHENTICATION & AUTHORIZATION
-// ======================================================
-
 router.use(authMiddleware);
 router.use(roleMiddleware("verifier"));
 
+router.get("/profile", getVerifierProfile);
+router.put("/profile", updateVerifierProfile);
 
-// ======================================================
-// VERIFIER PROFILE
-// ======================================================
+router.get("/applications", getApplications);
+router.get("/applications/:id", getApplicationById);
 
-// GET verifier profile
-router.get(
-    "/profile",
-    getVerifierProfile
-);
+router.get("/assignments", getAssignments);
+router.put("/assignments/:id", updateAssignment);
 
-// UPDATE verifier profile
-router.put(
-    "/profile",
-    updateVerifierProfile
-);
+router.get("/applications/:id/documents", getApplicationDocuments);
 
+router.put("/documents/:id/verify", verifyDocument);
+router.put("/documents/:id/reject", rejectDocument);
 
-// ======================================================
-// VERIFIER APPLICATIONS
-// ======================================================
+router.put("/applications/:id/approve", approveApplication);
+router.put("/applications/:id/reject", rejectApplication);
 
-// GET all assigned applications
-router.get(
-    "/applications",
-    getVerifierApplications
-);
-
-// GET single assigned application
-router.get(
-    "/applications/:id",
-    getVerifierApplicationById
-);
-
-
-// ======================================================
-// VERIFICATION ASSIGNMENTS
-// ======================================================
-
-// GET verifier assignments
-router.get(
-    "/assignments",
-    getVerifierAssignments
-);
-
-// UPDATE assignment status
-router.put(
-    "/assignments/:id",
-    updateVerificationAssignment
-);
-
-
-// ======================================================
-// APPLICATION DOCUMENTS
-// ======================================================
-
-// GET documents of an application
-router.get(
-    "/applications/:id/documents",
-    getApplicationDocuments
-);
-
-
-// ======================================================
-// DOCUMENT VERIFICATION
-// ======================================================
-
-// VERIFY document
-router.put(
-    "/documents/:id/verify",
-    verifyDocument
-);
-
-// REJECT document
-router.put(
-    "/documents/:id/reject",
-    rejectDocument
-);
-
-
-// ======================================================
-// APPLICATION APPROVAL / REJECTION
-// ======================================================
-
-// APPROVE application
-router.put(
-    "/applications/:id/approve",
-    approveApplication
-);
-
-// REJECT application
-router.put(
-    "/applications/:id/reject",
-    rejectApplication
-);
-
-
-// ======================================================
-// APPLICATION HISTORY
-// ======================================================
-
-// GET application status history
-router.get(
-    "/applications/:id/history",
-    getApplicationHistory
-);
-
-
-// ======================================================
-// EXPORT ROUTER
-// ======================================================
+router.get("/applications/:id/history", getApplicationHistory);
 
 module.exports = router;
