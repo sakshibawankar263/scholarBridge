@@ -2729,18 +2729,18 @@ async function loadScholarshipDistributionChart() {
     const data = await response.json();
 
     const total = data.reduce(
-    (sum, item) => sum + Number(item.total_applications),
-    0
-);
+      (sum, item) => sum + Number(item.total_applications),
+      0
+    );
 
-const legend = document.getElementById("scholarshipLegend");
+    const legend = document.getElementById("scholarshipLegend");
 
-if (legend) {
-    legend.innerHTML = data.map(item => {
+    if (legend) {
+      legend.innerHTML = data.map(item => {
         const count = Number(item.total_applications);
         const percentage = total > 0
-            ? Math.round((count / total) * 100)
-            : 0;
+          ? Math.round((count / total) * 100)
+          : 0;
 
         return `
             <div class="flex justify-between">
@@ -2748,8 +2748,8 @@ if (legend) {
                 <span>${percentage}%</span>
             </div>
         `;
-    }).join("");
-}
+      }).join("");
+    }
 
     const labels = data.map(item => item.category);
     const values = data.map(item => Number(item.total_applications));
