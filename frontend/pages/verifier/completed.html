@@ -1,358 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
+    <head>
 
-    <meta charset="UTF-8">
+        <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
 
-    <title>ScholarBridge | Completed</title>
+        <title>ScholarBridge | Completed</title>
 
+        <!-- Font Awesome -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <!-- Google Fonts -->
+        <link rel="preconnect"
+            href="https://fonts.googleapis.com">
 
+        <link rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossorigin>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+        <!-- Project CSS -->
+        <link rel="stylesheet"
+            href="../../assets/css/global.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+        <link rel="stylesheet"
+            href="../../assets/css/responsive.css">
 
+        <link rel="stylesheet"
+            href="../../assets/css/verifier.css">
 
-    <!-- Project CSS -->
-    <link rel="stylesheet"
-          href="../../assets/css/global.css">
+    </head>
 
-    <link rel="stylesheet"
-          href="../../assets/css/responsive.css">
+    <body>
 
-    <link rel="stylesheet"
-          href="../../assets/css/verifier.css">
-
-</head>
-
-
-<body>
-
-
-<!-- =====================================================
+        <!-- =====================================================
      SIDEBAR
 ===================================================== -->
 
-<aside class="sidebar">
+        <aside class="sidebar">
 
-    <div class="brand">
+            <div class="brand">
 
-        <div class="brand-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
-        <div class="brand-text">
-            <h1>ScholarBridge</h1>
-            <small>Verifier Portal</small>
-        </div>
+                <div class="brand-text">
+                    <h1>ScholarBridge</h1>
+                    <small>Verifier Portal</small>
+                </div>
 
-    </div>
+            </div>
 
+            <nav class="nav-menu">
 
-    <nav class="nav-menu">
+                <span class="nav-label">
+                    Menu
+                </span>
 
-        <span class="nav-label">
-            Menu
-        </span>
+                <!-- Dashboard -->
+                <a class="nav-link"
+                    href="dashboard.html">
 
+                    <span>
+                        <i class="fa-solid fa-house nav-icon"></i>
+                        Dashboard
+                    </span>
 
-        <!-- Dashboard -->
-        <a class="nav-link"
-           href="dashboard.html">
+                </a>
 
-            <span>
-                <i class="fa-solid fa-house nav-icon"></i>
-                Dashboard
-            </span>
+                <!-- Verification Queue -->
+                <a class="nav-link"
+                    href="verification-queue.html">
 
-        </a>
+                    <span>
+                        <i class="fa-solid fa-clipboard-check nav-icon"></i>
+                        Verification Queue
+                    </span>
 
+                    <span class="nav-badge"
+                        data-pending-badge>
+                        0
+                    </span>
 
-        <!-- Verification Queue -->
-        <a class="nav-link"
-           href="verification-queue.html">
+                </a>
 
-            <span>
-                <i class="fa-solid fa-clipboard-check nav-icon"></i>
-                Verification Queue
-            </span>
+                <!-- Document Review -->
+                <a class="nav-link"
+                    href="document-review.html">
 
-            <span class="nav-badge"
-                  data-pending-badge>
-                0
-            </span>
+                    <span>
+                        <i class="fa-solid fa-file-circle-check nav-icon"></i>
+                        Document Review
+                    </span>
 
-        </a>
+                </a>
 
+                <!-- Completed -->
+                <a class="nav-link active"
+                    href="completed.html">
 
-        <!-- Document Review -->
-        <a class="nav-link"
-           href="document-review.html">
+                    <span>
+                        <i class="fa-solid fa-circle-check nav-icon"></i>
+                        Completed
+                    </span>
 
-            <span>
-                <i class="fa-solid fa-file-circle-check nav-icon"></i>
-                Document Review
-            </span>
+                </a>
 
-        </a>
+                <!-- Reports -->
+                <a class="nav-link"
+                    href="reports.html">
 
+                    <span>
+                        <i class="fa-solid fa-chart-column nav-icon"></i>
+                        Reports
+                    </span>
 
-        <!-- Completed -->
-        <a class="nav-link active"
-           href="completed.html">
+                </a>
 
-            <span>
-                <i class="fa-solid fa-circle-check nav-icon"></i>
-                Completed
-            </span>
+            </nav>
 
-        </a>
+            <!-- Logout -->
+            <div class="sidebar-footer">
 
+                <button class="nav-link logout"
+                    id="logoutBtn">
 
-        <!-- Reports -->
-        <a class="nav-link"
-           href="reports.html">
+                    <span>
+                        <i class="fa-solid fa-right-from-bracket nav-icon"></i>
+                        Logout
+                    </span>
 
-            <span>
-                <i class="fa-solid fa-chart-column nav-icon"></i>
-                Reports
-            </span>
+                </button>
 
-        </a>
+            </div>
 
-    </nav>
+        </aside>
 
-
-    <!-- Logout -->
-    <div class="sidebar-footer">
-
-        <button class="nav-link logout"
-                id="logoutBtn">
-
-            <span>
-                <i class="fa-solid fa-right-from-bracket nav-icon"></i>
-                Logout
-            </span>
-
-        </button>
-
-    </div>
-
-</aside>
-
-
-<!-- =====================================================
+        <!-- =====================================================
      MAIN
 ===================================================== -->
 
-<main class="main-content">
+        <main class="main-content">
 
+            <!-- TOPBAR -->
 
-    <!-- TOPBAR -->
-
-    <header class="topbar">
-
-        <div>
-
-            <h2 id="topbarTitle">
-                Completed Applications
-            </h2>
-
-            <p id="topbarSubtitle">
-                Applications that have already been reviewed.
-            </p>
-
-        </div>
-
-
-        <div class="profile">
-
-            <div class="avatar">
-                C.B
-            </div>
-
-            <div>
-
-                <h3>
-                    Verifier
-                </h3>
-
-                <span>
-                    Senior Verifier
-                </span>
-
-            </div>
-
-        </div>
-
-    </header>
-
-
-    <!-- =================================================
-         COMPLETED APPLICATIONS
-    ================================================== -->
-
-    <section class="page-section active"
-             id="completed">
-
-        <div class="content">
-
-
-            <!-- HEADER -->
-
-            <div class="page-header">
+            <header class="topbar">
 
                 <div>
 
-                    <h1>
-
-                        <i class="fa-solid fa-circle-check title-icon"></i>
-
+                    <h2 id="topbarTitle">
                         Completed Applications
+                    </h2>
 
-                    </h1>
-
-                    <p>
+                    <p id="topbarSubtitle">
                         Applications that have already been reviewed.
                     </p>
 
                 </div>
 
-            </div>
+                <div class="profile">
 
-
-            <!-- STATS -->
-
-            <div class="stats-grid"
-                 id="completedStats">
-            </div>
-
-
-            <!-- REVIEW HISTORY -->
-
-            <div class="panel">
-
-                <div class="panel-header">
+                    <div class="avatar">
+                        C.B
+                    </div>
 
                     <div>
 
                         <h3>
-                            Review History
+                            Verifier
                         </h3>
 
-                        <p>
-                            Approved, rejected and correction requests
-                        </p>
+                        <span>
+                            Senior Verifier
+                        </span>
 
                     </div>
 
                 </div>
 
+            </header>
 
-                <!-- TABLE -->
+            <!-- =================================================
+         COMPLETED APPLICATIONS
+    ================================================== -->
 
-                <div class="table-wrap">
+            <section class="page-section active"
+                id="completed">
 
-                    <table class="data-table">
+                <div class="content">
 
-                        <thead>
+                    <!-- HEADER -->
 
-                            <tr>
+                    <div class="page-header">
 
-                                <th>
-                                    Application
-                                </th>
+                        <div>
 
-                                <th>
-                                    Applicant
-                                </th>
+                            <h1>
 
-                                <th>
-                                    Scholarship
-                                </th>
+                                <i
+                                    class="fa-solid fa-circle-check title-icon"></i>
 
-                                <th>
-                                    Decision
-                                </th>
+                                Completed Applications
 
-                                <th>
-                                    Reviewed By
-                                </th>
+                            </h1>
 
-                                <th>
-                                    Date
-                                </th>
+                            <p>
+                                Applications that have already been reviewed.
+                            </p>
 
-                                <th>
-                                    Remark
-                                </th>
+                        </div>
 
-                            </tr>
+                    </div>
 
-                        </thead>
+                    <!-- STATS -->
 
+                    <div class="stats-grid"
+                        id="completedStats">
+                    </div>
 
-                        <tbody id="completedTable">
-                        </tbody>
+                    <!-- REVIEW HISTORY -->
 
-                    </table>
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Review History
+                                </h3>
+
+                                <p>
+                                    <p>
+    Approved and rejected applications
+</p>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TABLE -->
+
+                        <div class="table-wrap">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Application
+                                        </th>
+
+                                        <th>
+                                            Applicant
+                                        </th>
+
+                                        <th>
+                                            Scholarship
+                                        </th>
+
+                                        <th>
+                                            Decision
+                                        </th>
+
+                                        <th>
+                                            Reviewed By
+                                        </th>
+
+                                        <th>
+                                            Date
+                                        </th>
+
+                                        <th>
+                                            Remark
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="completedTable">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
+            </section>
+
+            <!-- TOAST -->
+
+            <div class="toast"
+                id="toast">
+
+                <span id="toastIcon">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+
+                <span id="toastMessage">
+                    Done
+                </span>
+
             </div>
 
-
-        </div>
-
-    </section>
-
-
-    <!-- TOAST -->
-
-    <div class="toast"
-         id="toast">
-
-        <span id="toastIcon">
-            <i class="fa-solid fa-check"></i>
-        </span>
-
-        <span id="toastMessage">
-            Done
-        </span>
-
-    </div>
-
-
-    <!-- =====================================================
+            <!-- =====================================================
          FOOTER
     ===================================================== -->
 
-    <div id="footer"></div>
+            <div id="footer"></div>
 
+        </main>
 
-</main>
-
-
-<!-- =====================================================
+        <!-- =====================================================
      FOOTER JAVASCRIPT
 ===================================================== -->
 
-<script>
+        <script>
 
     fetch("../../components/footer.html")
 
@@ -380,14 +358,12 @@
 
 </script>
 
-
-<!-- =====================================================
+        <!-- =====================================================
      VERIFIER JAVASCRIPT
 ===================================================== -->
 
-<script src="../../assets/js/verifier.js"></script>
+        <script src="../../assets/js/verifier.js"></script>
 
-
-</body>
+    </body>
 
 </html>
