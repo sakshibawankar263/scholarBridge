@@ -18,16 +18,16 @@ const {
     updateEligibilityCriteria,
     deleteEligibilityCriteria,
 
-     getMonthlyApplicationStats,
-      getCategoryApplicationStats,
-      getScholarshipStats,
-      getFundsDisbursed,
-      getAverageProcessTime,
+    getMonthlyApplicationStats,
+    getCategoryApplicationStats,
+    getScholarshipStats,
+    getFundsDisbursed,
+    getAverageProcessTime,
 
-      getMonthlyApplicationStatus,
-getMonthlyDisbursements,
-getWeeklyVerificationStatus,
-getMonthlyApprovalStats
+    getMonthlyApplicationStatus,
+    getMonthlyDisbursements,
+    getWeeklyVerificationStatus,
+    getMonthlyApprovalStats
 } = require("../controllers/scholarshipAdminController");
 
 
