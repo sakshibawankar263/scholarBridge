@@ -6,8 +6,9 @@ require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
-// const verifierRoutes = require("./routes/verifierRouts");
-// const adminRoutes = require("./routes/adminRouts");
+const verifierRoutes = require("./routes/verifierRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const adminScholarshipRoutes = require("./routes/adminScholarshipRoutes");
 
 const app = express();
 
@@ -65,8 +66,9 @@ app.get("/api/health", (req, res) => {
  */
 app.use("/api/auth", authRoutes);
 app.use("/api/student", studentRoutes);
-// app.use("/api/verifier", verifierRoutes);
-// app.use("/api/admin", adminRoutes);
+app.use("/api/verifier", verifierRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/admin", adminScholarshipRoutes);
 
 
 
