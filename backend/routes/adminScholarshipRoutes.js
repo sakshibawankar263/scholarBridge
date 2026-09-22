@@ -17,6 +17,17 @@ const {
     addEligibilityCriteria,
     updateEligibilityCriteria,
     deleteEligibilityCriteria,
+
+     getMonthlyApplicationStats,
+      getCategoryApplicationStats,
+      getScholarshipStats,
+      getFundsDisbursed,
+      getAverageProcessTime,
+
+      getMonthlyApplicationStatus,
+getMonthlyDisbursements,
+getWeeklyVerificationStatus,
+getMonthlyApprovalStats
 } = require("../controllers/scholarshipAdminController");
 
 
@@ -38,13 +49,31 @@ router.delete("/categories/:category_id", deleteCategory);
 // ===============================
 
 router.get("/scholarships", getScholarships);
+router.get("/scholarships/stats", getScholarshipStats);
+
+router.get(
+    "/analytics/monthly-application-status",
+    getMonthlyApplicationStatus
+);
+
+router.get(
+    "/analytics/monthly-disbursements",
+    getMonthlyDisbursements
+);
+
+router.get(
+    "/analytics/weekly-verification-status",
+    getWeeklyVerificationStatus
+);
+
+router.get(
+    "/analytics/monthly-approval",
+    getMonthlyApprovalStats
+);
 
 router.post("/scholarships", addScholarship);
-
 router.put("/scholarships/:scholarship_id", updateScholarship);
-
 router.delete("/scholarships/:scholarship_id", deleteScholarship);
-
 
 // ===============================
 // ELIGIBILITY CRITERIA ROUTES
@@ -70,5 +99,21 @@ router.delete(
     deleteEligibilityCriteria
 );
 
+router.get(
+    "/analytics/monthly-applications",
+    getMonthlyApplicationStats
+);
+
+router.get(
+    "/analytics/category-applications",
+    getCategoryApplicationStats
+);
+
+router.get("/dashboard/funds-disbursed", getFundsDisbursed);
+
+router.get(
+    "/dashboard/average-process-time",
+    getAverageProcessTime
+);
 
 module.exports = router;
