@@ -228,11 +228,227 @@ const inviteUser = async (req, res) => {
     }
 };
 
+const getDashboardStats = async (req, res) => {
+    try {
+
+        const [students] = await db.query(`
+            SELECT COUNT(*) AS total_students
+            FROM users
+            WHERE role = 'student'
+        `);
+
+        const [scholarships] = await db.query(`
+            SELECT COUNT(*) AS active_scholarships
+            FROM scholarships
+            WHERE status = 'Open'
+        `);
+
+        const [applications] = await db.query(`
+            SELECT COUNT(*) AS pending_reviews
+            FROM applications
+            WHERE status IN ('Pending', 'Under Verification')
+        `);
+
+        const [approval] = await db.query(`
+            SELECT
+                COUNT(*) AS total_applications,
+                SUM(
+                    CASE
+                        WHEN status = 'Approved' THEN 1
+                        ELSE 0
+                    END
+                ) AS approved_applications
+            FROM applications
+        `);
+
+        const totalApplications =
+            Number(approval[0].total_applications);
+
+        const approvedApplications =
+            Number(approval[0].approved_applications || 0);
+
+        const approvalRate = totalApplications > 0
+            ? Math.round(
+                (approvedApplications / totalApplications) * 100
+            )
+            : 0;
+
+        res.json({
+            total_students: Number(students[0].total_students),
+            active_scholarships: Number(scholarships[0].active_scholarships),
+            pending_reviews: Number(applications[0].pending_reviews),
+            approval_rate: approvalRate
+        });
+
+    } catch (error) {
+        console.error("Dashboard stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load dashboard statistics"
+        });
+    }
+};
+
+const getRecentApplications = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                a.application_id,
+                u.full_name AS student_name,
+                s.scholarship_name,
+                a.application_date,
+                a.status
+            FROM applications a
+            JOIN students st
+                ON a.student_id = st.student_id
+            JOIN users u
+                ON st.user_id = u.user_id
+            JOIN scholarships s
+                ON a.scholarship_id = s.scholarship_id
+            ORDER BY a.application_date DESC
+            LIMIT 5
+        `);
+
+        res.json(rows);
+
+    } catch (error) {
+        console.error("Recent applications error:", error);
+
+        res.status(500).json({
+            message: "Failed to load recent applications"
+        });
+    }
+};
+
+const getUserStats = async (req, res) => {
+    try {
+        const [totalUsers] = await db.query(`
+            SELECT COUNT(*) AS total_users
+            FROM users
+        `);
+
+        const [students] = await db.query(`
+            SELECT COUNT(*) AS total_students
+            FROM users
+            WHERE role = 'student'
+        `);
+
+        const [verifiers] = await db.query(`
+            SELECT COUNT(*) AS total_verifiers
+            FROM users
+            WHERE role = 'verifier'
+        `);
+
+        const [activeToday] = await db.query(`
+    SELECT COUNT(*) AS active_today
+    FROM users
+    WHERE account_status = 'active'
+`);
+
+        res.status(200).json({
+            total_users: Number(totalUsers[0].total_users),
+            total_students: Number(students[0].total_students),
+            total_verifiers: Number(verifiers[0].total_verifiers),
+            active_today: Number(activeToday[0].active_today)
+        });
+
+    } catch (error) {
+        console.error("User stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load user statistics"
+        });
+    }
+};
+
+const getReportsStats = async (req, res) => {
+    try {
+        const [total] = await db.query(`
+            SELECT COUNT(*) AS total_applications
+            FROM applications
+        `);
+
+        const [approved] = await db.query(`
+            SELECT COUNT(*) AS total_approved
+            FROM applications
+            WHERE status = 'Approved'
+        `);
+
+        const [disbursed] = await db.query(`
+            SELECT COALESCE(SUM(s.amount), 0) AS disbursed
+            FROM applications a
+            JOIN scholarships s
+                ON a.scholarship_id = s.scholarship_id
+            WHERE a.status = 'Approved'
+        `);
+
+        const [process] = await db.query(`
+            SELECT COALESCE(
+                AVG(
+                    TIMESTAMPDIFF(
+                        DAY,
+                        application_date,
+                        updated_at
+                    )
+                ),
+                0
+            ) AS avg_process
+            FROM applications
+            WHERE status IN ('Approved', 'Rejected')
+        `);
+
+        res.json({
+            total_applications: Number(total[0].total_applications),
+            total_approved: Number(approved[0].total_approved),
+            disbursed: Number(disbursed[0].disbursed),
+            avg_process: Number(
+                Number(process[0].avg_process || 0).toFixed(1)
+            )
+        });
+
+    } catch (error) {
+        console.error("Reports stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load reports statistics"
+        });
+    }
+};
+
+const getWeeklyVerificationStats = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                DATE_FORMAT(application_date, '%a') AS day,
+                COUNT(*) AS total_verifications
+            FROM applications
+            WHERE application_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+            GROUP BY DATE(application_date), DATE_FORMAT(application_date, '%a')
+            ORDER BY DATE(application_date)
+        `);
+
+        res.status(200).json(rows);
+
+    } catch (error) {
+        console.error("Weekly verification stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load weekly verification statistics"
+        });
+    }
+};
+
+
 module.exports = {
     getAdminProfile,
     updateAdminProfile,
     getUsers,
     updateUser,
     updateUserStatus,
-    inviteUser
+    inviteUser,
+    getDashboardStats,
+    getRecentApplications,
+    getUserStats,
+    getReportsStats,
+    getWeeklyVerificationStats,
 };
