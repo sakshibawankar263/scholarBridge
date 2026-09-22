@@ -12,8 +12,8 @@ const {
     getDashboardStats,
     getRecentApplications,
     getUserStats,
-     getReportsStats,
-     getWeeklyVerificationStats,
+    getReportsStats,
+    getWeeklyVerificationStats,
 } = require("../controllers/adminController");
 
 router.get("/dashboard/stats", getDashboardStats);
