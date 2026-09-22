@@ -436,7 +436,352 @@ const deleteEligibilityCriteria = async (req, res) => {
     }
 };
 
+// ===============================
+// MONTHLY APPLICATION ANALYTICS
+// ===============================
 
+const getMonthlyApplicationStats = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                DATE_FORMAT(application_date, '%b') AS month,
+                COUNT(*) AS total_applications
+            FROM applications
+            GROUP BY
+                MONTH(application_date),
+                DATE_FORMAT(application_date, '%b')
+            ORDER BY MONTH(application_date)
+        `);
+
+        res.status(200).json(rows);
+
+    } catch (error) {
+        console.error("Monthly application stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load monthly application statistics"
+        });
+    }
+};
+
+const getCategoryApplicationStats = async (req, res) => {
+    try {
+       const [rows] = await db.query(`
+    SELECT
+        sc.category_name AS category,
+        COUNT(a.application_id) AS total_applications
+    FROM scholarship_categories sc
+    LEFT JOIN scholarships s
+        ON sc.category_id = s.category_id
+    LEFT JOIN applications a
+        ON s.scholarship_id = a.scholarship_id
+    GROUP BY sc.category_id, sc.category_name
+    ORDER BY total_applications DESC
+`);
+
+        res.status(200).json(rows);
+
+    } catch (error) {
+        console.error("Category application stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load category application statistics"
+        });
+    }
+};
+
+const getScholarshipStats = async (req, res) => {
+    try {
+        const [total] = await db.query(`
+            SELECT COUNT(*) AS total_scholarships
+            FROM scholarships
+        `);
+
+        const [open] = await db.query(`
+            SELECT COUNT(*) AS currently_open
+            FROM scholarships
+            WHERE status = 'Open'
+        `);
+
+        const [closing] = await db.query(`
+            SELECT COUNT(*) AS closing_this_week
+            FROM scholarships
+            WHERE application_end_date IS NOT NULL
+              AND application_end_date BETWEEN CURDATE()
+              AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)
+              AND status = 'Open'
+        `);
+
+        const [budget] = await db.query(`
+            SELECT COALESCE(SUM(amount), 0) AS total_budget
+            FROM scholarships
+        `);
+
+        res.status(200).json({
+            total_scholarships: Number(total[0].total_scholarships),
+            currently_open: Number(open[0].currently_open),
+            closing_this_week: Number(closing[0].closing_this_week),
+            total_budget: Number(budget[0].total_budget)
+        });
+
+    } catch (error) {
+        console.error("Scholarship stats error:", error);
+
+        res.status(500).json({
+            message: "Failed to load scholarship statistics"
+        });
+    }
+};
+
+const getFundsDisbursed = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                COALESCE(SUM(s.amount), 0) AS funds_disbursed
+            FROM applications a
+            JOIN scholarships s
+                ON a.scholarship_id = s.scholarship_id
+            WHERE a.status = 'Approved'
+        `);
+
+        res.status(200).json({
+            funds_disbursed: Number(rows[0].funds_disbursed)
+        });
+
+    } catch (error) {
+        console.error("Funds disbursed error:", error);
+
+        res.status(500).json({
+            message: "Failed to load funds disbursed"
+        });
+    }
+};
+
+
+
+const getAverageProcessTime = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                COALESCE(
+                    AVG(
+                        TIMESTAMPDIFF(
+                            DAY,
+                            application_date,
+                            updated_at
+                        )
+                    ),
+                    0
+                ) AS average_process_time
+            FROM applications
+            WHERE status IN ('Approved', 'Rejected')
+        `);
+
+        res.status(200).json({
+            average_process_time: Number(
+                Number(rows[0].average_process_time || 0).toFixed(1)
+            )
+        });
+
+    } catch (error) {
+        console.error("Average process time error:", error);
+
+        res.status(500).json({
+            message: "Failed to load average process time"
+        });
+    }
+};
+
+const getMonthlyApplicationStatus = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                DATE_FORMAT(application_date, '%b') AS month,
+                COUNT(*) AS applications,
+                SUM(CASE WHEN status = 'Approved' THEN 1 ELSE 0 END) AS approved,
+                SUM(CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END) AS rejected
+            FROM applications
+            WHERE application_date >= DATE_SUB(CURDATE(), INTERVAL 5 MONTH)
+            GROUP BY YEAR(application_date), MONTH(application_date)
+            ORDER BY YEAR(application_date), MONTH(application_date)
+        `);
+
+        res.json(rows.map(row => ({
+            month: row.month,
+            applications: Number(row.applications),
+            approved: Number(row.approved),
+            rejected: Number(row.rejected)
+        })));
+
+    } catch (error) {
+        console.error("Monthly application status error:", error);
+
+        res.status(500).json({
+            message: "Failed to load monthly application status"
+        });
+    }
+};
+
+
+const getMonthlyDisbursements = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                YEAR(a.updated_at) AS year,
+                MONTH(a.updated_at) AS month_number,
+                DATE_FORMAT(
+                    MIN(a.updated_at),
+                    '%b'
+                ) AS month,
+
+                COALESCE(
+                    SUM(s.amount),
+                    0
+                ) AS disbursed
+
+            FROM applications a
+
+            JOIN scholarships s
+                ON a.scholarship_id = s.scholarship_id
+
+            WHERE a.status = 'Approved'
+              AND a.updated_at >=
+                  DATE_SUB(CURDATE(), INTERVAL 5 MONTH)
+
+            GROUP BY
+                YEAR(a.updated_at),
+                MONTH(a.updated_at)
+
+            ORDER BY
+                YEAR(a.updated_at),
+                MONTH(a.updated_at)
+        `);
+
+        res.status(200).json(
+            rows.map(row => ({
+                month: row.month,
+                disbursed: Number(row.disbursed)
+            }))
+        );
+
+    } catch (error) {
+        console.error(
+            "Monthly disbursement error:",
+            error
+        );
+
+        res.status(500).json({
+            message: "Failed to load monthly disbursement"
+        });
+    }
+};
+
+
+const getWeeklyVerificationStatus = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                DATE(application_date) AS verification_date,
+                DATE_FORMAT(application_date, '%a') AS day,
+
+                SUM(
+                    CASE
+                        WHEN status = 'Under Verification'
+                        THEN 1 ELSE 0
+                    END
+                ) AS pending,
+
+                SUM(
+                    CASE
+                        WHEN status IN ('Approved', 'Rejected')
+                        THEN 1 ELSE 0
+                    END
+                ) AS completed
+
+            FROM applications
+
+            WHERE application_date >=
+                DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+
+            GROUP BY DATE(application_date),
+                     DATE_FORMAT(application_date, '%a')
+
+            ORDER BY DATE(application_date)
+        `);
+
+        res.json(rows.map(row => ({
+            day: row.day,
+            completed: Number(row.completed),
+            pending: Number(row.pending)
+        })));
+
+    } catch (error) {
+        console.error("Weekly verification status error:", error);
+
+        res.status(500).json({
+            message: "Failed to load weekly verification status"
+        });
+    }
+};
+
+const getMonthlyApprovalStats = async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT
+                YEAR(application_date) AS year,
+                MONTH(application_date) AS month_number,
+                DATE_FORMAT(
+                    MIN(application_date),
+                    '%b'
+                ) AS month,
+
+                SUM(
+                    CASE
+                        WHEN status = 'Approved' THEN 1
+                        ELSE 0
+                    END
+                ) AS approved,
+
+                SUM(
+                    CASE
+                        WHEN status = 'Rejected' THEN 1
+                        ELSE 0
+                    END
+                ) AS rejected
+
+            FROM applications
+
+            WHERE application_date >=
+                DATE_SUB(CURDATE(), INTERVAL 5 MONTH)
+
+            GROUP BY
+                YEAR(application_date),
+                MONTH(application_date)
+
+            ORDER BY
+                YEAR(application_date),
+                MONTH(application_date)
+        `);
+
+        res.status(200).json(
+            rows.map(row => ({
+                month: row.month,
+                approved: Number(row.approved),
+                rejected: Number(row.rejected)
+            }))
+        );
+
+    } catch (error) {
+        console.error(
+            "Monthly approval stats error:",
+            error
+        );
+
+        res.status(500).json({
+            message: "Failed to load monthly approval statistics"
+        });
+    }
+};
 // ===============================
 // EXPORT
 // ===============================
@@ -455,5 +800,15 @@ module.exports = {
     getEligibilityCriteria,
     addEligibilityCriteria,
     updateEligibilityCriteria,
-    deleteEligibilityCriteria
+    deleteEligibilityCriteria,
+    getMonthlyApplicationStats,
+    getCategoryApplicationStats,
+    getScholarshipStats,
+     getFundsDisbursed,
+     getAverageProcessTime,
+
+     getMonthlyApplicationStatus,
+getMonthlyDisbursements,
+getWeeklyVerificationStatus,
+getMonthlyApprovalStats
 };
