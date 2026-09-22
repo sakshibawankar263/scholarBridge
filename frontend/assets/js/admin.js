@@ -3,90 +3,236 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
   // 1. PRIMARY CHARTS INITIALIZATION
   // -------------------------------------------------------------
-  const applicationsCanvas = document.getElementById('applicationsChart');
+  const applicationsCanvas = document.getElementById("applicationsChart");
+
   if (applicationsCanvas) {
-    const ctx1 = applicationsCanvas.getContext('2d');
-
-    const gradientBlue = ctx1.createLinearGradient(0, 0, 0, 240);
-    gradientBlue.addColorStop(0, 'rgba(37, 99, 235, 0.25)');
-    gradientBlue.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
-
-    const gradientGreen = ctx1.createLinearGradient(0, 0, 0, 240);
-    gradientGreen.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
-    gradientGreen.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
-
-    new Chart(ctx1, {
-      type: 'line',
-      data: {
-        labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-        datasets: [
-          {
-            label: 'Applications',
-            data: [280, 420, 380, 540, 640, 720],
-            borderColor: '#2563eb',
-            borderWidth: 3,
-            fill: true,
-            backgroundColor: gradientBlue,
-            tension: 0.4,
-            pointRadius: 0,
-            pointHoverRadius: 6,
-            pointBackgroundColor: '#2563eb',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 2
-          },
-          {
-            label: 'Approved',
-            data: [160, 240, 220, 320, 384, 430],
-            borderColor: '#10b981',
-            borderWidth: 3,
-            fill: true,
-            backgroundColor: gradientGreen,
-            tension: 0.4,
-            pointRadius: 0,
-            pointHoverRadius: 6,
-            pointBackgroundColor: '#10b981',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 2
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 }, color: '#94a3b8' } },
-          y: { min: 0, max: 800, ticks: { stepSize: 200, font: { family: 'Inter', size: 11 }, color: '#94a3b8' }, grid: { color: '#f1f5f9' } }
+    fetch("http://localhost:5000/api/admin/analytics/monthly-applications")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Failed to load monthly applications");
         }
-      }
 
-    });
+        return response.json();
+      })
+      .then(data => {
+
+        const labels = data.map(item => item.month);
+
+        const applicationsData = data.map(
+          item => Number(item.total_applications)
+        );
+
+        const ctx = applicationsCanvas.getContext("2d");
+
+        new Chart(ctx, {
+          type: "line",
+
+          data: {
+            labels: labels,
+
+            datasets: [
+              {
+                label: "Applications",
+                data: applicationsData,
+
+                borderColor: "#2563eb",
+                borderWidth: 3,
+
+                backgroundColor: "rgba(37, 99, 235, 0.12)",
+
+                fill: true,
+                tension: 0.4,
+
+                pointRadius: 4,
+                pointHoverRadius: 6,
+
+                pointBackgroundColor: "#2563eb",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 2
+              }
+            ]
+          },
+
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+              mode: "index",
+              intersect: false
+            },
+
+            plugins: {
+              legend: {
+                display: false
+              }
+            },
+
+            scales: {
+              x: {
+                grid: {
+                  display: false
+                },
+
+                ticks: {
+                  font: {
+                    family: "Inter",
+                    size: 11
+                  },
+
+                  color: "#94a3b8"
+                }
+              },
+
+              y: {
+                beginAtZero: true,
+
+                ticks: {
+                  precision: 0,
+
+                  font: {
+                    family: "Inter",
+                    size: 11
+                  },
+
+                  color: "#94a3b8"
+                },
+
+                grid: {
+                  color: "#f1f5f9"
+                }
+              }
+            }
+          }
+        });
+      })
+
+      .catch(error => {
+        console.error(
+          "Monthly applications chart error:",
+          error
+        );
+      });
   }
 
-  const categoryCanvas = document.getElementById('categoryChart');
+  // -------------------------------------------------------------
+  // 2. CATEGORY APPLICATIONS CHART
+  // -------------------------------------------------------------
+
+  const categoryCanvas = document.getElementById("categoryChart");
+
   if (categoryCanvas) {
-    const ctx2 = categoryCanvas.getContext('2d');
-    new Chart(ctx2, {
-      type: 'doughnut',
-      data: {
-        labels: ['Merit', 'STEM', 'Need-Based', 'Women', 'Minority'],
-        datasets: [{
-          data: [35, 25, 20, 12, 8],
-          backgroundColor: ['#2563eb', '#a855f7', '#10b981', '#ec4899', '#f59e0b'],
-          borderWidth: 0,
-          hoverOffset: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '78%',
-        plugins: { legend: { display: false } }
-      }
-    });
-  }
+    fetch("http://localhost:5000/api/admin/analytics/category-applications")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Failed to load category applications");
+        }
 
+        return response.json();
+      })
+      .then(data => {
+
+        const labels = data.map(item => item.category);
+
+        const applicationData = data.map(
+          item => Number(item.total_applications)
+        );
+
+        // Update category percentage labels
+        const totalApplications = applicationData.reduce(
+          (sum, value) => sum + value,
+          0
+        );
+
+        const percentageContainer =
+          categoryCanvas.parentElement.nextElementSibling;
+
+        if (percentageContainer) {
+
+          const dotColors = [
+            "bg-blue-600",
+            "bg-purple-500",
+            "bg-emerald-500",
+            "bg-pink-500",
+            "bg-amber-500"
+          ];
+
+          percentageContainer.innerHTML = "";
+
+          data.forEach((item, index) => {
+
+            const count = Number(item.total_applications);
+
+            const percentage = totalApplications > 0
+              ? Math.round((count / totalApplications) * 100)
+              : 0;
+
+            const row = document.createElement("div");
+
+            row.className =
+              "flex justify-between items-center";
+
+            row.innerHTML = `
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full ${dotColors[index % dotColors.length]}"></span>
+                    ${item.category}
+                </span>
+
+                <span class="text-slate-500 font-semibold">
+                    ${percentage}%
+                </span>
+            `;
+
+            percentageContainer.appendChild(row);
+          });
+        }
+
+        const ctx = categoryCanvas.getContext("2d");
+
+        new Chart(ctx, {
+          type: "doughnut",
+
+          data: {
+            labels: labels,
+
+            datasets: [
+              {
+                data: applicationData,
+
+                backgroundColor: [
+                  "#2563eb",
+                  "#10b981",
+                  "#f59e0b",
+                  "#ef4444"
+                ],
+
+                borderWidth: 0
+              }
+            ]
+          },
+
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            cutout: "68%",
+
+            plugins: {
+              legend: {
+                display: false
+              }
+            }
+          }
+        });
+      })
+
+      .catch(error => {
+        console.error(
+          "Category applications chart error:",
+          error
+        );
+      });
+  }
   // -------------------------------------------------------------
   // 2. SCHOLARSHIP MODAL & TABLE LOGIC
   // -------------------------------------------------------------
@@ -197,6 +343,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  async function loadCategoryFilter() {
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/admin/categories"
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to load categories");
+      }
+
+      const categories = await response.json();
+
+      if (!categoryFilter) return;
+
+      categoryFilter.innerHTML =
+        '<option value="All">All Categories</option>';
+
+      categories.forEach(category => {
+        const option = document.createElement("option");
+
+        option.value = category.category_name;
+        option.textContent = category.category_name;
+
+        categoryFilter.appendChild(option);
+      });
+
+    } catch (error) {
+      console.error("Category filter error:", error);
+    }
+  }
+
   if (modalOverlay) {
     modalOverlay.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 hidden';
   }
@@ -232,22 +409,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const description = document.getElementById('modalDesc')?.value.trim() || '';
 
       const minimumPercentage =
-  document.getElementById('minimumPercentage')?.value || null;
+        document.getElementById('minimumPercentage')?.value || null;
 
-const maximumFamilyIncome =
-  document.getElementById('maximumFamilyIncome')?.value || null;
+      const maximumFamilyIncome =
+        document.getElementById('maximumFamilyIncome')?.value || null;
 
-const eligibleCategory =
-  document.getElementById('eligibleCategory')?.value.trim() || null;
+      const eligibleCategory =
+        document.getElementById('eligibleCategory')?.value.trim() || null;
 
-const eligibleGender =
-  document.getElementById('eligibleGender')?.value || 'Any';
+      const eligibleGender =
+        document.getElementById('eligibleGender')?.value || 'Any';
 
-const eligibleCourse =
-  document.getElementById('eligibleCourse')?.value.trim() || null;
+      const eligibleCourse =
+        document.getElementById('eligibleCourse')?.value.trim() || null;
 
-const ageLimit =
-  document.getElementById('ageLimit')?.value || null;
+      const ageLimit =
+        document.getElementById('ageLimit')?.value || null;
 
       try {
         // Category name se category_id find karna
@@ -292,34 +469,34 @@ const ageLimit =
         );
 
         if (!response.ok) {
-  throw new Error("Failed to create scholarship");
-}
+          throw new Error("Failed to create scholarship");
+        }
 
-const scholarshipData = await response.json();
+        const scholarshipData = await response.json();
 
-const scholarshipId = scholarshipData.scholarship_id;
+        const scholarshipId = scholarshipData.scholarship_id;
 
-const eligibilityResponse = await fetch(
-  `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      minimum_percentage: minimumPercentage,
-      maximum_family_income: maximumFamilyIncome,
-      eligible_category: eligibleCategory,
-      eligible_gender: eligibleGender,
-      eligible_course: eligibleCourse,
-      age_limit: ageLimit
-    })
-  }
-);
+        const eligibilityResponse = await fetch(
+          `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              minimum_percentage: minimumPercentage,
+              maximum_family_income: maximumFamilyIncome,
+              eligible_category: eligibleCategory,
+              eligible_gender: eligibleGender,
+              eligible_course: eligibleCourse,
+              age_limit: ageLimit
+            })
+          }
+        );
 
-if (!eligibilityResponse.ok) {
-  throw new Error("Failed to save eligibility criteria");
-}
+        if (!eligibilityResponse.ok) {
+          throw new Error("Failed to save eligibility criteria");
+        }
 
         alert("Scholarship added successfully!");
 
@@ -377,7 +554,7 @@ if (!eligibilityResponse.ok) {
     if (visibleCount) visibleCount.textContent = visibleRowsCount;
   }
 
-  if (searchInput) searchInput.addEventListener('input', renderUserTable);
+  if (searchInput) searchInput.addEventListener('input', filterTable);
   if (categoryFilter) categoryFilter.addEventListener('change', filterTable);
   if (statusFilter) statusFilter.addEventListener('change', filterTable);
 
@@ -425,7 +602,7 @@ if (!eligibilityResponse.ok) {
     if (e.target === editModal) closeModalHelper(editModal);
   });
 
-editScholarshipForm?.addEventListener('submit', async (e) => {
+  editScholarshipForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     if (!activeRowForEdit || !editModalInput) return;
@@ -435,127 +612,127 @@ editScholarshipForm?.addEventListener('submit', async (e) => {
     const newName = editModalInput.value.trim();
 
     if (!scholarshipId || !newName) {
-        alert("Scholarship ID or name is missing.");
-        return;
+      alert("Scholarship ID or name is missing.");
+      return;
     }
 
     try {
-        // 1. Existing scholarship data load
-        const scholarshipResponse = await fetch(
-            "http://localhost:5000/api/admin/scholarships"
+      // 1. Existing scholarship data load
+      const scholarshipResponse = await fetch(
+        "http://localhost:5000/api/admin/scholarships"
+      );
+
+      if (!scholarshipResponse.ok) {
+        throw new Error("Could not load scholarships");
+      }
+
+      const scholarships = await scholarshipResponse.json();
+
+      const scholarship = scholarships.find(
+        item => String(item.scholarship_id) === String(scholarshipId)
+      );
+
+      console.log("EDIT SCHOLARSHIP DATA:", scholarship);
+
+      if (!scholarship) {
+        throw new Error("Scholarship not found");
+      }
+
+      const formatDate = (value) => {
+        if (!value) return null;
+        return String(value).substring(0, 10);
+      };
+
+      // 2. Scholarship update
+      const scholarshipUpdateResponse = await fetch(
+        `http://localhost:5000/api/admin/scholarships/${scholarshipId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            category_id: scholarship.category_id,
+            scholarship_name: newName,
+            provider_name: scholarship.provider_name,
+            description: scholarship.description || "",
+            amount: scholarship.amount,
+            application_start_date:
+              formatDate(scholarship.application_start_date),
+            application_end_date:
+              formatDate(scholarship.application_end_date),
+            status: scholarship.status || "Open"
+          })
+        }
+      );
+
+      if (!scholarshipUpdateResponse.ok) {
+        throw new Error("Scholarship update failed");
+      }
+
+      // 3. Existing eligibility record load
+      const eligibilityResponse = await fetch(
+        `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
+      );
+
+      if (!eligibilityResponse.ok) {
+        throw new Error("Failed to load eligibility criteria");
+      }
+
+      const eligibilityData = await eligibilityResponse.json();
+      const eligibility = eligibilityData[0];
+
+      // 4. Eligibility update
+      if (eligibility) {
+        const eligibilityUpdateResponse = await fetch(
+          `http://localhost:5000/api/admin/eligibility/${eligibility.eligibility_id}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              minimum_percentage:
+                document.getElementById('editMinimumPercentage')?.value || null,
+
+              maximum_family_income:
+                document.getElementById('editMaximumFamilyIncome')?.value || null,
+
+              eligible_category:
+                document.getElementById('editEligibleCategory')?.value.trim() || null,
+
+              eligible_gender:
+                document.getElementById('editEligibleGender')?.value || "Any",
+
+              eligible_course:
+                document.getElementById('editEligibleCourse')?.value.trim() || null,
+
+              age_limit:
+                document.getElementById('editAgeLimit')?.value || null
+            })
+          }
         );
 
-        if (!scholarshipResponse.ok) {
-            throw new Error("Could not load scholarships");
+        if (!eligibilityUpdateResponse.ok) {
+          throw new Error("Eligibility update failed");
         }
+      }
 
-        const scholarships = await scholarshipResponse.json();
+      alert("Scholarship and eligibility updated successfully.");
 
-        const scholarship = scholarships.find(
-            item => String(item.scholarship_id) === String(scholarshipId)
-        );
+      closeModalHelper(editModal);
 
-        console.log("EDIT SCHOLARSHIP DATA:", scholarship);
-
-        if (!scholarship) {
-            throw new Error("Scholarship not found");
-        }
-
-        const formatDate = (value) => {
-            if (!value) return null;
-            return String(value).substring(0, 10);
-        };
-
-        // 2. Scholarship update
-        const scholarshipUpdateResponse = await fetch(
-            `http://localhost:5000/api/admin/scholarships/${scholarshipId}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    category_id: scholarship.category_id,
-                    scholarship_name: newName,
-                    provider_name: scholarship.provider_name,
-                    description: scholarship.description || "",
-                    amount: scholarship.amount,
-                    application_start_date:
-                        formatDate(scholarship.application_start_date),
-                    application_end_date:
-                        formatDate(scholarship.application_end_date),
-                    status: scholarship.status || "Open"
-                })
-            }
-        );
-
-        if (!scholarshipUpdateResponse.ok) {
-            throw new Error("Scholarship update failed");
-        }
-
-        // 3. Existing eligibility record load
-        const eligibilityResponse = await fetch(
-            `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
-        );
-
-        if (!eligibilityResponse.ok) {
-            throw new Error("Failed to load eligibility criteria");
-        }
-
-        const eligibilityData = await eligibilityResponse.json();
-        const eligibility = eligibilityData[0];
-
-        // 4. Eligibility update
-        if (eligibility) {
-            const eligibilityUpdateResponse = await fetch(
-                `http://localhost:5000/api/admin/eligibility/${eligibility.eligibility_id}`,
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        minimum_percentage:
-                            document.getElementById('editMinimumPercentage')?.value || null,
-
-                        maximum_family_income:
-                            document.getElementById('editMaximumFamilyIncome')?.value || null,
-
-                        eligible_category:
-                            document.getElementById('editEligibleCategory')?.value.trim() || null,
-
-                        eligible_gender:
-                            document.getElementById('editEligibleGender')?.value || "Any",
-
-                        eligible_course:
-                            document.getElementById('editEligibleCourse')?.value.trim() || null,
-
-                        age_limit:
-                            document.getElementById('editAgeLimit')?.value || null
-                    })
-                }
-            );
-
-            if (!eligibilityUpdateResponse.ok) {
-                throw new Error("Eligibility update failed");
-            }
-        }
-
-        alert("Scholarship and eligibility updated successfully.");
-
-        closeModalHelper(editModal);
-
-        if (typeof loadScholarships === "function") {
-            loadScholarships();
-        }
+      if (typeof loadScholarships === "function") {
+        loadScholarships();
+      }
 
     } catch (error) {
-        console.error("Edit error:", error);
-        alert("Failed to update scholarship or eligibility.");
+      console.error("Edit error:", error);
+      alert("Failed to update scholarship or eligibility.");
     }
-});
+  });
 
-document.getElementById('deleteEligibilityBtn')?.addEventListener('click', async () => {
+  document.getElementById('deleteEligibilityBtn')?.addEventListener('click', async () => {
 
     if (!activeRowForEdit) return;
 
@@ -563,59 +740,59 @@ document.getElementById('deleteEligibilityBtn')?.addEventListener('click', async
     const scholarshipId = editBtn?.dataset.id;
 
     if (!scholarshipId) {
-        alert("Scholarship ID not found.");
-        return;
+      alert("Scholarship ID not found.");
+      return;
     }
 
     const confirmed = confirm(
-        "Are you sure you want to delete this eligibility criteria?"
+      "Are you sure you want to delete this eligibility criteria?"
     );
 
     if (!confirmed) {
-        return;
+      return;
     }
 
     try {
-        // Existing eligibility record find karo
-        const response = await fetch(
-            `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
-        );
+      // Existing eligibility record find karo
+      const response = await fetch(
+        `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
+      );
 
-        if (!response.ok) {
-            throw new Error("Failed to load eligibility");
+      if (!response.ok) {
+        throw new Error("Failed to load eligibility");
+      }
+
+      const eligibilityData = await response.json();
+      const eligibility = eligibilityData[0];
+
+      if (!eligibility) {
+        alert("No eligibility criteria found.");
+        return;
+      }
+
+      // Eligibility delete
+      const deleteResponse = await fetch(
+        `http://localhost:5000/api/admin/eligibility/${eligibility.eligibility_id}`,
+        {
+          method: "DELETE"
         }
+      );
 
-        const eligibilityData = await response.json();
-        const eligibility = eligibilityData[0];
+      if (!deleteResponse.ok) {
+        throw new Error("Delete request failed");
+      }
 
-        if (!eligibility) {
-            alert("No eligibility criteria found.");
-            return;
-        }
+      const data = await deleteResponse.json();
 
-        // Eligibility delete
-        const deleteResponse = await fetch(
-            `http://localhost:5000/api/admin/eligibility/${eligibility.eligibility_id}`,
-            {
-                method: "DELETE"
-            }
-        );
+      alert(data.message || "Eligibility criteria deleted successfully.");
 
-        if (!deleteResponse.ok) {
-            throw new Error("Delete request failed");
-        }
-
-        const data = await deleteResponse.json();
-
-        alert(data.message || "Eligibility criteria deleted successfully.");
-
-        closeModalHelper(editModal);
+      closeModalHelper(editModal);
 
     } catch (error) {
-        console.error("Delete eligibility error:", error);
-        alert("Failed to delete eligibility criteria.");
+      console.error("Delete eligibility error:", error);
+      alert("Failed to delete eligibility criteria.");
     }
-});
+  });
 
   if (tableBody) {
     tableBody.addEventListener('click', async (e) => {
@@ -671,27 +848,27 @@ document.getElementById('deleteEligibilityBtn')?.addEventListener('click', async
         const seats = targetRow.querySelector('td:nth-child(6)')?.textContent || 'N/A';
         const deadline = targetRow.querySelector('td:nth-child(8) .font-bold')?.textContent || 'N/A';
         const scholarshipResponse = await fetch(
-  "http://localhost:5000/api/admin/scholarships"
-);
+          "http://localhost:5000/api/admin/scholarships"
+        );
 
-if (!scholarshipResponse.ok) {
-  throw new Error("Failed to load scholarship details");
-}
+        if (!scholarshipResponse.ok) {
+          throw new Error("Failed to load scholarship details");
+        }
 
-const scholarships = await scholarshipResponse.json();
+        const scholarships = await scholarshipResponse.json();
 
-const scholarship = scholarships.find(
-  item => String(item.scholarship_id) === String(id)
-);
+        const scholarship = scholarships.find(
+          item => String(item.scholarship_id) === String(id)
+        );
 
-const description = scholarship?.description || 'N/A';
+        const description = scholarship?.description || 'N/A';
         const eligibilityResponse = await fetch(
-  `http://localhost:5000/api/admin/scholarships/${id}/eligibility`
-);
+          `http://localhost:5000/api/admin/scholarships/${id}/eligibility`
+        );
 
-const eligibilityData = await eligibilityResponse.json();
+        const eligibilityData = await eligibilityResponse.json();
 
-const eligibility = eligibilityData[0] || {};
+        const eligibility = eligibilityData[0] || {};
 
         if (viewModalContent) {
           viewModalContent.innerHTML = `
@@ -782,171 +959,171 @@ const eligibility = eligibilityData[0] || {};
         openModalHelper(viewModal);
       }
 
-    if (editBtn) {
+      if (editBtn) {
 
-    activeRowForEdit = targetRow;
+        activeRowForEdit = targetRow;
 
-    const scholarshipId = editBtn.dataset.id;
+        const scholarshipId = editBtn.dataset.id;
 
-    try {
-        // Scholarship data
-        const scholarshipResponse = await fetch(
+        try {
+          // Scholarship data
+          const scholarshipResponse = await fetch(
             "http://localhost:5000/api/admin/scholarships"
-        );
+          );
 
-        if (!scholarshipResponse.ok) {
+          if (!scholarshipResponse.ok) {
             throw new Error("Failed to load scholarship");
-        }
+          }
 
-        const scholarships = await scholarshipResponse.json();
+          const scholarships = await scholarshipResponse.json();
 
-        const scholarship = scholarships.find(
+          const scholarship = scholarships.find(
             item => String(item.scholarship_id) === String(scholarshipId)
-        );
+          );
 
-        if (!scholarship) {
+          if (!scholarship) {
             throw new Error("Scholarship not found");
-        }
+          }
 
-        // Scholarship fields fill
-        document.getElementById('editModalInput').value =
+          // Scholarship fields fill
+          document.getElementById('editModalInput').value =
             scholarship.scholarship_name || '';
 
-        document.getElementById('editModalOrg').value =
+          document.getElementById('editModalOrg').value =
             scholarship.provider_name || '';
 
-        document.getElementById('editModalAmount').value =
+          document.getElementById('editModalAmount').value =
             scholarship.amount ?? '';
 
-        document.getElementById('editModalDeadline').value =
+          document.getElementById('editModalDeadline').value =
             scholarship.application_end_date
-                ? String(scholarship.application_end_date).substring(0, 10)
-                : '';
+              ? String(scholarship.application_end_date).substring(0, 10)
+              : '';
 
-        document.getElementById('editModalDesc').value =
+          document.getElementById('editModalDesc').value =
             scholarship.description || '';
 
-        // Categories load
-        const categoryResponse = await fetch(
+          // Categories load
+          const categoryResponse = await fetch(
             "http://localhost:5000/api/admin/categories"
-        );
+          );
 
-        if (!categoryResponse.ok) {
+          if (!categoryResponse.ok) {
             throw new Error("Failed to load categories");
-        }
+          }
 
-        const categories = await categoryResponse.json();
+          const categories = await categoryResponse.json();
 
-        const categorySelect =
+          const categorySelect =
             document.getElementById('editModalCategory');
 
-        if (categorySelect) {
+          if (categorySelect) {
 
             categorySelect.innerHTML =
-                '<option value="">Select category</option>';
+              '<option value="">Select category</option>';
 
             categories.forEach(category => {
 
-                const option = document.createElement('option');
+              const option = document.createElement('option');
 
-                option.value = category.category_id;
-                option.textContent = category.category_name;
+              option.value = category.category_id;
+              option.textContent = category.category_name;
 
-                if (
-                    String(category.category_id) ===
-                    String(scholarship.category_id)
-                ) {
-                    option.selected = true;
-                }
+              if (
+                String(category.category_id) ===
+                String(scholarship.category_id)
+              ) {
+                option.selected = true;
+              }
 
-                categorySelect.appendChild(option);
+              categorySelect.appendChild(option);
             });
-        }
+          }
 
-        // Existing eligibility load
-        const eligibilityResponse = await fetch(
+          // Existing eligibility load
+          const eligibilityResponse = await fetch(
             `http://localhost:5000/api/admin/scholarships/${scholarshipId}/eligibility`
-        );
+          );
 
-        if (!eligibilityResponse.ok) {
+          if (!eligibilityResponse.ok) {
             throw new Error("Failed to load eligibility criteria");
-        }
+          }
 
-        const eligibilityData = await eligibilityResponse.json();
-        const eligibility = eligibilityData[0] || {};
+          const eligibilityData = await eligibilityResponse.json();
+          const eligibility = eligibilityData[0] || {};
 
-        document.getElementById('editMinimumPercentage').value =
+          document.getElementById('editMinimumPercentage').value =
             eligibility.minimum_percentage ?? '';
 
-        document.getElementById('editMaximumFamilyIncome').value =
+          document.getElementById('editMaximumFamilyIncome').value =
             eligibility.maximum_family_income ?? '';
 
-        document.getElementById('editEligibleCategory').value =
+          document.getElementById('editEligibleCategory').value =
             eligibility.eligible_category ?? '';
 
-        document.getElementById('editEligibleGender').value =
+          document.getElementById('editEligibleGender').value =
             eligibility.eligible_gender ?? 'Any';
 
-        document.getElementById('editEligibleCourse').value =
+          document.getElementById('editEligibleCourse').value =
             eligibility.eligible_course ?? '';
 
-        document.getElementById('editAgeLimit').value =
+          document.getElementById('editAgeLimit').value =
             eligibility.age_limit ?? '';
 
-    } catch (error) {
+        } catch (error) {
 
-        console.error("Load edit data error:", error);
-        alert("Failed to load scholarship details.");
+          console.error("Load edit data error:", error);
+          alert("Failed to load scholarship details.");
 
-        return;
-    }
+          return;
+        }
 
-    openModalHelper(editModal);
-}
+        openModalHelper(editModal);
+      }
     });
   }
 
   // -------------------------------------------------------------
   // 5. USER MANAGEMENT SYSTEM
   // -------------------------------------------------------------
-let usersData = [];
+  let usersData = [];
 
-// =====================================================
-// USER MANAGEMENT - LOAD USERS FROM DATABASE
-// =====================================================
+  // =====================================================
+  // USER MANAGEMENT - LOAD USERS FROM DATABASE
+  // =====================================================
 
-async function loadUsersFromDatabase() {
+  async function loadUsersFromDatabase() {
     try {
-        const response = await fetch(
-            "http://localhost:5000/api/admin/users"
-        );
+      const response = await fetch(
+        "http://localhost:5000/api/admin/users"
+      );
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch users");
-        }
+      if (!response.ok) {
+        throw new Error("Failed to fetch users");
+      }
 
-        const users = await response.json();
+      const users = await response.json();
 
-        console.log("Users from database:", users);
+      console.log("Users from database:", users);
 
-        usersData = users.map(user => ({
-            id: user.user_id,
-            name: user.full_name,
-            email: user.email,
-            role: user.role,
-            status: user.account_status,
-            joined: user.created_at,
-            applications: user.application_count
-        }));
+      usersData = users.map(user => ({
+        id: user.user_id,
+        name: user.full_name,
+        email: user.email,
+        role: user.role,
+        status: user.account_status,
+        joined: user.created_at,
+        applications: user.application_count
+      }));
 
-        renderUserTable();
+      renderUserTable();
 
     } catch (error) {
-        console.error("Load users error:", error);
+      console.error("Load users error:", error);
     }
-}
+  }
 
-loadUsersFromDatabase();
+  loadUsersFromDatabase();
 
   let currentRoleFilter = 'All';
   let targetUserId = null;
@@ -966,31 +1143,31 @@ loadUsersFromDatabase();
   const userEditModal = document.getElementById('userEditModal');
   const suspendModal = document.getElementById('suspendUserModal');
 
- function renderUserTable () {
+  function renderUserTable() {
     if (!userTableBody) return;
 
     let filtered = [...usersData];
 
     if (currentRoleFilter !== 'All') {
-     filtered = filtered.filter(
-    u => u.role.toLowerCase() === currentRoleFilter.toLowerCase()
-);
+      filtered = filtered.filter(
+        u => u.role.toLowerCase() === currentRoleFilter.toLowerCase()
+      );
     }
-   if (userStatusFilter && userStatusFilter.value !== 'All') {
-    filtered = filtered.filter(
+    if (userStatusFilter && userStatusFilter.value !== 'All') {
+      filtered = filtered.filter(
         u => u.status.toLowerCase() === userStatusFilter.value.toLowerCase()
-    );
-}
-   if (searchInput && searchInput.value.trim() !== '') {
+      );
+    }
+    if (searchInput && searchInput.value.trim() !== '') {
 
-    const q = searchInput.value.toLowerCase().trim();
+      const q = searchInput.value.toLowerCase().trim();
 
-    filtered = filtered.filter(u =>
+      filtered = filtered.filter(u =>
         (u.name || '').toLowerCase().includes(q) ||
         (u.email || '').toLowerCase().includes(q)
-    );
+      );
 
-}
+    }
 
     if (sortSelect) {
       const sortValue = sortSelect.value;
@@ -1019,18 +1196,18 @@ loadUsersFromDatabase();
     filtered.forEach(user => {
       const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
 
-     const roleBadgeStyles = {
-    student: 'bg-blue-50 text-blue-600',
-    verifier: 'bg-emerald-50 text-emerald-600',
-    admin: 'bg-purple-50 text-purple-600'
-};
+      const roleBadgeStyles = {
+        student: 'bg-blue-50 text-blue-600',
+        verifier: 'bg-emerald-50 text-emerald-600',
+        admin: 'bg-purple-50 text-purple-600'
+      };
 
-const roleKey = user.role.toLowerCase();
+      const roleKey = user.role.toLowerCase();
 
-     const statusKey = user.status.toLowerCase();
+      const statusKey = user.status.toLowerCase();
 
-const isSuspendedOrInactive =
-    statusKey === 'suspended' || statusKey === 'inactive';
+      const isSuspendedOrInactive =
+        statusKey === 'suspended' || statusKey === 'inactive';
       const actionBtnClass = isSuspendedOrInactive
         ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
         : 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700';
@@ -1083,9 +1260,9 @@ const isSuspendedOrInactive =
     const countAdmin = document.getElementById('count-admin');
 
     if (countAll) countAll.textContent = usersData.length;
-   if (countStudent) countStudent.textContent = usersData.filter(u => u.role.toLowerCase() === 'student').length;
-if (countVerifier) countVerifier.textContent = usersData.filter(u => u.role.toLowerCase() === 'verifier').length;
-if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCase() === 'admin').length;
+    if (countStudent) countStudent.textContent = usersData.filter(u => u.role.toLowerCase() === 'student').length;
+    if (countVerifier) countVerifier.textContent = usersData.filter(u => u.role.toLowerCase() === 'verifier').length;
+    if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCase() === 'admin').length;
   }
 
   roleTabs.forEach(tab => {
@@ -1115,22 +1292,22 @@ if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCas
 
   if (userTableBody) {
     userTableBody.addEventListener('click', async (e) => {
-        console.log("TABLE CLICK:", e.target);
+      console.log("TABLE CLICK:", e.target);
       const viewBtn = e.target.closest('.btn-view');
       const editBtn = e.target.closest('.btn-edit');
       const suspendBtn = e.target.closest('.btn-suspend');
 
       if (viewBtn) handleUserView(viewBtn.dataset.id);
       if (editBtn) {
-    handleUserEdit(editBtn.dataset.id);
-}
+        handleUserEdit(editBtn.dataset.id);
+      }
       if (suspendBtn) handleUserSuspendModal(suspendBtn.dataset.id);
     });
   }
 
   function handleUserView(id) {
-   const user = usersData.find(u => String(u.id) === String(id));
-   console.log("FOUND USER:", user);
+    const user = usersData.find(u => String(u.id) === String(id));
+    console.log("FOUND USER:", user);
     if (!user) return;
 
     const content = document.getElementById('userViewContent');
@@ -1151,19 +1328,19 @@ if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCas
   }
 
   function handleUserEdit(id) {
-   const user = usersData.find(u => String(u.id) === String(id));
+    const user = usersData.find(u => String(u.id) === String(id));
     if (!user) return;
 
     document.getElementById('editUserId').value = user.id;
     document.getElementById('editUserName').value = user.name;
     document.getElementById('editUserEmail').value = user.email;
- document.getElementById('editUserRole').value =
-    user.role.charAt(0).toUpperCase() + user.role.slice(1);
+    document.getElementById('editUserRole').value =
+      user.role.charAt(0).toUpperCase() + user.role.slice(1);
 
     userEditModal?.classList.remove('hidden');
   }
 
- document.getElementById('userEditForm')?.addEventListener('submit', async (e) => {
+  document.getElementById('userEditForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const id = document.getElementById('editUserId').value;
@@ -1173,47 +1350,47 @@ if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCas
     const role = document.getElementById('editUserRole').value;
 
     try {
-        const response = await fetch(
-            `http://localhost:5000/api/admin/users/${id}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    full_name: fullName,
-                    email: email,
-                    role: role
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Failed to update user");
+      const response = await fetch(
+        `http://localhost:5000/api/admin/users/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            full_name: fullName,
+            email: email,
+            role: role
+          })
         }
+      );
 
-        console.log("User updated:", data);
+      const data = await response.json();
 
-        userEditModal?.classList.add('hidden');
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to update user");
+      }
 
-        await loadUsersFromDatabase();
+      console.log("User updated:", data);
+
+      userEditModal?.classList.add('hidden');
+
+      await loadUsersFromDatabase();
 
     } catch (error) {
-        console.error("Update user error:", error);
-        alert("Failed to update user");
+      console.error("Update user error:", error);
+      alert("Failed to update user");
     }
-});
+  });
 
   function handleUserSuspendModal(id) {
     targetUserId = id;
     const user = usersData.find(u => String(u.id) === String(id));
     if (!user) return;
 
-   const actionText = user.status.toLowerCase() === 'active'
-    ? 'suspend'
-    : 'activate';
+    const actionText = user.status.toLowerCase() === 'active'
+      ? 'suspend'
+      : 'activate';
     document.getElementById('suspendModalTitle').textContent = `${actionText.toUpperCase()} User`;
     document.getElementById('suspendModalBody').textContent = `Are you sure you want to ${actionText} ${user.name}?`;
 
@@ -1223,47 +1400,47 @@ if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCas
   document.getElementById('confirmSuspendBtn')?.addEventListener('click', async () => {
 
     const user = usersData.find(
-        u => String(u.id) === String(targetUserId)
+      u => String(u.id) === String(targetUserId)
     );
 
     if (!user) return;
 
-   const newStatus = user.status.toLowerCase() === 'active'
-    ? 'Suspended'
-    : 'Active';
+    const newStatus = user.status.toLowerCase() === 'active'
+      ? 'Suspended'
+      : 'Active';
 
     try {
-        const response = await fetch(
-            `http://localhost:5000/api/admin/users/${targetUserId}/status`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    account_status: newStatus.toLowerCase()
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Failed to update user status");
+      const response = await fetch(
+        `http://localhost:5000/api/admin/users/${targetUserId}/status`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            account_status: newStatus.toLowerCase()
+          })
         }
+      );
 
-        user.status = newStatus;
+      const data = await response.json();
 
-        renderUserTable();
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to update user status");
+      }
 
-        suspendModal?.classList.add('hidden');
+      user.status = newStatus;
 
-        console.log("User status updated:", data);
+      renderUserTable();
+
+      suspendModal?.classList.add('hidden');
+
+      console.log("User status updated:", data);
 
     } catch (error) {
-        console.error("Update user status error:", error);
+      console.error("Update user status error:", error);
     }
-});
+  });
 
   // Invite Modal Actions
   const openInviteModal = () => inviteModal?.classList.remove('hidden');
@@ -1284,61 +1461,61 @@ if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCas
 
   if (inviteForm) {
     inviteForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+      e.preventDefault();
 
-        const name = document.getElementById('inviteName').value.trim();
-        const email = document.getElementById('inviteEmail').value.trim();
-        const role = document.getElementById('inviteRole').value;
+      const name = document.getElementById('inviteName').value.trim();
+      const email = document.getElementById('inviteEmail').value.trim();
+      const role = document.getElementById('inviteRole').value;
 
-        if (!name || !email || !role) {
-            alert('Please fill all fields.');
-            return;
+      if (!name || !email || !role) {
+        alert('Please fill all fields.');
+        return;
+      }
+
+      // Temporary password for the invited account
+      const password = prompt('Set a temporary password for this user:');
+
+      if (!password) {
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          'http://localhost:5000/api/admin/users/invite',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              full_name: name,
+              email: email,
+              password: password,
+              role: role.toLowerCase()
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Failed to invite user');
         }
 
-        // Temporary password for the invited account
-        const password = prompt('Set a temporary password for this user:');
+        alert('User invited successfully.');
 
-        if (!password) {
-            return;
-        }
+        inviteForm.reset();
+        closeInviteModal();
 
-        try {
-            const response = await fetch(
-                'http://localhost:5000/api/admin/users/invite',
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        full_name: name,
-                        email: email,
-                        password: password,
-                        role: role.toLowerCase()
-                    })
-                }
-            );
+        // Reload users from database
+        await loadUsers();
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Failed to invite user');
-            }
-
-            alert('User invited successfully.');
-
-            inviteForm.reset();
-            closeInviteModal();
-
-            // Reload users from database
-            await loadUsers();
-
-        } catch (error) {
-            console.error('Invite user error:', error);
-            alert(error.message || 'Failed to invite user.');
-        }
+      } catch (error) {
+        console.error('Invite user error:', error);
+        alert(error.message || 'Failed to invite user.');
+      }
     });
-}
+  }
 
   ['closeUserViewModal', 'closeUserViewModalBtn'].forEach(id => {
     document.getElementById(id)?.addEventListener('click', () => userViewModal?.classList.add('hidden'));
@@ -1352,261 +1529,7 @@ if (countAdmin) countAdmin.textContent = usersData.filter(u => u.role.toLowerCas
   if (sortSelect) sortSelect.addEventListener('change', renderUserTable);
 
   renderUserTable();
-
-  // -------------------------------------------------------------
-  // 6. SECONDARY ANALYTICS & STATISTICAL CHARTS
-  // -------------------------------------------------------------
-  const getCtx = (id) => {
-    const el = document.getElementById(id);
-    return el ? el.getContext('2d') : null;
-  };
-
-  const monthlyCtx = getCtx('monthlyApplicationsChart');
-  if (monthlyCtx) {
-    const blueGradient = monthlyCtx.createLinearGradient(0, 0, 0, 240);
-    blueGradient.addColorStop(0, 'rgba(37, 99, 235, 0.15)');
-    blueGradient.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
-
-    new Chart(monthlyCtx, {
-      type: 'line',
-      data: {
-        labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-        datasets: [
-          {
-            label: 'applications',
-            data: [280, 420, 380, 560, 640, 720],
-            borderColor: '#2563eb',
-            borderWidth: 2.5,
-            tension: 0.4,
-            fill: true,
-            backgroundColor: blueGradient,
-            pointBackgroundColor: '#2563eb',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 2,
-            pointRadius: 5,
-            pointHoverRadius: 7
-          },
-          {
-            label: 'approved',
-            data: [180, 250, 220, 340, 390, 430],
-            borderColor: '#10b981',
-            borderDash: [4, 4],
-            borderWidth: 2,
-            tension: 0.4,
-            fill: false,
-            pointBackgroundColor: '#10b981',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 1.5,
-            pointRadius: 3,
-            pointHoverRadius: 6
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            enabled: true,
-            backgroundColor: '#ffffff',
-            titleColor: '#334155',
-            titleFont: { size: 13, weight: '600' },
-            bodyFont: { size: 13, weight: '500' },
-            padding: 12,
-            cornerRadius: 12,
-            borderWidth: 1,
-            borderColor: '#f1f5f9',
-            callbacks: {
-              title: (items) => items[0].label,
-              label: (context) => `${context.dataset.label} : ${context.raw}`,
-              labelTextColor: (context) => context.dataset.label === 'applications' ? '#2563eb' : '#10b981'
-            }
-          }
-        },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } },
-          y: { beginAtZero: true, max: 800, ticks: { stepSize: 200, color: '#94a3b8', font: { size: 11 } }, grid: { color: '#f8fafc' } }
-        }
-      },
-      plugins: [{
-        id: 'verticalGuideLine',
-        beforeDraw: (chart) => {
-          if (chart.tooltip?._active?.length) {
-            const activePoint = chart.tooltip._active[0];
-            const ctx = chart.ctx;
-            const x = activePoint.element.x;
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(x, chart.scales.y.top);
-            ctx.lineTo(x, chart.scales.y.bottom);
-            ctx.lineWidth = 1;
-            ctx.strokeStyle = '#e2e8f0';
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
-      }]
-    });
-  }
-
-  const approvalCtx = getCtx('approvalRatioChart');
-  if (approvalCtx) {
-    new Chart(approvalCtx, {
-      type: 'bar',
-      data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-        datasets: [
-          {
-            label: 'Approved',
-            data: [80, 85, 82, 88, 86, 91, 89],
-            backgroundColor: '#2563EB',
-            borderRadius: 4,
-            barPercentage: 0.4
-          },
-          {
-            label: 'Rejected',
-            data: [38, 35, 36, 32, 34, 28, 30],
-            backgroundColor: '#FCA5A5',
-            borderRadius: 4,
-            barPercentage: 0.4
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          tooltip: {
-            callbacks: {
-              label: (context) => `${context.dataset.label}: ${context.raw}%`
-            }
-          }
-        }
-      }
-    });
-  }
-
-  const weeklyCtx = getCtx('weeklyVerificationsChart');
-  if (weeklyCtx) {
-    new Chart(weeklyCtx, {
-      type: 'line',
-      data: {
-        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-        datasets: [
-          {
-            label: 'Completed',
-            data: [42, 56, 38, 68, 52, 35, 18],
-            borderColor: '#10B981',
-            borderWidth: 2,
-            tension: 0.4,
-            pointBackgroundColor: '#10B981'
-          },
-          {
-            label: 'Pending',
-            data: [15, 20, 28, 12, 22, 12, 8],
-            borderColor: '#F59E0B',
-            borderDash: [4, 4],
-            borderWidth: 2,
-            tension: 0.4,
-            pointBackgroundColor: '#F59E0B'
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false }
-      }
-    });
-  }
-
-  const scholarshipCtx = getCtx('scholarshipDistributionChart');
-  if (scholarshipCtx) {
-    new Chart(scholarshipCtx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Merit', 'STEM', 'Need-Based', 'Women', 'Minority'],
-        datasets: [{
-          data: [35, 25, 20, 12, 8],
-          backgroundColor: ['#2563EB', '#0EA5E9', '#10B981', '#EC4899', '#F59E0B'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '70%',
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: (context) => ` ${context.label}: ${context.raw}%`
-            }
-          }
-        }
-      }
-    });
-  }
-
-  const disbursementCtx = getCtx('disbursementChart');
-  if (disbursementCtx) {
-    const chartWidth = disbursementCtx.canvas.width || 400;
-    const gradient = disbursementCtx.createLinearGradient(0, 0, chartWidth, 0);
-    gradient.addColorStop(0, '#3B82F6');
-    gradient.addColorStop(0.5, '#3B82F6');
-    gradient.addColorStop(1, '#3B82F6');
-
-    new Chart(disbursementCtx, {
-      type: 'bar',
-      data: {
-        labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-        datasets: [{
-          label: 'Disbursement',
-          data: [40, 62, 56, 82, 95, 112],
-          backgroundColor: gradient,
-          borderRadius: 8,
-          borderSkipped: false,
-          barThickness: 48
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: (context) => ` ₹${context.raw} Lakhs`
-            }
-          }
-        },
-        scales: {
-          x: {
-            grid: { display: false },
-            ticks: { color: '#94A3B8', font: { size: 12, weight: '500' } }
-          },
-          y: {
-            beginAtZero: true,
-            max: 120,
-            ticks: {
-              stepSize: 30,
-              color: '#94A3B8',
-              font: { size: 12, weight: '500' }
-            },
-            grid: {
-              color: '#F1F5F9',
-              borderDash: [4, 4],
-              drawBorder: false
-            }
-          }
-        }
-      }
-    });
-  }
-
-
+  loadCategoryFilter();
   loadScholarships();
 });
 
@@ -2295,3 +2218,689 @@ if (settingsForm) {
   });
 }
 
+async function loadDashboardStats() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/dashboard/stats"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load dashboard statistics");
+    }
+
+    const data = await response.json();
+
+    const totalStudents = document.getElementById("totalStudents");
+    const activeScholarships = document.getElementById("activeScholarships");
+    const pendingReviews = document.getElementById("pendingReviews");
+    const approvalRate = document.getElementById("approvalRate");
+
+    if (totalStudents) {
+      totalStudents.textContent = data.total_students;
+    }
+
+    if (activeScholarships) {
+      activeScholarships.textContent = data.active_scholarships;
+    }
+
+    if (pendingReviews) {
+      pendingReviews.textContent = data.pending_reviews;
+    }
+
+    if (approvalRate) {
+      approvalRate.textContent = data.approval_rate + "%";
+    }
+
+  } catch (error) {
+    console.error("Dashboard stats error:", error);
+  }
+}
+
+loadDashboardStats();
+
+async function loadRecentApplications() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/dashboard/recent-applications"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load recent applications");
+    }
+
+    const applications = await response.json();
+
+    const tableBody = document.getElementById(
+      "recentApplicationsTable"
+    );
+
+    if (!tableBody) {
+      return;
+    }
+
+    tableBody.innerHTML = "";
+
+    applications.forEach(application => {
+      const row = document.createElement("tr");
+
+      row.className =
+        "hover:bg-slate-50/80 transition-colors cursor-pointer";
+
+      const applicationId = `APP-${String(
+        application.application_id
+      ).padStart(4, "0")}`;
+
+      const applicationDate = new Date(
+        application.application_date
+      );
+
+      const timeAgo = getTimeAgo(applicationDate);
+
+      let statusClass =
+        "bg-slate-50 text-slate-600";
+
+      if (application.status === "Pending") {
+        statusClass =
+          "bg-amber-50 text-amber-600";
+      } else if (application.status === "Approved") {
+        statusClass =
+          "bg-emerald-50 text-emerald-600";
+      } else if (application.status === "Rejected") {
+        statusClass =
+          "bg-rose-50 text-rose-600";
+      } else if (
+        application.status === "Under Verification"
+      ) {
+        statusClass =
+          "bg-blue-50 text-blue-600";
+      }
+
+      row.innerHTML = `
+                <td class="py-3.5 px-3 text-blue-600 font-bold">
+                    ${applicationId}
+                </td>
+
+                <td class="py-3.5 px-3 font-bold text-slate-800">
+                    ${application.student_name}
+                </td>
+
+                <td class="py-3.5 px-3 text-slate-500">
+                    ${application.scholarship_name}
+                </td>
+
+                <td class="py-3.5 px-3 font-bold text-slate-900">
+                    —
+                </td>
+
+                <td class="py-3.5 px-3">
+                    <span class="px-2 py-1 rounded-full text-[10px] font-bold ${statusClass}">
+                        ${application.status}
+                    </span>
+                </td>
+
+                <td class="py-3.5 px-3 text-slate-400">
+                    ${timeAgo}
+                </td>
+            `;
+
+      tableBody.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error(
+      "Recent applications error:",
+      error
+    );
+  }
+}
+
+function getTimeAgo(date) {
+  const now = new Date();
+  const difference = now - date;
+
+  const minutes = Math.floor(
+    difference / (1000 * 60)
+  );
+
+  if (minutes < 1) {
+    return "Just now";
+  }
+
+  if (minutes < 60) {
+    return `${minutes}m ago`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return `${hours}h ago`;
+  }
+
+  const days = Math.floor(hours / 24);
+
+  return `${days}d ago`;
+}
+
+loadRecentApplications();
+
+// -------------------------------------------------------------
+// SCHOLARSHIP MANAGEMENT - STATISTICS
+// -------------------------------------------------------------
+
+async function loadScholarshipStats() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/scholarships/stats"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load scholarship statistics");
+    }
+
+    const data = await response.json();
+
+    const totalScholarships =
+      document.getElementById("totalScholarships");
+
+    const currentlyOpen =
+      document.getElementById("currentlyOpen");
+
+    const closingThisWeek =
+      document.getElementById("closingThisWeek");
+
+    const totalBudget =
+      document.getElementById("totalBudget");
+
+    if (totalScholarships) {
+      totalScholarships.textContent =
+        data.total_scholarships;
+    }
+
+    if (currentlyOpen) {
+      currentlyOpen.textContent =
+        data.currently_open;
+    }
+
+    if (closingThisWeek) {
+      closingThisWeek.textContent =
+        data.closing_this_week;
+    }
+
+    if (totalBudget) {
+      const budget = Number(data.total_budget);
+
+      totalBudget.textContent =
+        "₹" + budget.toLocaleString("en-IN");
+    }
+
+  } catch (error) {
+    console.error(
+      "Scholarship stats error:",
+      error
+    );
+  }
+}
+loadScholarshipStats();
+loadDashboardStats();
+
+
+async function loadFundsDisbursed() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/dashboard/funds-disbursed"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load funds disbursed");
+    }
+
+    const data = await response.json();
+
+    const fundsElement = document.getElementById("fundsDisbursed");
+
+    if (fundsElement) {
+      const amount = Number(data.funds_disbursed || 0);
+
+      fundsElement.textContent =
+        `₹${amount.toLocaleString("en-IN")}`;
+    }
+
+  } catch (error) {
+    console.error("Funds disbursed error:", error);
+  }
+}
+loadFundsDisbursed();
+
+async function loadAverageProcessTime() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/dashboard/average-process-time"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load average process time");
+    }
+
+    const data = await response.json();
+
+    const processTimeElement =
+      document.getElementById("avgProcessTime");
+
+    if (processTimeElement) {
+      processTimeElement.textContent =
+        `${data.average_process_time}d`;
+    }
+
+  } catch (error) {
+    console.error("Average process time error:", error);
+  }
+}
+loadAverageProcessTime();
+
+async function loadAdminName() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/profile/3"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load admin profile");
+    }
+
+    const data = await response.json();
+
+    const adminNameElement =
+      document.getElementById("adminName");
+
+    if (adminNameElement) {
+      adminNameElement.textContent = data.full_name;
+    }
+
+  } catch (error) {
+    console.error("Admin name error:", error);
+  }
+}
+
+loadAdminName();
+
+async function loadUserStats() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/users/stats"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load user statistics");
+    }
+
+    const data = await response.json();
+
+    const totalUsers = document.getElementById("totalUsers");
+    const totalStudents = document.getElementById("totalStudents");
+    const totalVerifiers = document.getElementById("totalVerifiers");
+    const activeToday = document.getElementById("activeToday");
+
+    if (totalUsers) {
+      totalUsers.textContent = data.total_users;
+    }
+
+    if (totalStudents) {
+      totalStudents.textContent = data.total_students;
+    }
+
+    if (totalVerifiers) {
+      totalVerifiers.textContent = data.total_verifiers;
+    }
+
+    if (activeToday) {
+      activeToday.textContent = data.active_today;
+    }
+
+  } catch (error) {
+    console.error("User stats error:", error);
+  }
+}
+
+loadUserStats();
+
+async function loadReportsStats() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/reports/stats"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load reports statistics");
+    }
+
+    const data = await response.json();
+
+    document.getElementById("reportTotalApplications").textContent =
+      data.total_applications;
+
+    document.getElementById("reportTotalApproved").textContent =
+      data.total_approved;
+
+    document.getElementById("reportDisbursed").textContent =
+      `₹${Number(data.disbursed).toLocaleString("en-IN")}`;
+
+    document.getElementById("reportAvgProcess").textContent =
+      `${data.avg_process}d`;
+
+  } catch (error) {
+    console.error("Reports stats error:", error);
+  }
+}
+
+loadReportsStats();
+
+
+loadMonthlyApplicationsChart();
+
+async function loadApprovalRatioChart() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/analytics/monthly-approval"
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Failed to load monthly approval data"
+      );
+    }
+
+    const data = await response.json();
+
+    const canvas = document.getElementById(
+      "approvalRatioChart"
+    );
+
+    if (!canvas) return;
+
+    const existingChart = Chart.getChart(canvas);
+
+    if (existingChart) {
+      existingChart.destroy();
+    }
+
+    new Chart(canvas.getContext("2d"), {
+      type: "bar",
+
+      data: {
+        labels: data.map(item => item.month),
+
+        datasets: [
+          {
+            label: "Approved",
+            data: data.map(item => item.approved),
+            borderRadius: 4
+          },
+          {
+            label: "Rejected",
+            data: data.map(item => item.rejected),
+            borderRadius: 4
+          }
+        ]
+      },
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          }
+        }
+      }
+    });
+
+  } catch (error) {
+    console.error(
+      "Approval ratio chart error:",
+      error
+    );
+  }
+}
+
+loadApprovalRatioChart();
+
+async function loadDisbursementChart() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/dashboard/funds-disbursed"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load disbursement data");
+    }
+
+    const data = await response.json();
+
+    const amount = Number(data.funds_disbursed || 0);
+
+    const canvas = document.getElementById(
+      "disbursementChart"
+    );
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Disbursed"],
+        datasets: [{
+          label: "Funds Disbursed",
+          data: [amount],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+
+  } catch (error) {
+    console.error(
+      "Disbursement chart error:",
+      error
+    );
+  }
+}
+
+loadDisbursementChart();
+
+async function loadScholarshipDistributionChart() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/analytics/category-applications"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load scholarship distribution");
+    }
+
+    const data = await response.json();
+
+    const total = data.reduce(
+    (sum, item) => sum + Number(item.total_applications),
+    0
+);
+
+const legend = document.getElementById("scholarshipLegend");
+
+if (legend) {
+    legend.innerHTML = data.map(item => {
+        const count = Number(item.total_applications);
+        const percentage = total > 0
+            ? Math.round((count / total) * 100)
+            : 0;
+
+        return `
+            <div class="flex justify-between">
+                <span>${item.category}</span>
+                <span>${percentage}%</span>
+            </div>
+        `;
+    }).join("");
+}
+
+    const labels = data.map(item => item.category);
+    const values = data.map(item => Number(item.total_applications));
+
+    const canvas = document.getElementById(
+      "scholarshipDistributionChart"
+    );
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Applications",
+          data: values,
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+
+  } catch (error) {
+    console.error(
+      "Scholarship distribution chart error:",
+      error
+    );
+  }
+}
+
+loadScholarshipDistributionChart();
+
+async function loadWeeklyVerificationsChart() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/analytics/weekly-verifications"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load weekly verifications");
+    }
+
+    const data = await response.json();
+
+    const labels = data.map(item => item.day);
+    const values = data.map(
+      item => Number(item.total_verifications)
+    );
+
+    const canvas = document.getElementById(
+      "weeklyVerificationsChart"
+    );
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Verifications",
+          data: values,
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+
+  } catch (error) {
+    console.error(
+      "Weekly verifications chart error:",
+      error
+    );
+  }
+}
+
+loadWeeklyVerificationsChart();
+
+async function loadMonthlyApplicationsChart() {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/admin/analytics/monthly-applications"
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to load monthly applications");
+    }
+
+    const data = await response.json();
+
+    const canvas = document.getElementById(
+      "monthlyApplicationsChart"
+    );
+
+    if (!canvas) return;
+
+    const existingChart = Chart.getChart(canvas);
+
+    if (existingChart) {
+      existingChart.destroy();
+    }
+
+    new Chart(canvas.getContext("2d"), {
+      type: "line",
+
+      data: {
+        labels: data.map(item => item.month),
+
+        datasets: [{
+          label: "Applications",
+          data: data.map(
+            item => Number(item.total_applications)
+          ),
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        }]
+      },
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          }
+        }
+      }
+    });
+
+  } catch (error) {
+    console.error(
+      "Monthly applications chart error:",
+      error
+    );
+  }
+}
+
+loadMonthlyApplicationsChart();
