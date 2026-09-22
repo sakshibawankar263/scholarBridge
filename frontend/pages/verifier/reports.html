@@ -1,420 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
+    <head>
 
-    <meta charset="UTF-8">
+        <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
 
-    <title>ScholarBridge | Reports</title>
+        <title>ScholarBridge | Reports</title>
 
+        <!-- Font Awesome -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <!-- Google Fonts -->
+        <link rel="preconnect"
+            href="https://fonts.googleapis.com">
 
+        <link rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossorigin>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+        <!-- Project CSS -->
+        <link rel="stylesheet"
+            href="../../assets/css/global.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+        <link rel="stylesheet"
+            href="../../assets/css/responsive.css">
 
+        <link rel="stylesheet"
+            href="../../assets/css/verifier.css">
 
-    <!-- Project CSS -->
-    <link rel="stylesheet"
-          href="../../assets/css/global.css">
+    </head>
 
-    <link rel="stylesheet"
-          href="../../assets/css/responsive.css">
+    <body>
 
-    <link rel="stylesheet"
-          href="../../assets/css/verifier.css">
-
-</head>
-
-
-<body>
-
-
-<!-- =====================================================
+        <!-- =====================================================
      SIDEBAR
 ===================================================== -->
 
-<aside class="sidebar">
+        <aside class="sidebar">
 
-    <div class="brand">
+            <div class="brand">
 
-        <div class="brand-icon">
+                <div class="brand-icon">
 
-            <i class="fa-solid fa-graduation-cap"></i>
+                    <i class="fa-solid fa-graduation-cap"></i>
 
-        </div>
+                </div>
 
+                <div class="brand-text">
 
-        <div class="brand-text">
+                    <h1>
+                        ScholarBridge
+                    </h1>
 
-            <h1>
-                ScholarBridge
-            </h1>
+                    <small>
+                        Verifier Portal
+                    </small>
 
-            <small>
-                Verifier Portal
-            </small>
+                </div>
 
-        </div>
+            </div>
+
+            <nav class="nav-menu">
+
+                <span class="nav-label">
+                    Menu
+                </span>
+
+                <!-- Dashboard -->
+                <a class="nav-link"
+                    href="dashboard.html">
+
+                    <span>
+
+                        <i class="fa-solid fa-house nav-icon"></i>
+
+                        Dashboard
+
+                    </span>
+
+                </a>
+
+                <!-- Verification Queue -->
+                <a class="nav-link"
+                    href="verification-queue.html">
+
+                    <span>
+
+                        <i class="fa-solid fa-clipboard-check nav-icon"></i>
+
+                        Verification Queue
+
+                    </span>
+
+                    <span class="nav-badge"
+                        data-pending-badge>
+
+                        0
+
+                    </span>
+
+                </a>
+
+                <!-- Document Review -->
+                <a class="nav-link"
+                    href="document-review.html">
+
+                    <span>
+
+                        <i class="fa-solid fa-file-circle-check nav-icon"></i>
+
+                        Document Review
+
+                    </span>
+
+                </a>
+
+                <!-- Completed -->
+                <a class="nav-link"
+                    href="completed.html">
+
+                    <span>
+
+                        <i class="fa-solid fa-circle-check nav-icon"></i>
+
+                        Completed
+
+                    </span>
+
+                </a>
+
+                <!-- Reports -->
+                <a class="nav-link active"
+                    href="reports.html">
+
+                    <span>
+
+                        <i class="fa-solid fa-chart-column nav-icon"></i>
+
+                        Reports
+
+                    </span>
+
+                </a>
+
+            </nav>
+
+            <!-- Logout -->
+            <div class="sidebar-footer">
+
+                <button class="nav-link logout"
+                    id="logoutBtn">
+
+                    <span>
+
+                        <i class="fa-solid fa-right-from-bracket nav-icon"></i>
+
+                        Logout
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- =====================================================
+     MAIN
+===================================================== -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+    <div>
+
+        <p id="topbarSubtitle">
+            A snapshot of verification activity across all
+            applications.
+        </p>
 
     </div>
 
+    ...
+</header>
 
-    <nav class="nav-menu">
+            <!-- =================================================
+         REPORTS
+    ================================================== -->
 
-        <span class="nav-label">
-            Menu
-        </span>
+            <section class="page-section active"
+                id="reports">
 
+                <div class="content">
 
-        <!-- Dashboard -->
-        <a class="nav-link"
-           href="dashboard.html">
+                    <!-- PAGE HEADER -->
+                    <div class="page-header">
 
-            <span>
+                        <div>
 
-                <i class="fa-solid fa-house nav-icon"></i>
+                            <h1>
 
-                Dashboard
+                                <i
+                                    class="fa-solid fa-chart-column title-icon"></i>
 
-            </span>
+                                Reports
 
-        </a>
+                            </h1>
 
+                            <p>
+                                A snapshot of verification activity across all
+                                applications.
+                            </p>
 
-        <!-- Verification Queue -->
-        <a class="nav-link"
-           href="verification-queue.html">
+                        </div>
 
-            <span>
+                    </div>
 
-                <i class="fa-solid fa-clipboard-check nav-icon"></i>
+                    <div class="page-header">
 
-                Verification Queue
+    
 
-            </span>
+    <div class="page-header-actions">
 
+        <button
+            type="button"
+            class="secondary"
+            onclick="printReport()"
+        >
+            <i class="fa-solid fa-print"></i>
+            Print Report
+        </button>
 
-            <span class="nav-badge"
-                  data-pending-badge>
-
-                0
-
-            </span>
-
-        </a>
-
-
-        <!-- Document Review -->
-        <a class="nav-link"
-           href="document-review.html">
-
-            <span>
-
-                <i class="fa-solid fa-file-circle-check nav-icon"></i>
-
-                Document Review
-
-            </span>
-
-        </a>
-
-
-        <!-- Completed -->
-        <a class="nav-link"
-           href="completed.html">
-
-            <span>
-
-                <i class="fa-solid fa-circle-check nav-icon"></i>
-
-                Completed
-
-            </span>
-
-        </a>
-
-
-        <!-- Reports -->
-        <a class="nav-link active"
-           href="reports.html">
-
-            <span>
-
-                <i class="fa-solid fa-chart-column nav-icon"></i>
-
-                Reports
-
-            </span>
-
-        </a>
-
-    </nav>
-
-
-    <!-- Logout -->
-    <div class="sidebar-footer">
-
-        <button class="nav-link logout"
-                id="logoutBtn">
-
-            <span>
-
-                <i class="fa-solid fa-right-from-bracket nav-icon"></i>
-
-                Logout
-
-            </span>
-
+        <button
+            type="button"
+            class="primary"
+            onclick="exportReportCSV()"
+        >
+            <i class="fa-solid fa-file-csv"></i>
+            Export CSV
         </button>
 
     </div>
 
-</aside>
+</div>
 
+                    <!-- REPORT STATS -->
+                    <div class="stats-grid"
+                        id="reportStats">
+                    </div>
 
-<!-- =====================================================
-     MAIN
-===================================================== -->
+                    <!-- CHARTS -->
+                    <div class="panel-grid-2">
 
-<main class="main-content">
+                        <!-- Document Type -->
+                        <div class="panel">
 
+                            <div class="panel-header">
 
-    <!-- TOPBAR -->
-    <header class="topbar">
+                                <div>
 
-        <div>
+                                    <h3>
+                                        Applications by Document Type
+                                    </h3>
 
-            <h2 id="topbarTitle">
-                Reports
-            </h2>
+                                    <p>
+                                        Which certificate type is most common
+                                    </p>
 
-            <p id="topbarSubtitle">
-                A snapshot of verification activity across all applications.
-            </p>
+                                </div>
 
-        </div>
+                            </div>
 
-
-        <div class="profile">
-
-            <div class="avatar">
-                C.B
-            </div>
-
-
-            <div>
-
-                <h3>
-                    Verifier
-                </h3>
-
-                <span>
-                    Senior Verifier
-                </span>
-
-            </div>
-
-        </div>
-
-    </header>
-
-
-    <!-- =================================================
-         REPORTS
-    ================================================== -->
-
-    <section class="page-section active"
-             id="reports">
-
-        <div class="content">
-
-
-            <!-- PAGE HEADER -->
-            <div class="page-header">
-
-                <div>
-
-                    <h1>
-
-                        <i class="fa-solid fa-chart-column title-icon"></i>
-
-                        Reports
-
-                    </h1>
-
-                    <p>
-                        A snapshot of verification activity across all applications.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- REPORT STATS -->
-            <div class="stats-grid"
-                 id="reportStats">
-            </div>
-
-
-            <!-- CHARTS -->
-            <div class="panel-grid-2">
-
-
-                <!-- Document Type -->
-                <div class="panel">
-
-                    <div class="panel-header">
-
-                        <div>
-
-                            <h3>
-                                Applications by Document Type
-                            </h3>
-
-                            <p>
-                                Which certificate type is most common
-                            </p>
+                            <div id="typeChart">
+                            </div>
 
                         </div>
 
-                    </div>
+                        <!-- Decision Breakdown -->
+                        <div class="panel">
 
+                            <div class="panel-header">
 
-                    <div id="typeChart">
-                    </div>
+                                <div>
 
-                </div>
+                                    <h3>
+                                        Decision Breakdown
+                                    </h3>
 
+                                    <p>
+                                        Share of pending, approved and rejected
+                                    </p>
 
-                <!-- Decision Breakdown -->
-                <div class="panel">
+                                </div>
 
-                    <div class="panel-header">
+                            </div>
 
-                        <div>
+                            <div class="donut-wrap">
 
-                            <h3>
-                                Decision Breakdown
-                            </h3>
+                                <div class="donut"
+                                    id="donut">
 
-                            <p>
-                                Share of pending, approved and rejected
-                            </p>
+                                    <div class="donut-center">
 
-                        </div>
+                                        <strong id="donutTotal">
+                                            0
+                                        </strong>
 
-                    </div>
+                                        <span>
+                                            Total
+                                        </span>
 
+                                    </div>
 
-                    <div class="donut-wrap">
+                                </div>
 
-
-                        <div class="donut"
-                             id="donut">
-
-
-                            <div class="donut-center">
-
-                                <strong id="donutTotal">
-                                    0
-                                </strong>
-
-                                <span>
-                                    Total
-                                </span>
+                                <div class="donut-legend"
+                                    id="donutLegend">
+                                </div>
 
                             </div>
 
                         </div>
 
+                    </div>
 
-                        <div class="donut-legend"
-                             id="donutLegend">
+                    <!-- Scholarship Chart -->
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Applications by Scholarship
+                                </h3>
+
+                                <p>
+                                    Distribution across scholarship programs
+                                </p>
+
+                            </div>
+
                         </div>
 
+                        <div id="scholarshipChart">
+                        </div>
 
                     </div>
 
                 </div>
 
+            </section>
+
+            <!-- TOAST -->
+            <div class="toast"
+                id="toast">
+
+                <span id="toastIcon">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </span>
+
+                <span id="toastMessage">
+                    Done
+                </span>
 
             </div>
 
+            <div id="footer"></div>
 
-            <!-- Scholarship Chart -->
-            <div class="panel">
+        </main>
 
-
-                <div class="panel-header">
-
-                    <div>
-
-                        <h3>
-                            Applications by Scholarship
-                        </h3>
-
-                        <p>
-                            Distribution across scholarship programs
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div id="scholarshipChart">
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-    </section>
-
-
-    <!-- TOAST -->
-    <div class="toast"
-         id="toast">
-
-        <span id="toastIcon">
-
-            <i class="fa-solid fa-check"></i>
-
-        </span>
-
-        <span id="toastMessage">
-            Done
-        </span>
-
-    </div>
-
-    <div id="footer"></div>
-
-</main>
-
-
-<!-- =====================================================
+        <!-- =====================================================
      JAVASCRIPT
 ===================================================== -->
-<script>
+        <script>
 
     fetch("../../components/footer.html")
 
@@ -442,8 +413,8 @@
 
 </script>
 
-<script src="../../assets/js/verifier.js"></script>
+        <script src="../../assets/js/verifier.js"></script>
 
-</body>
+    </body>
 
 </html>
