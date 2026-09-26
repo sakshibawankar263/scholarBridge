@@ -455,6 +455,3 @@ CREATE TABLE IF NOT EXISTS application_status_history (
         ON UPDATE CASCADE
 
 );
-
-
-
