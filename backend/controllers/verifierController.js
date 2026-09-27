@@ -161,8 +161,6 @@ const getApplications = async (req, res) => {
                 s.student_id,
                 s.course,
                 s.academic_percentage AS marks,
-                s.annual_income,
-                s.bank_account,
 
                 u.full_name AS student_name,
                 u.email AS student_email,

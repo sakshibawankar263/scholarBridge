@@ -8,287 +8,7 @@
    APPLICATION DATA
 ============================================================ */
 
-let APPLICATIONS = [
-
-    {
-        id: "APP-3011",
-        name: "Chitra Bankar",
-        course: "B.Tech • Computer Science",
-        type: "income",
-        income: "₹1,85,000",
-        marks: "87.4%",
-        bank: "SBI •••• 4521",
-        scholarship: "Merit-cum-Means Scholarship",
-        submitted: "12 Jul 2026",
-        status: "pending",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3012",
-        name: "Rohit Deshmukh",
-        course: "B.Sc • Physics",
-        type: "marks",
-        income: "₹2,40,000",
-        marks: "91.2%",
-        bank: "HDFC •••• 7783",
-        scholarship: "Post-Matric Scholarship",
-        submitted: "13 Jul 2026",
-        status: "pending",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3013",
-        name: "Sneha Kulkarni",
-        course: "B.A • Economics",
-        type: "caste",
-        income: "₹1,20,000",
-        marks: "79.8%",
-        bank: "ICICI •••• 2290",
-        scholarship: "Rural Talent Development Grant",
-        submitted: "14 Jul 2026",
-        status: "pending",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3014",
-        name: "Mohammed Arif",
-        course: "B.Tech • Electrical Engineering",
-        type: "income",
-        income: "₹1,60,000",
-        marks: "83.0%",
-        bank: "Axis •••• 5567",
-        scholarship: "STEM Future Leaders Fund",
-        submitted: "15 Jul 2026",
-        status: "pending",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3015",
-        name: "Priya Sharma",
-        course: "B.Tech • Computer Science",
-        type: "marks",
-        income: "₹2,10,000",
-        marks: "94.6%",
-        bank: "SBI •••• 9012",
-        scholarship: "National Merit Excellence Award",
-        submitted: "16 Jul 2026",
-        status: "pending",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3009",
-        name: "Karan Mehta",
-        course: "B.Com • Accounting & Finance",
-        type: "income",
-        income: "₹1,45,000",
-        marks: "88.0%",
-        bank: "SBI •••• 3346",
-        scholarship: "Merit-cum-Means Scholarship",
-        submitted: "08 Jul 2026",
-        status: "approved",
-        reviewedBy: "Verifier #04",
-        reviewedOn: "10 Jul 2026",
-
-        remark:
-            "All documents verified against originals. Income certificate matches declared bracket.",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3010",
-        name: "Fatima Sheikh",
-        course: "B.A • English Literature",
-        type: "marks",
-        income: "₹1,95,000",
-        marks: "89.5%",
-        bank: "HDFC •••• 6621",
-        scholarship: "National Merit Excellence Award",
-        submitted: "09 Jul 2026",
-        status: "approved",
-        reviewedBy: "Verifier #04",
-        reviewedOn: "11 Jul 2026",
-
-        remark:
-            "Marksheet cross-checked with board results portal. No discrepancies found.",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    },
-
-
-    {
-        id: "APP-3008",
-        name: "Vikram Singh",
-        course: "B.Sc • Mathematics",
-        type: "caste",
-        income: "₹1,05,000",
-        marks: "76.2%",
-        bank: "PNB •••• 8814",
-        scholarship: "Rural Talent Development Grant",
-        submitted: "07 Jul 2026",
-        status: "rejected",
-        reviewedBy: "Verifier #04",
-        reviewedOn: "09 Jul 2026",
-
-        remark:
-            "Caste certificate is expired. Applicant asked to resubmit a current certificate.",
-
-        documents: [
-            {
-                name: "Income Certificate.pdf",
-                size: "1.2 MB"
-            },
-            {
-                name: "Caste Certificate.pdf",
-                size: "1.1 MB"
-            },
-            {
-                name: "Marksheet.pdf",
-                size: "850 KB"
-            },
-            {
-                name: "Aadhaar Card.pdf",
-                size: "500 KB"
-            }
-        ]
-    }
-
-];
+let APPLICATIONS = [];
 
 
 /* ============================================================
@@ -365,6 +85,96 @@ async function apiRequest(endpoint, options = {}) {
 
 let currentApplicationId = null;
 let currentFilter = "all";
+
+/* ============================================================
+   LOAD VERIFIER PROFILE
+============================================================ */
+
+async function loadVerifierProfile() {
+    try {
+
+        const data = await apiRequest("/profile");
+
+        console.log("Verifier profile from backend:", data);
+
+        if (!data.success) {
+            throw new Error(
+                data.message || "Failed to load verifier profile"
+            );
+        }
+
+        const profile = data.data;
+
+        const verifierName =
+            profile.verifier_name ||
+            profile.full_name ||
+            "Verifier";
+
+        const verifierRole =
+            profile.designation ||
+            "Verifier";
+
+        const avatar =
+            document.getElementById("verifierAvatar");
+
+        const name =
+            document.getElementById("verifierName");
+
+        const role =
+            document.getElementById("verifierRole");
+
+        if (name) {
+            name.textContent = verifierName;
+        }
+
+        if (role) {
+            role.textContent = verifierRole;
+        }
+
+        if (avatar) {
+
+            const initials = verifierName
+                .trim()
+                .split(/\s+/)
+                .map(word => word.charAt(0))
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+
+            avatar.textContent =
+                initials || "V";
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Failed to load verifier profile:",
+            error
+        );
+
+        const name =
+            document.getElementById("verifierName");
+
+        const role =
+            document.getElementById("verifierRole");
+
+        const avatar =
+            document.getElementById("verifierAvatar");
+
+        if (name) {
+            name.textContent = "Verifier";
+        }
+
+        if (role) {
+            role.textContent = "Verifier";
+        }
+
+        if (avatar) {
+            avatar.textContent = "V";
+        }
+    }
+}
+
 
 /* ============================================================
    LOAD APPLICATIONS FROM BACKEND
@@ -497,7 +307,9 @@ async function loadApplications() {
     })
 );
 
-        console.log("Formatted applications:", APPLICATIONS);
+console.log("Formatted applications:", APPLICATIONS);
+
+syncPendingBadges();
 
 renderDashboard();
 renderVerification();
@@ -2068,7 +1880,7 @@ function renderCompleted() {
 
                 <td>
                     ${escapeHtml(
-                        app.remark || "-"
+                        app.remarks || "-"
                     )}
                 </td>
 
@@ -3334,26 +3146,6 @@ function quickDecision(
             "approved";
 
 
-        app.reviewedBy =
-            "Verifier #04";
-
-
-        app.reviewedOn =
-            new Date()
-                .toLocaleDateString(
-                    "en-GB",
-                    {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric"
-                    }
-                );
-
-
-        app.remark =
-            "Application approved after document verification.";
-
-
         renderAll();
 
 
@@ -3561,14 +3353,6 @@ function setupLogout() {
 }
 
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    setupLogout();
-
-    loadApplications();
-
-});
-
 
 /* ============================================================
    RENDER EVERYTHING
@@ -3576,17 +3360,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function renderAll() {
 
-    syncPendingBadges();
+   syncPendingBadges();
 
-    renderDashboard();
-
-    renderVerification();
-
-    renderDocumentReview();
-
-    renderCompleted();
-
-    renderReports();
+renderDashboard();
+renderVerification();
+renderDocumentReview();
+renderCompleted();
+renderReports();
 
 }
 
@@ -3602,7 +3382,8 @@ function initializeApp() {
     setupSearch();
     setupFilters();
     setupLogout();
-
+    
+    loadVerifierProfile();
     loadApplications();
 }
 
