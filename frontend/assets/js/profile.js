@@ -147,3 +147,25 @@ document.addEventListener("DOMContentLoaded", () => {
     loadStudentProfile();
     disableEditing();
 });
+
+const profile = result.data;
+
+// Update profile header with logged-in student's name
+const profileHeaderName = document.getElementById("profileHeaderName");
+const profileHeaderAvatar = document.getElementById("profileHeaderAvatar");
+
+if (profileHeaderName && profile.full_name) {
+    profileHeaderName.textContent = profile.full_name;
+}
+
+if (profileHeaderAvatar && profile.full_name) {
+    profileHeaderAvatar.textContent =
+        profile.full_name.charAt(0).toUpperCase();
+}
+
+// Fill profile fields using their name attributes
+fields.forEach(field => {
+    if (field.name && profile[field.name] !== undefined) {
+        field.value = profile[field.name] ?? "";
+    }
+});
