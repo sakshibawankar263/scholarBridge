@@ -596,22 +596,61 @@ const getMonthlyApplicationStatus = async (req, res) => {
     try {
         const [rows] = await db.query(`
             SELECT
-                DATE_FORMAT(application_date, '%b') AS month,
-                COUNT(*) AS applications,
-                SUM(CASE WHEN status = 'Approved' THEN 1 ELSE 0 END) AS approved,
-                SUM(CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END) AS rejected
-            FROM applications
-            WHERE application_date >= DATE_SUB(CURDATE(), INTERVAL 5 MONTH)
-            GROUP BY YEAR(application_date), MONTH(application_date)
-            ORDER BY YEAR(application_date), MONTH(application_date)
+                months.month,
+                COALESCE(COUNT(a.application_id), 0) AS applications,
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN a.status = 'Approved' THEN 1
+                            ELSE 0
+                        END
+                    ),
+                    0
+                ) AS approved,
+                COALESCE(
+                    SUM(
+                        CASE
+                            WHEN a.status = 'Rejected' THEN 1
+                            ELSE 0
+                        END
+                    ),
+                    0
+                ) AS rejected
+            FROM (
+                SELECT 'Apr' AS month, 4 AS month_number
+                UNION ALL SELECT 'May', 5
+                UNION ALL SELECT 'Jun', 6
+                UNION ALL SELECT 'Jul', 7
+                UNION ALL SELECT 'Aug', 8
+                UNION ALL SELECT 'Sep', 9
+                UNION ALL SELECT 'Oct', 10
+                UNION ALL SELECT 'Nov', 11
+                UNION ALL SELECT 'Dec', 12
+                UNION ALL SELECT 'Jan', 1
+                UNION ALL SELECT 'Feb', 2
+                UNION ALL SELECT 'Mar', 3
+            ) AS months
+            LEFT JOIN applications a
+                ON MONTH(a.application_date) = months.month_number
+                AND YEAR(a.application_date) = 2026
+            GROUP BY
+                months.month,
+                months.month_number
+            ORDER BY
+                CASE
+                    WHEN months.month_number >= 4 THEN months.month_number
+                    ELSE months.month_number + 12
+                END
         `);
 
-        res.json(rows.map(row => ({
-            month: row.month,
-            applications: Number(row.applications),
-            approved: Number(row.approved),
-            rejected: Number(row.rejected)
-        })));
+        res.json(
+            rows.map(row => ({
+                month: row.month,
+                applications: Number(row.applications),
+                approved: Number(row.approved),
+                rejected: Number(row.rejected)
+            }))
+        );
 
     } catch (error) {
         console.error("Monthly application status error:", error);

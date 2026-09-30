@@ -3,118 +3,138 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
   // 1. PRIMARY CHARTS INITIALIZATION
   // -------------------------------------------------------------
-  const applicationsCanvas = document.getElementById("applicationsChart");
+ const applicationsCanvas =
+    document.getElementById("applicationsChart");
 
-  if (applicationsCanvas) {
-    fetch("http://localhost:5000/api/admin/analytics/monthly-applications")
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("Failed to load monthly applications");
-        }
+if (applicationsCanvas) {
 
-        return response.json();
-      })
-      .then(data => {
+    fetch(
+        "http://localhost:5000/api/admin/analytics/monthly-application-status"
+    )
+        .then(response => {
 
-        const labels = data.map(item => item.month);
-
-        const applicationsData = data.map(
-          item => Number(item.total_applications)
-        );
-
-        const ctx = applicationsCanvas.getContext("2d");
-
-        new Chart(ctx, {
-          type: "line",
-
-          data: {
-            labels: labels,
-
-            datasets: [
-              {
-                label: "Applications",
-                data: applicationsData,
-
-                borderColor: "#2563eb",
-                borderWidth: 3,
-
-                backgroundColor: "rgba(37, 99, 235, 0.12)",
-
-                fill: true,
-                tension: 0.4,
-
-                pointRadius: 4,
-                pointHoverRadius: 6,
-
-                pointBackgroundColor: "#2563eb",
-                pointBorderColor: "#ffffff",
-                pointBorderWidth: 2
-              }
-            ]
-          },
-
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            interaction: {
-              mode: "index",
-              intersect: false
-            },
-
-            plugins: {
-              legend: {
-                display: false
-              }
-            },
-
-            scales: {
-              x: {
-                grid: {
-                  display: false
-                },
-
-                ticks: {
-                  font: {
-                    family: "Inter",
-                    size: 11
-                  },
-
-                  color: "#94a3b8"
-                }
-              },
-
-              y: {
-                beginAtZero: true,
-
-                ticks: {
-                  precision: 0,
-
-                  font: {
-                    family: "Inter",
-                    size: 11
-                  },
-
-                  color: "#94a3b8"
-                },
-
-                grid: {
-                  color: "#f1f5f9"
-                }
-              }
+            if (!response.ok) {
+                throw new Error(
+                    "Failed to load monthly application status"
+                );
             }
-          }
+
+            return response.json();
+        })
+
+        .then(data => {
+
+            const labels = data.map(
+                item => item.month
+            );
+
+            const applicationsData = data.map(
+                item => Number(item.applications)
+            );
+
+            const approvedData = data.map(
+                item => Number(item.approved)
+            );
+
+            const ctx =
+                applicationsCanvas.getContext("2d");
+
+            new Chart(ctx, {
+
+                type: "line",
+
+                data: {
+
+                    labels: labels,
+
+                    datasets: [
+
+                        {
+                            label: "Applications",
+
+                            data: applicationsData,
+
+                            borderColor: "#2563eb",
+                            borderWidth: 3,
+
+                            fill: false,
+                            tension: 0.4,
+
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+
+                            pointBackgroundColor: "#2563eb",
+                            pointBorderColor: "#ffffff",
+                            pointBorderWidth: 2
+                        },
+
+                        {
+                            label: "Approved",
+
+                            data: approvedData,
+
+                            borderColor: "#10b981",
+                            borderWidth: 3,
+
+                            fill: false,
+                            tension: 0.4,
+
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+
+                            pointBackgroundColor: "#10b981",
+                            pointBorderColor: "#ffffff",
+                            pointBorderWidth: 2
+                        }
+
+                    ]
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        mode: "index",
+                        intersect: false
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+
+                    scales: {
+
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+        })
+
+        .catch(error => {
+
+            console.error(
+                "Monthly application status chart error:",
+                error
+            );
+
         });
-      })
-
-      .catch(error => {
-        console.error(
-          "Monthly applications chart error:",
-          error
-        );
-      });
-  }
-
+}
   // -------------------------------------------------------------
   // 2. CATEGORY APPLICATIONS CHART
   // -------------------------------------------------------------
